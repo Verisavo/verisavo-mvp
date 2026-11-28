@@ -388,7 +388,7 @@ export default function AboutUsPage() {
             {" "}
             <button type="button" className="logo" data-page="home" aria-label="Verisavo home">{"Verisavo"}</button>
             {" "}
-            <span>{"The intelligence layer for African markets."}<br />{"Connect. Understand. Decide."}</span>
+            <span>{"The intelligence layer for African markets."}<br />{"Connect, understand, decide."}</span>
             {" "}
           </div>
           {" "}

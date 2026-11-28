@@ -10,7 +10,7 @@ export default function Footer() {
           {" "}
           <a className="logo" href="/" aria-label="Verisavo home"><span>{"Verisavo"}</span></a>
           {" "}
-          <span>{"The intelligence layer for African markets."}<br />{"Connect. Understand. Decide."}</span>
+          <span>{"The intelligence layer for African markets."}<br />{"Connect, understand, decide."}</span>
           {" "}
         </div>
         {" "}
