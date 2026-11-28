@@ -174,6 +174,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 /* inside the site's Product tour window: buttons start the tours on the site instead of opening new pages */
 (function () {
   if (window.parent === window) return;
+  /* the Product Tour page already shows the Verisavo name, so this page drops its own header */
+  var st = document.createElement("style"); st.textContent = ".page > header{display:none}main{padding-top:clamp(20px,4vw,40px)}"; document.head.appendChild(st);
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="claude.ai/artifact"]'); if (!a) return;
     e.preventDefault(); var h = (a.getAttribute("href").split("#")[1] || "");
