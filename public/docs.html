@@ -456,7 +456,7 @@ const svg = (k) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
 const card = (href, ic, t, s) => `<a class="cardx" href="#${href}"><span class="ic">${svg(ic)}</span><b>${t}</b><span>${s}</span></a>`;
 const note = (t, kind = "") => `<div class="callout ${kind}">${svg(kind === "warn" ? "warn" : "info")}<p>${t}</p></div>`;
 const prompt = (t, label = "Example question") => `<div class="prompt"><span class="prompt-k">${label}</span><div class="prompt-b">${t}</div></div>`;
-const NOW = '<span class="tag t-now">Available</span>', EA = '<span class="tag t-now">Early access</span>', DEV = '', PLAN = '<span class="tag t-plan">Planned</span>', SOON = '';
+const NOW_T = '<span class="tag t-now">Available</span>', EA_T = '<span class="tag t-now">Early access</span>', PLAN_T = '<span class="tag t-plan">Planned</span>', NOW = '', EA = '', DEV = '', PLAN = '', SOON = '';
 
 const FLOW = `<figure class="figure"><svg class="fig-d" viewBox="0 0 960 268" role="img" aria-label="How evidence moves through Verisavo, from market reality to your decision, with Intelligence Gaps looping back through SavoScouts">
   <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="flow-ah"/></marker></defs>
@@ -514,12 +514,12 @@ const PAGES = [
   <h2 id="what-it-does">What you can do</h2>
   <div class="tbl"><table><thead><tr><th>Capability</th><th>What it means for you</th></tr></thead><tbody>
    <tr><th>Ask</th><td>Ask a question in plain language in the Verisavo Assistant, by typing or by voice. Early access in Lagos, Accra and Nairobi.</td></tr>
-   <tr><th>Evidence</th><td>See where an answer comes from: the source, the place, the date and how reliable it is. Early access.</td></tr>
-   <tr><th>Gaps</th><td>When something can’t be answered yet, Verisavo tells you. We call this an Intelligence Gap. Early access.</td></tr>
-   <tr><th>Investigate</th><td>Choose Investigate this gap, and SavoScouts check it on the ground and send back verified answers. Available.</td></tr>
-   <tr><th>Keep a copy</th><td>Download a conversation or a briefing as a PDF to share with your team. Available.</td></tr>
+   <tr><th>Evidence</th><td>See where an answer comes from: the source, the place, the date and how reliable it is.</td></tr>
+   <tr><th>Gaps</th><td>When something can’t be answered yet, Verisavo tells you. We call this an Intelligence Gap.</td></tr>
+   <tr><th>Investigate</th><td>Choose Investigate this gap, and SavoScouts check it on the ground and send back verified answers.</td></tr>
+   <tr><th>Keep a copy</th><td>Download a conversation or a briefing as a PDF to share with your team.</td></tr>
    <tr><th>Remember</th><td>Market Memory is designed to keep track of what you know and what changes.</td></tr>
-   <tr><th>Explore scenarios</th><td>Market Simulator will let you test possibilities before you commit. Planned.</td></tr>
+   <tr><th>Explore scenarios</th><td>Market Simulator will let you test possibilities before you commit.</td></tr>
   </tbody></table></div>
   ${FLOW}
   <h2 id="who">Who it is for</h2>
@@ -542,6 +542,7 @@ const PAGES = [
   <h2 id="read-answer">Read the answer</h2>
   <p>Answers are designed to show four things:</p>
   <ul><li><strong>What we know</strong>, kept separate from what is likely and what is <a href="#intelligence-states">unknown</a>.</li><li><strong>Where it comes from</strong>: the source, the place, the date and how it was gathered.</li><li><strong>Where the evidence disagrees</strong>. We don’t hide it.</li><li><strong>What we still don’t know</strong>: the questions the evidence can’t answer yet.</li></ul>
+  <figure class="shot"><img src="docs-img/answer.webp" width="1734" height="1520" alt="An answer in the Verisavo Assistant, with the Market Understanding panel open beside it showing the evidence and where each piece came from." loading="lazy" decoding="async"><figcaption>An answer with its sources open. Tap Sources under any answer to see what it rests on. Sample data.</figcaption></figure>
   <h2 id="plans">Pricing</h2>
   <p>Your price depends on three things:</p>
   <ul><li>The countries, cities and product categories you want to understand.</li><li>How many people on your team use Verisavo.</li><li>How often you need SavoScouts to check questions the existing evidence can’t answer.</li></ul>
@@ -579,12 +580,12 @@ const PAGES = [
   <h2 id="layers">Architecture at a glance</h2>
   <div class="tbl"><table><thead><tr><th>Layer</th><th>What it does</th></tr></thead><tbody>
    <tr><th>Capture</th><td>Brings in Signals from company data, public records, digital information, research and Ground-Level Intelligence.</td></tr>
-   <tr><th>Evidence</th><td>Keeps each Signal with its source, place, time, scope, method and reliability. Early access.</td></tr>
+   <tr><th>Evidence</th><td>Keeps each Signal with its source, place, time, scope, method and reliability.</td></tr>
    <tr><th>Verification</th><td>Designed to check that evidence is reliable enough for the decision: comparing sources, weighing how reliable each contributor has been, and spotting where evidence disagrees.</td></tr>
    <tr><th>Intelligence Network</th><td>Being built to link businesses, products, prices, places and events to the evidence behind each link.</td></tr>
    <tr><th>Market Memory</th><td>Designed to record what was known, what changed and which evidence changed it.</td></tr>
    <tr><th>Verisavo Assistant</th><td>Ask questions, explore evidence and see what is unknown. Early access on the web.</td></tr>
-   <tr><th>Market Simulator</th><td>Will explore outcomes under stated assumptions. Planned.</td></tr>
+   <tr><th>Market Simulator</th><td>Will explore outcomes under stated assumptions.</td></tr>
   </tbody></table></div>
   <h2 id="sources">Where the evidence comes from</h2>
   <p>Each source is used within its own terms, and we keep a record of where everything came from, so you can trace any finding back.</p>
@@ -741,7 +742,7 @@ const PAGES = [
   </tbody></table></div>
   ${note("Evidence carries its date and scope, so an observation from two years ago is read as history, not as today's market.")}` },
  { g: "Core concepts", id: "intelligence-gaps", t: "Intelligence Gaps", ic: "info", crumb: "Core concepts", body: `
-  <p class="intro">An Intelligence Gap is a question the evidence can’t answer yet, where the answer could change your decision. ${EA}</p>
+  <p class="intro">An Intelligence Gap is a question the evidence can’t answer yet, where the answer could change your decision.</p>
   ${prompt("Who supplies the kiosks near the main bus park, and how often do they reorder?", "Example gap")}
   <h2 id="when">When a gap is raised</h2>
   <p>Verisavo flags a gap when an answer depends on something that is missing, out of date or disputed, and when knowing it would lead you to act differently.</p>
@@ -756,7 +757,8 @@ const PAGES = [
    <tr><th>The cheapest route</th><td>Check your own distributor data first. If that can’t answer it, ask SavoScouts to check on the ground.</td></tr>
   </tbody></table></div>
   <h2 id="what-next">What you can do with a gap</h2>
-  <ul><li><strong>Accept it</strong>, and decide knowing what you don’t know.</li><li><strong>Narrow it</strong> with company data you already hold, such as orders or distributor records.</li><li><strong>Investigate it</strong> with <a href="#savoscouts">SavoScouts</a>, who are being built to gather Ground-Level Intelligence on site.</li></ul>
+  <ul><li><strong>Accept it</strong>, and decide knowing what you don’t know.</li><li><strong>Narrow it</strong> with company data you already hold, such as orders or distributor records.</li><li><strong>Investigate it</strong> with <a href="#savoscouts">SavoScouts</a>, who gather Ground-Level Intelligence on site.</li></ul>
+  <figure class="shot"><img src="docs-img/gap.webp" width="1734" height="1520" alt="An answer with one Intelligence Gap open in the Unknown tab, showing the question, why it matters, possible explanations and an Investigate this gap button." loading="lazy" decoding="async"><figcaption>An Intelligence Gap. Tick what you want checked, then choose Investigate this gap. Sample data.</figcaption></figure>
   ${note("New evidence can strengthen a conclusion, weaken it or reveal a new Unknown. <a href=\"#market-memory\">Market Memory</a> is designed to record each outcome.")}` },
  { g: "Use Verisavo", id: "asking-questions", t: "Start with a market question", ic: "chat", crumb: "Use Verisavo", body: `
   <p class="intro">Ask about a problem in your market, a change you’ve noticed or a decision you’re weighing. The more you tell us, the more useful the answer.</p>
@@ -815,7 +817,7 @@ const PAGES = [
  { g: "Use Verisavo", id: "savoscouts", t: "SavoScouts", ic: "pin", crumb: "Use Verisavo", body: `
   <p class="intro">SavoScouts are people on the ground who check things when existing evidence can’t answer your question. They are rewarded only for work that passes verification.</p>
   <h2 id="savoscouts">SavoScouts</h2>
-  <p>SavoScouts are local people who work with Verisavo. They answer questions such as this week's price of 5-litre cooking oil in three Kumasi markets. ${NOW}</p>
+  <p>SavoScouts are local people who work with Verisavo. They answer questions such as this week's price of 5-litre cooking oil in three Kumasi markets.</p>
   <h3 id="lifecycle">How an investigation works</h3>
   <ol class="steps">
    <li><b>Intelligence Gap</b><p>A specific question existing evidence cannot answer.</p></li>
@@ -825,6 +827,7 @@ const PAGES = [
    <li><b>Verification</b><p>Checks compare it with other sources, contributors and earlier findings.</p></li>
    <li><b>Evidence</b><p>Verified findings are added to your picture of the market, with a record of where each came from.</p></li>
   </ol>
+  <figure class="shot"><img src="docs-img/investigation.webp" width="1734" height="620" alt="An investigation in progress: sent to 6 SavoScouts, 24 of 30 responses submitted, 3 awaiting review and 19 verified." loading="lazy" decoding="async"><figcaption>An investigation while SavoScouts are gathering evidence. Only verified responses count as evidence. Sample data.</figcaption></figure>
   <h3 id="investigation-pricing">What an investigation costs</h3>
   <p>You pay only for responses that pass verification. If you ask for 40 shelf checks in Accra and 36 pass, you pay for 36. The price per response is part of your plan, which we agree with you after your demo. See <a href="#quickstart">Pricing</a>.</p>
   <h3 id="channels">Capture channels</h3>
@@ -847,7 +850,30 @@ const PAGES = [
   </tbody></table></div>
   <h3 id="consent">Rewards and the people asked</h3>
   <p>Only SavoScouts earn VeriPoints. The shopkeepers, traders and customers they speak to are never pressured, know who is asking and can decline.</p>
-  ${note("How VeriPoints can be redeemed is confirmed for each country before tasks open there. A separate SavoScouts guide will cover it.")}` },
+  ${note("How VeriPoints can be redeemed is confirmed for each country before tasks open there. See the <a href=\"#scout-guide\">SavoScouts guide</a>.")}` },
+ { g: "Use Verisavo", id: "scout-guide", t: "SavoScouts guide", ic: "pin", crumb: "Use Verisavo", body: `
+  <p class="intro">For people who want to become a SavoScout: how to join, how tasks work and how VeriPoints are earned.</p>
+  <h2 id="join">Who can join</h2>
+  <p>Anyone aged 18 or over who lives in a city where SavoScouts tasks are open, and who knows their local area. Traders, students, shop owners, couriers, tailors and pharmacists all take part. No special qualifications are needed.</p>
+  <p>Joining is free. We will never ask you to pay to take part. If tasks have not opened where you live, you join the waiting list and hear from us when they do.</p>
+  <h2 id="sign-up">Sign up</h2>
+  <ol class="steps">
+   <li><b>Create your account</b><p>Choose Sign up on the Community page and create your account.</p></li>
+   <li><b>Connect WhatsApp</b><p>From your dashboard, connect WhatsApp. This is where tasks reach you.</p></li>
+   <li><b>Complete onboarding</b><p>Learn how to record what you see, ask people’s permission and stay safe.</p></li>
+  </ol>
+  <p>You need a phone that runs WhatsApp and can take photos. Some tasks only need text or a voice note.</p>
+  <h2 id="take-task">Take a task</h2>
+  <p>Each task shows what to do, where, by when and how many VeriPoints it earns. Take only what suits you, and decline any task you don’t want.</p>
+  ${prompt("Record shelf prices for 6 listed products at one shop in your area. Add a photo of each shelf.", "Example task")}
+  <p>Reply in the WhatsApp chat with text, photos or a voice note. Tasks are short: many take about 10 minutes.</p>
+  <h2 id="checks">How responses are checked</h2>
+  <p>Every response is checked for its place, its time and its photos, and compared with other sources and other SavoScouts. Careful, accurate work builds your reliability record and opens up tasks worth more. Sending lots of responses quickly does not.</p>
+  <h2 id="veripoints">VeriPoints</h2>
+  <ul><li>You see a task’s VeriPoints before you accept it.</li><li>VeriPoints are added once your response passes checks. Responses that don’t pass earn nothing.</li><li>How VeriPoints can be redeemed is confirmed for each country before tasks open there.</li></ul>
+  <h2 id="safety">Safety and respect</h2>
+  <ul><li>Your safety comes before any response. Decline a task if it doesn’t feel right.</li><li>We never ask you to photograph people without their permission, or to collect personal details.</li><li>The shopkeepers, traders and customers you speak to always know who is asking and can say no.</li><li>Your details stay private and are used only to run the programme.</li></ul>
+  ${note("Ready to join? Sign up on the <a href=\"index.html#community\">Community page</a>.")}` },
  { g: "Use Verisavo", id: "market-simulation", t: "Market Simulator", ic: "layers", crumb: "Use Verisavo", body: `
   <p class="intro">Market Simulator is designed to help you test possibilities and compare what might happen before you commit.</p>
   <h2 id="what">What it will do</h2>
@@ -877,13 +903,13 @@ const PAGES = [
   <p class="intro">Where each part of Verisavo stands today, so you know what you can use now.</p>
   <h2 id="now">Available and in early access</h2>
   <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th><th>Status</th></tr></thead><tbody>
-   <tr><th>Verisavo Assistant</th><td>Ask market questions in plain language in your browser.</td><td>${EA}</td></tr>
-   <tr><th>Voice mode</th><td>Talk to the Assistant instead of typing, and hear the answer read back.</td><td>${EA}</td></tr>
-   <tr><th>PDF downloads</th><td>Save a conversation or a briefing as a PDF.</td><td>${NOW}</td></tr>
-   <tr><th>Evidence in answers</th><td>Answers show each finding's source and how well it is supported.</td><td>${EA}</td></tr>
-   <tr><th>Intelligence Gaps</th><td>Questions the evidence cannot answer are named, with what would close them.</td><td>${EA}</td></tr>
-   <tr><th>SavoScouts investigations</th><td>Investigate an Intelligence Gap, or create a standalone task, and get verified Ground-Level Intelligence back.</td><td>${NOW}</td></tr>
-   <tr><th>Company Knowledge Base</th><td>Upload your own records privately so answers can use them.</td><td>${NOW}</td></tr>
+   <tr><th>Verisavo Assistant</th><td>Ask market questions in plain language in your browser.</td><td>${EA_T}</td></tr>
+   <tr><th>Voice mode</th><td>Talk to the Assistant instead of typing, and hear the answer read back.</td><td>${EA_T}</td></tr>
+   <tr><th>PDF downloads</th><td>Save a conversation or a briefing as a PDF.</td><td>${NOW_T}</td></tr>
+   <tr><th>Evidence in answers</th><td>Answers show each finding's source and how well it is supported.</td><td>${EA_T}</td></tr>
+   <tr><th>Intelligence Gaps</th><td>Questions the evidence cannot answer are named, with what would close them.</td><td>${EA_T}</td></tr>
+   <tr><th>SavoScouts investigations</th><td>Investigate an Intelligence Gap, or create a standalone task, and get verified Ground-Level Intelligence back.</td><td>${NOW_T}</td></tr>
+   <tr><th>Company Knowledge Base</th><td>Upload your own records privately so answers can use them.</td><td>${NOW_T}</td></tr>
   </tbody></table></div>
   <h2 id="building">Being built</h2>
   <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th></tr></thead><tbody>
@@ -893,8 +919,8 @@ const PAGES = [
   </tbody></table></div>
   <h2 id="planned">Planned</h2>
   <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th><th>Status</th></tr></thead><tbody>
-   <tr><th>Market Simulator</th><td>Compare possible outcomes under stated assumptions. Shown as Simulator in the workspace.</td><td>${PLAN}</td></tr>
-   <tr><th>Enterprise features</th><td>Team access and permissions, custom investigation coverage, team workflows and advanced analysis.</td><td>${PLAN}</td></tr>
+   <tr><th>Market Simulator</th><td>Compare possible outcomes under stated assumptions. Shown as Simulator in the workspace.</td><td>${PLAN_T}</td></tr>
+   <tr><th>Enterprise features</th><td>Team access and permissions, custom investigation coverage, team workflows and advanced analysis.</td><td>${PLAN_T}</td></tr>
   </tbody></table></div>
   ${note("No dates are published. A feature moves to early access when it is reliable enough for real decisions.")}` },
  { g: "Reference", id: "faq", t: "FAQ and glossary", ic: "chat", crumb: "Reference", body: `
@@ -1049,6 +1075,11 @@ html body :is(h1,h2,h3,h4,h5):not(pre):not(code):not(kbd):not(pre *):not(code *)
 <style>/* landing font v2: headings and labels, above the older Inter title rules */
 html body :is(h1,h2,h3,h4):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(pre):not(code):not(kbd):not(pre *):not(code *), html body :is(h1,h2,h3,h4):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(pre):not(code):not(kbd):not(pre *):not(code *) :is(span,em,.acc,.tone,.l1,b,i) { font-family: "Red Hat Display", "Red Hat Text", "Inter", ui-sans-serif, system-ui, sans-serif !important; letter-spacing: -.02em !important; }
 html body :is(p,span,a,li,button,input,textarea,select,small,strong,label,div,td,th,dt,dd,figcaption,blockquote,summary):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(pre):not(code):not(kbd):not(pre *):not(code *):not(h1 *):not(h2 *):not(h3 *):not(h4 *) { font-family: "Red Hat Text", "Inter", ui-sans-serif, system-ui, sans-serif !important; }
+</style>
+<style id="docs-shot">
+html body .doc .shot:not(#a#b#c#d#e#f#g) { margin: 28px 0 !important; }
+html body .doc .shot:not(#a#b#c#d#e#f#g) img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #DFDFDF; box-shadow: 0 1px 2px rgba(31,39,63,.04), 0 18px 40px -26px rgba(58,82,146,.45); background: #fff; }
+html body .doc .shot:not(#a#b#c#d#e#f#g) figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; color: #5B6478; }
 </style>
 <style id="docs-yc">
 /* >>> docs plain: text-first pages in the spirit of the Y Combinator docs. One readable column, a plain page list, thin lines instead of boxes */
