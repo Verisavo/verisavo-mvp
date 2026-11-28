@@ -2707,6 +2707,19 @@ boot();
   };
 })();
 /* <<< demo guide */
+/* >>> tour hooks: lets the guided tours bring in sample responses on any investigation */
+window.vsTourAddResponses = async function (sid, n) {
+  const s = S.surveys[sid]; if (!s) return 0;
+  const base = subsOf(sid), all = Object.entries(S.scouts).filter(([id]) => id !== S.me), pool = all.filter(([, x]) => x.country === s.country), scouts = pool.length ? pool : all;
+  const P = ['Balogun Market', 'Mile 12 Market', 'Oshodi Market', 'Yaba Market', 'Ojota Market'];
+  const gen = i => { const a = {}; (s.questions || []).forEach((q, k) => { const o = q.options || []; a[q.id] = ['single', 'dropdown'].includes(q.type) ? (o[(i + k) % Math.max(1, o.length)] || 'Yes') : q.type === 'yesno' ? ((i + k) % 3 ? 'Yes' : 'No') : q.type === 'multi' ? o.slice(0, 2) : q.type === 'rank' ? o.slice() : ['number', 'price'].includes(q.type) ? String(11800 + ((i * 37 + k * 11) % 9) * 150) : ['scale', 'rating'].includes(q.type) ? String(3 + ((i + k) % 3)) : q.type === 'date' ? new Date().toISOString().slice(0, 10) : q.type === 'photo' ? 'shelf-photo.jpg' : q.type === 'paragraph' ? 'The shop owner said deliveries have been slower this month and shoppers keep asking for the cheaper pack.' : P[(i + k) % P.length]; }); return a; };
+  for (let i = 0; i < n; i++) {
+    const sc = scouts.length ? scouts[(base.length + i) % scouts.length] : ['sc-demo', {name: 'Chidi Okeke'}];
+    await put('submissions', uid('sb'), {surveyId: sid, surveyTitle: s.title, scoutId: sc[0], scoutName: sc[1].name, region: (s.regions || [])[0] || '', country: s.country, answers: gen(base.length + i), media: [{name: 'shelf-photo.jpg', kind: 'photo'}], reward: s.rewardPts, status: 'pending', createdAt: Date.now() - (n - i) * 40000, channel: 'whatsapp', outcome: null, flags: [], checks: {gps: true}});
+  }
+  render(); return n;
+};
+/* <<< tour hooks */
 /* >>> demo guide steps (only shown in demo mode) */
 (function () {
   if (!window.vsDemoGuide) return;
