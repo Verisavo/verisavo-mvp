@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try SavoScouts yourself</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* matches the "Try Verisavo yourself" page: same grid, type, buttons and brand colours */
+:root{color-scheme:light;--ink:#1F273F;--blue:#3A5292;--sky:#80AADC;--soft:#E3EBF8;--fill:#EEF1F6;--line:#DFDFDF;--body:#414A5E;--page:#F9FAFE}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--body);font:400 1.2rem/1.45 "Red Hat Text",Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;overflow-x:hidden}
+.page{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:#fff;overflow:hidden}
+.grid,.grid::before,.grid::after{position:absolute;inset:0;pointer-events:none}
+.grid{background:radial-gradient(60% 55% at 64% 46%,#EEF3FB 0%,#F9FAFE 45%,#fff 80%)}
+.grid::before{content:"";background-image:linear-gradient(#DCE5F3 1px,transparent 1px),linear-gradient(90deg,#DCE5F3 1px,transparent 1px);background-size:64px 64px;background-position:center;-webkit-mask-image:radial-gradient(75% 70% at 62% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 82%);mask-image:radial-gradient(75% 70% at 62% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 82%)}
+.grid::after{content:"";background-image:linear-gradient(#9DB9E3 1px,transparent 1px),linear-gradient(90deg,#9DB9E3 1px,transparent 1px);background-size:64px 64px;background-position:center;-webkit-mask-image:radial-gradient(34% 32% at 64% 46%,#000 0%,transparent 100%);mask-image:radial-gradient(34% 32% at 64% 46%,#000 0%,transparent 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,56px)}
+.logo{font:700 1.78rem/1 "Red Hat Text",Inter,sans-serif;color:var(--ink);letter-spacing:-.05em;text-decoration:none}
+.tag{font-size:14px;color:#5B6478}
+main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:0 clamp(20px,5vw,56px) clamp(28px,5vw,56px);max-width:1280px;width:100%;margin:0 auto}
+h1{margin:0;font:500 clamp(2.625rem,5.2vw,4.16rem)/1.04 "Red Hat Display","Red Hat Text",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.lead{margin:20px 0 0;max-width:26em;font-size:1.2rem;line-height:1.45;color:var(--body)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 "Red Hat Text",Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn.solid{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.btn.solid:hover{background:#2C3656;border-color:#2C3656}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.line:hover{background:var(--fill)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.fine{margin-top:16px;font-size:14px;color:#5B6478}
+
+/* the phone: a task arriving on WhatsApp, answered, checked and rewarded */
+.stage{position:relative;display:grid;justify-items:center;perspective:1400px;min-width:0}
+.phone{position:relative;width:min(100%,330px);aspect-ratio:330/640;max-height:72vh;border-radius:44px;background:#fff;border:1px solid #D5DEEC;box-shadow:0 1px 0 #fff inset,0 30px 60px -28px rgba(31,39,63,.35),0 12px 24px -16px rgba(58,82,146,.25);padding:12px;transform:rotateY(-12deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.screen{position:relative;height:100%;border-radius:33px;overflow:hidden;background:var(--page);display:grid;grid-template-rows:auto 1fr auto;border:1px solid #E6ECF5}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;background:#fff;border-bottom:1px solid #E9EEF6}
+.av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px/1 "Red Hat Text",sans-serif;letter-spacing:-.04em;flex:none}
+.who{font:600 14.5px/1.2 "Red Hat Text",sans-serif;color:var(--ink)}
+.who small{display:block;font-weight:400;font-size:12px;color:#5B6478;margin-top:2px}
+.chat{position:relative;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.38;color:var(--ink);background:#fff;border:1px solid #E3E9F3;align-self:flex-start;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.msg.in{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:var(--soft);border-color:#D2DEF1}
+.msg b{font-weight:600}
+.msg .meta{display:block;font-size:11.5px;color:#5B6478;margin-top:4px}
+.card{padding:0;overflow:hidden}
+.card .hd{padding:9px 12px 7px;background:var(--ink);color:#fff;font:600 12.5px/1.2 "Red Hat Text",sans-serif}
+.card .bd{padding:9px 12px 10px}
+.card .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#414A5E;padding:2px 0}
+.card .row span:last-child{color:var(--ink);font-weight:600}
+.chk{display:flex;align-items:center;gap:7px}
+.chk i{width:16px;height:16px;border-radius:50%;background:var(--blue);flex:none;position:relative}
+.chk i::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:11px 13px;background:#fff;border:1px solid #E3E9F3;border-radius:16px;opacity:0;transition:opacity .3s}
+.typing.in{opacity:1}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--sky);animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.input{display:flex;align-items:center;gap:8px;padding:10px 12px 16px;background:#fff;border-top:1px solid #E9EEF6}
+.input div{flex:1;height:34px;border-radius:999px;background:var(--fill);font-size:12.5px;color:#7A8296;display:flex;align-items:center;padding:0 14px}
+.input i{width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none;position:relative}
+.input i::after{content:"";position:absolute;left:12px;top:11px;border-left:11px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+/* the balance that grows beside the phone */
+.pts{position:absolute;right:max(0px,calc(50% - 250px));top:12%;z-index:2;background:#fff;border:1px solid #D5DEEC;border-radius:18px;padding:12px 16px;box-shadow:0 18px 36px -22px rgba(31,39,63,.35);transform:translateZ(60px)}
+.pts small{display:block;font-size:12px;color:#5B6478}
+.pts b{display:block;font:600 26px/1.1 "Red Hat Display",sans-serif;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pts em{font-style:normal;font-size:12px;color:var(--blue);font-weight:600}
+.pts.pop{animation:pop .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{40%{transform:translateZ(60px) scale(1.07)}}
+.sig{margin:14px 0 0;min-height:1.5em;font-size:14px;color:#5B6478;text-align:center;transition:opacity .4s}
+.sig b{color:var(--ink);font-weight:600}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  main{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:8px}
+  h1{font-size:2.625rem}
+  .lead{font-size:17px}
+  .logo{font-size:1.55rem}
+  .btn{font-size:14.5px}
+  .stage{order:2;margin-top:22px}
+  .stage{margin-top:44px}
+  .phone{width:min(100%,330px);aspect-ratio:330/680;max-height:none;transform:none}
+  .msg{font-size:12.5px;padding:8px 11px}
+  .card .row{font-size:12px}
+  .pts{right:-2px;top:-30px;padding:9px 13px}
+  .pts b{font-size:22px}
+  main{padding-bottom:40px}
+  .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){.msg,.typing,.sig,.phone{transition:none}.typing span{animation:none}.pts.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="grid" aria-hidden="true"></div>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="https://claude.ai/artifact/D3N3pvtrXAkAaCL2sbHNtC" aria-label="Verisavo home">Verisavo</a>
+    <span class="tag">SavoScouts</span>
+  </header>
+  <main>
+    <div>
+      <h1>Know your market? Get rewarded for what you see.</h1>
+      <p class="lead">Take short tasks on WhatsApp. Tell us what is happening in your local market. Earn VeriPoints for every response that passes our checks.</p>
+      <div class="acts">
+        <a class="btn solid" href="https://claude.ai/artifact/D3N3pvtrXAkAaCL2sbHNtC#scout-guide">Start the tour</a>
+        <a class="btn line" href="https://claude.ai/artifact/D3N3pvtrXAkAaCL2sbHNtC#scout">Join SavoScouts</a>
+      </div>
+      <p class="fine">Free to join. No minimum hours. Decline any task.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="pts" id="pts" aria-live="polite"><small>Your VeriPoints</small><b id="ptv">40</b><em id="pte">&nbsp;</em></div>
+      <div class="phone" id="phone" role="img" aria-label="A SavoScout receives a price-check task on WhatsApp, sends the prices, and earns 10 VeriPoints once the answer is checked">
+        <div class="screen">
+          <div class="bar"><div class="av">V</div><div class="who">Verisavo SavoScouts<small>WhatsApp</small></div></div>
+          <div class="chat" id="chat"></div>
+          <div class="input"><div>Message</div><i></i></div>
+        </div>
+      </div>
+      <p class="sig" id="sig" aria-hidden="true"></p>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  var page = document.querySelector('.page'), reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var px = 0, py = 0, phone = document.getElementById('phone'), wide = function () { return window.innerWidth > 860; };
+  page.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return; px = e.clientX / window.innerWidth * 2 - 1; py = e.clientY / window.innerHeight * 2 - 1;
+    if (!reduce && wide()) phone.style.transform = 'rotateY(' + (-12 + px * 8).toFixed(2) + 'deg) rotateX(' + (4 - py * 5).toFixed(2) + 'deg)';
+  });
+
+  /* ---- the chat: one task from start to reward, then the next city ---- */
+  var TASKS = [
+    { city: 'Lagos', task: 'Price check: cooking oil and rice', where: 'Shops near Yaba market', time: 'About 10 min', reply: 'Done. 5L oil is ₦12,500 at two shops, rice 50kg ₦78,000. Photos sent.', check: 'Prices match other SavoScouts nearby' },
+    { city: 'Accra', task: 'Shelf check: noodle brands', where: 'Supermarkets in Osu', time: 'About 8 min', reply: 'Three brands on the shelf. The new pack is at eye level in both stores.', check: 'Photos and location confirmed' },
+    { city: 'Nairobi', task: 'New outlets on your route', where: 'Ngong Road', time: 'About 15 min', reply: 'Two new phone shops and one pharmacy opened this month. Pinned on the map.', check: 'Confirmed by a second SavoScout' }
+  ];
+  var chat = document.getElementById('chat'), sig = document.getElementById('sig'), ptv = document.getElementById('ptv'), pte = document.getElementById('pte'), pts = document.getElementById('pts');
+  var balance = 40, ti = 0, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+  function add(html, cls) { var m = document.createElement('div'); m.className = 'msg ' + (cls || ''); m.innerHTML = html; chat.appendChild(m); requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('in'); }); }); while (chat.children.length > 6) chat.removeChild(chat.firstChild); return m; }
+  function typing(on) { var t = chat.querySelector('.typing'); if (on && !t) { t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<span></span><span></span><span></span>'; chat.appendChild(t); requestAnimationFrame(function () { t.classList.add('in'); }); } else if (!on && t) t.remove(); }
+  function say(text) { sig.style.opacity = 0; setTimeout(function () { sig.innerHTML = text; sig.style.opacity = 1; }, reduce ? 0 : 250); }
+  function count(to) { var from = balance; balance = to; if (reduce) { ptv.textContent = to; return; } var s = performance.now(); (function step(n) { var u = Math.min(1, (n - s) / 700); ptv.textContent = Math.round(from + (to - from) * u); if (u < 1) requestAnimationFrame(step); })(s); pts.classList.remove('pop'); void pts.offsetWidth; pts.classList.add('pop'); }
+  function run() {
+    var k = TASKS[ti++ % TASKS.length];
+    chat.innerHTML = ''; pte.innerHTML = '&nbsp;';
+    say('<b>' + k.city + '</b> a new task near you');
+    later(function () { add('<div class="hd">New task near you</div><div class="bd"><div class="row"><span>' + k.task + '</span></div><div class="row"><span>Where</span><span>' + k.where + '</span></div><div class="row"><span>Time</span><span>' + k.time + '</span></div><div class="row"><span>VeriPoints</span><span>10 when verified</span></div></div>', 'card'); }, 500);
+    later(function () { add('Accept', 'me'); say('<b>' + k.city + '</b> task accepted'); }, 2200);
+    later(function () { add(k.reply, 'me'); say('<b>' + k.city + '</b> answer sent'); }, 3600);
+    later(function () { typing(true); say('<b>' + k.city + '</b> checking the answer'); }, 5000);
+    later(function () { typing(false); add('<span class="chk"><i></i><span><b>Verified.</b> ' + k.check + '</span></span>'); }, 6600);
+    later(function () { add('<b>+10 VeriPoints</b><span class="meta">Thank you. Your balance is ' + (balance + 10) + '.</span>'); count(balance + 10); pte.textContent = '+10 from ' + k.city; say('<b>' + k.city + '</b> +10 VeriPoints earned'); }, 7600);
+    if (!reduce) later(run, 11000);
+  }
+  run();
+
+  /* a slow field of points behind everything, as on the Try Verisavo page */
+  var bg = document.querySelector('.page > canvas'), bx = bg.getContext('2d'), W = 0, H = 0, P = [], i;
+  for (i = 0; i < 80; i++) P.push({ x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1) * 1.1, z: Math.random(), r: Math.random() < .12 ? 1.9 : 1, c: Math.random() < .4 ? '58,82,146' : '128,170,220' });
+  function bsize() { W = page.clientWidth; H = page.clientHeight; var d = Math.min(2, window.devicePixelRatio || 1); bg.width = Math.round(W * d); bg.height = Math.round(H * d); bx.setTransform(d, 0, 0, d, 0, 0); }
+  function bdraw() {
+    bx.clearRect(0, 0, W, H); var f = Math.min(W, H) * .9;
+    for (var k = 0; k < P.length; k++) { var q = P[k]; if (!reduce) { q.z -= .0008; if (q.z <= .02) q.z += 1; } var sx = W / 2 + (q.x - px * .05) / q.z * f * .5, sy = H * .45 + (q.y - py * .05) / q.z * f * .5; if (sx < -10 || sx > W + 10 || sy < -10 || sy > H + 10) continue; bx.fillStyle = 'rgba(' + q.c + ',' + (Math.min(1, (1 - q.z) * 1.4) * .6).toFixed(3) + ')'; bx.beginPath(); bx.arc(sx, sy, q.r * (2.2 - q.z * 1.4), 0, 6.2832); bx.fill(); }
+    if (!reduce) requestAnimationFrame(bdraw);
+  }
+  bsize(); bdraw(); window.addEventListener('resize', function () { bsize(); if (reduce) bdraw(); });
+})();
+</script>
+<script>
+/* inside the site's Product tour window: buttons start the tours on the site instead of opening new pages */
+(function () {
+  if (window.parent === window) return;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="claude.ai/artifact"]'); if (!a) return;
+    e.preventDefault(); var h = (a.getAttribute("href").split("#")[1] || "");
+    try { window.parent.postMessage({ vs: "pt-go", h: h }, "*"); } catch (x) {}
+  });
+})();
+</script>
+</body>
+</html>
