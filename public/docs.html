@@ -456,7 +456,7 @@ const svg = (k) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
 const card = (href, ic, t, s) => `<a class="cardx" href="#${href}"><span class="ic">${svg(ic)}</span><b>${t}</b><span>${s}</span></a>`;
 const note = (t, kind = "") => `<div class="callout ${kind}">${svg(kind === "warn" ? "warn" : "info")}<p>${t}</p></div>`;
 const prompt = (t, label = "Example question") => `<div class="prompt"><span class="prompt-k">${label}</span><div class="prompt-b">${t}</div></div>`;
-const NOW = '<span class="tag t-now">Available</span>', EA = '<span class="tag t-now">Early access</span>', DEV = '<span class="tag t-dev">In development</span>', PLAN = '<span class="tag t-plan">Planned</span>', SOON = '<span class="tag t-plan">Coming soon</span>';
+const NOW = '<span class="tag t-now">Available</span>', EA = '<span class="tag t-now">Early access</span>', DEV = '', PLAN = '<span class="tag t-plan">Planned</span>', SOON = '';
 
 const FLOW = `<figure class="figure"><svg class="fig-d" viewBox="0 0 960 268" role="img" aria-label="How evidence moves through Verisavo, from market reality to your decision, with Intelligence Gaps looping back through SavoScouts">
   <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="flow-ah"/></marker></defs>
@@ -518,7 +518,7 @@ const PAGES = [
    <tr><th>Gaps</th><td>When something can’t be answered yet, Verisavo tells you. We call this an Intelligence Gap. Early access.</td></tr>
    <tr><th>Investigate</th><td>Choose Investigate this gap, and SavoScouts check it on the ground and send back verified answers. Available.</td></tr>
    <tr><th>Keep a copy</th><td>Download a conversation or a briefing as a PDF to share with your team. Available.</td></tr>
-   <tr><th>Remember</th><td>Market Memory is designed to keep track of what you know and what changes. In development.</td></tr>
+   <tr><th>Remember</th><td>Market Memory is designed to keep track of what you know and what changes.</td></tr>
    <tr><th>Explore scenarios</th><td>Market Simulator will let you test possibilities before you commit. Planned.</td></tr>
   </tbody></table></div>
   ${FLOW}
@@ -540,7 +540,7 @@ const PAGES = [
   <p>Start with a decision you need to make, and say where and when.</p>
   ${prompt("Why are enquiries for our solar kits rising in Lugbe, Abuja, while conversion has fallen over the last quarter?")}
   <h2 id="read-answer">Read the answer</h2>
-  <p>Answers are being built to show four things. Sources and gaps are in early access, the rest is in development.</p>
+  <p>Answers are designed to show four things:</p>
   <ul><li><strong>What we know</strong>, kept separate from what is likely and what is <a href="#intelligence-states">unknown</a>.</li><li><strong>Where it comes from</strong>: the source, the place, the date and how it was gathered.</li><li><strong>Where the evidence disagrees</strong>. We don’t hide it.</li><li><strong>What we still don’t know</strong>: the questions the evidence can’t answer yet.</li></ul>
   <h2 id="plans">Pricing</h2>
   <p>Your price depends on three things:</p>
@@ -580,9 +580,9 @@ const PAGES = [
   <div class="tbl"><table><thead><tr><th>Layer</th><th>What it does</th></tr></thead><tbody>
    <tr><th>Capture</th><td>Brings in Signals from company data, public records, digital information, research and Ground-Level Intelligence.</td></tr>
    <tr><th>Evidence</th><td>Keeps each Signal with its source, place, time, scope, method and reliability. Early access.</td></tr>
-   <tr><th>Verification</th><td>Designed to check that evidence is reliable enough for the decision: comparing sources, weighing how reliable each contributor has been, and spotting where evidence disagrees. In development.</td></tr>
-   <tr><th>Intelligence Network</th><td>Being built to link businesses, products, prices, places and events to the evidence behind each link. In development.</td></tr>
-   <tr><th>Market Memory</th><td>Designed to record what was known, what changed and which evidence changed it. In development.</td></tr>
+   <tr><th>Verification</th><td>Designed to check that evidence is reliable enough for the decision: comparing sources, weighing how reliable each contributor has been, and spotting where evidence disagrees.</td></tr>
+   <tr><th>Intelligence Network</th><td>Being built to link businesses, products, prices, places and events to the evidence behind each link.</td></tr>
+   <tr><th>Market Memory</th><td>Designed to record what was known, what changed and which evidence changed it.</td></tr>
    <tr><th>Verisavo Assistant</th><td>Ask questions, explore evidence and see what is unknown. Early access on the web.</td></tr>
    <tr><th>Market Simulator</th><td>Will explore outcomes under stated assumptions. Planned.</td></tr>
   </tbody></table></div>
@@ -593,7 +593,7 @@ const PAGES = [
    <li><strong>Public records</strong>, such as official statistics, registries and regulatory notices.</li>
    <li><strong>Digital information</strong>: what people say online, such as reviews, discussions and trending topics.</li>
    <li><strong>Research</strong>, such as published market studies, used within their publication terms.</li>
-   <li><strong>Ground-Level Intelligence</strong>, to be gathered by <a href="#savoscouts">SavoScouts</a> when other sources cannot answer a question that matters. ${DEV}</li>
+   <li><strong>Ground-Level Intelligence</strong>, to be gathered by <a href="#savoscouts">SavoScouts</a> when other sources cannot answer a question that matters.</li>
   </ul>
   <h2 id="compounds">What gains value with use</h2>
   <p>A general AI assistant starts again with every question. Verisavo is designed to accumulate understanding, market by market.</p>
@@ -650,7 +650,7 @@ const PAGES = [
   <div class="ex"><div class="ex-h" role="tablist"><button type="button" class="ex-tab" role="tab" aria-selected="true">Preview</button><button type="button" class="ex-tab" role="tab" aria-selected="false">Context kept</button><span class="ex-l">Illustrative example</span></div><div class="ex-p" role="tabpanel"><div class="evc"><span class="evc-k">Research</span><p class="evc-s">A household study reports that lower-income households in northern Nigeria mostly buy cooking oil in sachets and small packs.</p><dl class="evc-m"><div><dt>Source</dt><dd>Third-party household study</dd></div><div><dt>Place</dt><dd>Northern Nigeria</dd></div><div><dt>Time</dt><dd>Fieldwork in 2025</dd></div><div><dt>Scope</dt><dd>Study sample, lower-income households</dd></div><div><dt>Method</dt><dd>Structured interviews</dd></div></dl></div></div><div class="ex-p" role="tabpanel" hidden><div class="tbl"><table><thead><tr><th>Field</th><th>Value kept with this evidence</th></tr></thead><tbody><tr><th>Source</th><td>Third-party household study</td></tr><tr><th>Place</th><td>Northern Nigeria</td></tr><tr><th>Time</th><td>Fieldwork in 2025</td></tr><tr><th>Scope</th><td>Study sample, lower-income households</td></tr><tr><th>Method</th><td>Structured interviews</td></tr></tbody></table></div></div></div>
   <dl class="pst"><div><dt>Good for</dt><dd>How a particular group behaves, and why.</dd></div><div><dt>Watch for</dt><dd>Fieldwork that is out of date, or a sample that does not match your market.</dd></div></dl>
   <h3 id="ground-level">Ground-Level Intelligence</h3>
-  <p>${DEV} Some evidence is not written down anywhere. When an <a href="#intelligence-gaps">Intelligence Gap</a> could change a decision, <a href="#savoscouts">SavoScouts</a> are being built to check prices, stock and shelves in person. Each observation is designed to carry its place and time, and to be checked before it is used.</p>
+  <p>Some evidence is not written down anywhere. When an <a href="#intelligence-gaps">Intelligence Gap</a> could change a decision, <a href="#savoscouts">SavoScouts</a> are being built to check prices, stock and shelves in person. Each observation is designed to carry its place and time, and to be checked before it is used.</p>
   <div class="ex"><div class="ex-h" role="tablist"><button type="button" class="ex-tab" role="tab" aria-selected="true">Preview</button><button type="button" class="ex-tab" role="tab" aria-selected="false">Context kept</button><span class="ex-l">Illustrative example</span></div><div class="ex-p" role="tabpanel"><div class="evc"><span class="evc-k">Ground-Level Intelligence</span><p class="evc-s">The 1-litre pack was out of stock in 6 of 9 kiosks checked near Kurmi Market.</p><dl class="evc-m"><div><dt>Source</dt><dd>SavoScout shelf check</dd></div><div><dt>Place</dt><dd>Kurmi Market, Kano</dd></div><div><dt>Time</dt><dd>Tuesday, 08:40</dd></div><div><dt>Scope</dt><dd>9 kiosks</dd></div><div><dt>Method</dt><dd>In-person observation, geo-tagged photo</dd></div></dl></div></div><div class="ex-p" role="tabpanel" hidden><div class="tbl"><table><thead><tr><th>Field</th><th>Value kept with this evidence</th></tr></thead><tbody><tr><th>Source</th><td>SavoScout shelf check</td></tr><tr><th>Place</th><td>Kurmi Market, Kano</td></tr><tr><th>Time</th><td>Tuesday, 08:40</td></tr><tr><th>Scope</th><td>9 kiosks</td></tr><tr><th>Method</th><td>In-person observation, geo-tagged photo</td></tr></tbody></table></div></div></div>
   <dl class="pst"><div><dt>Good for</dt><dd>What is happening on the ground, where little is documented.</dd></div><div><dt>Watch for</dt><dd>A few checks cover a small area. We always show how many places were checked.</dd></div></dl>
   <h3 id="together">How sources come together</h3>
@@ -661,7 +661,7 @@ const PAGES = [
  { g: "Core concepts", id: "verification", t: "Verification and intelligence states", ic: "shield", crumb: "Core concepts", body: `
   <p class="intro">Verification checks whether evidence is reliable enough for the decision. Intelligence states then say how sure we are about each conclusion.</p>
   <h2 id="verification">Verification</h2>
-  <p>Verification is being built to work out how far a piece of evidence can be trusted, and so how sure we can be about a conclusion that rests on it. ${DEV}</p>
+  <p>Verification is being built to work out how far a piece of evidence can be trusted, and so how sure we can be about a conclusion that rests on it.</p>
   ${note("<b>Verification is not absolute truth.</b> It is a judgement about fitness for a purpose. Better evidence can still overturn verified evidence, and <a href=\"#market-memory\">Market Memory</a> is designed to record when that happens.", "warn")}
   <h3 id="checks">The checks</h3>
   <div class="tbl"><table><thead><tr><th>Check</th><th>What it asks</th></tr></thead><tbody>
@@ -703,7 +703,7 @@ const PAGES = [
  { g: "Core concepts", id: "intelligence-graph", t: "Intelligence Network and Market Memory", ic: "layers", crumb: "Core concepts", body: `
   <p class="intro">The Intelligence Network connects evidence across products, places, organisations and events. Market Memory keeps that understanding over time, so you can see what changed.</p>
   <h2 id="intelligence-graph">Intelligence Network</h2>
-  <p>The Intelligence Network is being built to organise what Verisavo knows about a market. It links businesses, products, customers, competitors, prices, places, routes to market and events, so you can look at them together. ${DEV}</p>
+  <p>The Intelligence Network is being built to organise what Verisavo knows about a market. It links businesses, products, customers, competitors, prices, places, routes to market and events, so you can look at them together.</p>
   <h3 id="looks">What the network looks like</h3>
   <p>A simplified example of how Verisavo could connect information around a fall in sales.</p>
   ${IGFIG}
@@ -732,7 +732,7 @@ const PAGES = [
   </tbody></table></div>
   <p>What makes Verisavo different is that it is built for African markets: it links scattered sources with what people see first-hand, ties every link to its evidence and date, and sends SavoScouts to check the gaps that matter to a decision.</p>
   <h2 id="market-memory">Market Memory</h2>
-  <p>Market Memory is designed to keep track of how your picture of a market changes: what was known, what changed and why. ${DEV}</p>
+  <p>Market Memory is designed to keep track of how your picture of a market changes: what was known, what changed and why.</p>
   <h3 id="keeps">What it keeps</h3>
   <ul><li>Findings, with the evidence behind them</li><li>Assumptions made along the way</li><li>Questions left open</li><li>Every change: when an explanation was strengthened, weakened or contradicted</li></ul>
   <h3 id="changes">Six ways new evidence changes what is known</h3>
@@ -756,7 +756,7 @@ const PAGES = [
    <tr><th>The cheapest route</th><td>Check your own distributor data first. If that can’t answer it, ask SavoScouts to check on the ground.</td></tr>
   </tbody></table></div>
   <h2 id="what-next">What you can do with a gap</h2>
-  <ul><li><strong>Accept it</strong>, and decide knowing what you don’t know.</li><li><strong>Narrow it</strong> with company data you already hold, such as orders or distributor records.</li><li><strong>Investigate it</strong> with <a href="#savoscouts">SavoScouts</a>, who are being built to gather Ground-Level Intelligence on site. ${DEV}</li></ul>
+  <ul><li><strong>Accept it</strong>, and decide knowing what you don’t know.</li><li><strong>Narrow it</strong> with company data you already hold, such as orders or distributor records.</li><li><strong>Investigate it</strong> with <a href="#savoscouts">SavoScouts</a>, who are being built to gather Ground-Level Intelligence on site.</li></ul>
   ${note("New evidence can strengthen a conclusion, weaken it or reveal a new Unknown. <a href=\"#market-memory\">Market Memory</a> is designed to record each outcome.")}` },
  { g: "Use Verisavo", id: "asking-questions", t: "Start with a market question", ic: "chat", crumb: "Use Verisavo", body: `
   <p class="intro">Ask about a problem in your market, a change you’ve noticed or a decision you’re weighing. The more you tell us, the more useful the answer.</p>
@@ -782,13 +782,13 @@ const PAGES = [
  { g: "Use Verisavo", id: "measures", t: "Measures and charts", ic: "layers", crumb: "Use Verisavo", body: `
   <p class="intro">How Verisavo works out its numbers and marks up charts, so you know what each figure means.</p>
   <h2 id="market-measures">Market measures</h2>
-  <p>Verisavo is designed to work out each number the same way every time, so availability, price and coverage mean the same thing in every answer. Each number is shown with what it covers. ${DEV}</p>
+  <p>Verisavo is designed to work out each number the same way every time, so availability, price and coverage mean the same thing in every answer. Each number is shown with what it covers.</p>
   <h3 id="why-measures">Why define measures</h3>
   <p>The same word can hide different calculations. One team counts shelves, another counts outlets, and a third averages percentages across cities. Working it out the same way each time keeps your comparisons fair across places and over time.</p>
   <h3 id="example-measure">A worked example</h3>
   <div class="ex"><div class="ex-h" role="tablist"><button type="button" class="ex-tab" role="tab" aria-selected="true">Preview</button><button type="button" class="ex-tab" role="tab" aria-selected="false">Used in an answer</button><span class="ex-l">Illustrative example</span></div><div class="ex-p" role="tabpanel"><div class="mdef"><div class="mdef-h"><span class="evc-k">Measure</span><b>Shelf availability</b></div><p class="mdef-f">Outlets where the product was in stock <span>÷</span> outlets checked</p><dl class="evc-m"><div><dt>Counts</dt><dd>Outlets, not shelves or units</dd></div><div><dt>Needs</dt><dd>Place, date and number of outlets checked</dd></div><div><dt>Shown as</dt><dd>3 of 9 outlets (33%)</dd></div><div><dt>Adds up across areas</dt><dd>No. Recalculated from the outlet counts</dd></div></dl></div></div><div class="ex-p" role="tabpanel" hidden><p class="ex-txt">In an answer, a number always comes with what it covers:</p><div class="evc" style="margin-top:14px"><span class="evc-k">In an answer</span><p class="evc-s">The 1-litre pack was in stock in 3 of 9 kiosks checked near Kurmi Market on Tuesday (33%).</p><p class="ex-txt" style="font-size:.88rem">The outlet count sits next to the percentage, so 33% of 9 kiosks is never read as 33% of a city.</p></div></div></div>
   <h3 id="measure-reference">Measure reference</h3>
-  <div class="tbl"><table><thead><tr><th>Measure</th><th>What it counts</th><th>Calculation</th><th>Needs</th></tr></thead><tbody><tr><th>Shelf availability</th><td>Outlets where the product was in stock</td><td>In-stock outlets ÷ outlets checked</td><td>Place, date, outlets checked</td></tr><tr><th>Price per litre (or kg)</th><td>Shelf price adjusted for pack size</td><td>Shelf price ÷ pack size</td><td>Place, date, pack size, channel</td></tr><tr><th>Price gap</th><td>How far a rival is above or below you</td><td>(Rival − yours) ÷ yours, per litre</td><td>Both prices from the same place and period</td></tr><tr><th>Distribution coverage</th><td>Known outlets that stock you</td><td>Outlets stocking you ÷ known outlets in the area</td><td>An outlet list for the area</td></tr><tr><th>Change since last reading</th><td>What moved between two readings</td><td>Latest value − earlier value, same scope</td><td>Two readings with matching scope ${DEV}</td></tr></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Measure</th><th>What it counts</th><th>Calculation</th><th>Needs</th></tr></thead><tbody><tr><th>Shelf availability</th><td>Outlets where the product was in stock</td><td>In-stock outlets ÷ outlets checked</td><td>Place, date, outlets checked</td></tr><tr><th>Price per litre (or kg)</th><td>Shelf price adjusted for pack size</td><td>Shelf price ÷ pack size</td><td>Place, date, pack size, channel</td></tr><tr><th>Price gap</th><td>How far a rival is above or below you</td><td>(Rival − yours) ÷ yours, per litre</td><td>Both prices from the same place and period</td></tr><tr><th>Distribution coverage</th><td>Known outlets that stock you</td><td>Outlets stocking you ÷ known outlets in the area</td><td>An outlet list for the area</td></tr><tr><th>Change since last reading</th><td>What moved between two readings</td><td>Latest value − earlier value, same scope</td><td>Two readings with matching scope</td></tr></tbody></table></div>
   <h3 id="combined-measures">Combined measures</h3>
   <p>A combined measure is built from others. It is calculated only when its parts share the same place and period. Otherwise you see the parts separately.</p>
   <div class="ex"><div class="ex-h" role="tablist"><button type="button" class="ex-tab" role="tab" aria-selected="true">Preview</button><button type="button" class="ex-tab" role="tab" aria-selected="false">When parts do not match</button><span class="ex-l">Illustrative example</span></div><div class="ex-p" role="tabpanel"><div class="mdef"><div class="mdef-h"><span class="evc-k">Combined measure</span><b>Price gap per litre</b></div><p class="mdef-f">(Rival price per litre <span>−</span> your price per litre) <span>÷</span> your price per litre</p><dl class="evc-m"><div><dt>Built from</dt><dd>Price per litre, measured twice</dd></div><div><dt>Rule</dt><dd>Both prices from the same place and period</dd></div><div><dt>Example</dt><dd>₦2,480 vs ₦2,920 per litre: −15%</dd></div><div><dt>If the rule fails</dt><dd>No gap is shown. The mismatch is named</dd></div></dl></div></div><div class="ex-p" role="tabpanel" hidden><p class="ex-txt">A rival online price from October is not compared with your July shelf price from Kurmi Market. You see both, and the missing comparison is named as an <a href="#intelligence-gaps">Intelligence Gap</a>.</p></div></div>
@@ -796,7 +796,7 @@ const PAGES = [
   <p>Percentages cannot be averaged across areas. If availability is 33% across 9 kiosks in one market and 80% across 40 shops in another, the combined figure is 71% (35 of 49 outlets), not the 57% a simple average gives. Verisavo recalculates from the counts.</p>
   ${note("A measure is only as reliable as its evidence. A precise calculation on thin evidence is still thin. See <a href=\"#evidence-sources\">Evidence sources</a>.")}
   <h2 id="reading-charts">Reading market charts</h2>
-  <p>Charts in an answer are designed to show what else was happening, what you’re comparing against and where the evidence is thin. A chart shows the evidence. It is not a forecast. ${DEV}</p>
+  <p>Charts in an answer are designed to show what else was happening, what you’re comparing against and where the evidence is thin. A chart shows the evidence. It is not a forecast.</p>
   <h3 id="at-a-glance-charts">At a glance</h3>
   <ul class="glance"><li><a href="#reading-charts" data-h="reference-line">Reference line</a><span>A level that matters to you, such as a target price.</span></li><li><a href="#reading-charts" data-h="reference-area">Reference area</a><span>A period when something else was happening.</span></li><li><a href="#reading-charts" data-h="reference-point">Reference point</a><span>One dated event or Signal.</span></li><li><a href="#reading-charts" data-h="callout">Callout</a><span>A note that flags what is missing.</span></li></ul>
   <h3 id="reference-line">Reference line</h3>
@@ -833,7 +833,7 @@ const PAGES = [
   <p>SavoScouts earn VeriPoints only for work that passes verification. See <a href="#scout-rewards">SavoScout rewards</a>.</p>
   ${note("Choose Investigate this gap on any Intelligence Gap, or Create a task for a standalone brief. You pay only for responses that pass verification.")}
   <h2 id="scout-rewards">SavoScout rewards</h2>
-  <p>SavoScouts earn VeriPoints. Each task shows its VeriPoints before it is accepted, and they are added once the response passes checks. How people are rewarded affects the quality of what you get back, so VeriPoints reward accuracy, not volume. ${DEV}</p>
+  <p>SavoScouts earn VeriPoints. Each task shows its VeriPoints before it is accepted, and they are added once the response passes checks. How people are rewarded affects the quality of what you get back, so VeriPoints reward accuracy, not volume.</p>
   <h3 id="what-earns">What earns VeriPoints</h3>
   <ul><li><strong>Observations</strong> requested in a brief, such as a shelf price, a stock check or a photo of a display.</li><li><strong>Short questions</strong> that answer a specific Intelligence Gap, such as asking shopkeepers which pack sells best.</li></ul>
   <p>Every task comes from a brief tied to a real question, so contributors know what is asked, where and why.</p>
@@ -849,7 +849,7 @@ const PAGES = [
   <p>Only SavoScouts earn VeriPoints. The shopkeepers, traders and customers they speak to are never pressured, know who is asking and can decline.</p>
   ${note("How VeriPoints can be redeemed is confirmed for each country before tasks open there. A separate SavoScouts guide will cover it.")}` },
  { g: "Use Verisavo", id: "market-simulation", t: "Market Simulator", ic: "layers", crumb: "Use Verisavo", body: `
-  <p class="intro">Market Simulator is designed to help you test possibilities and compare what might happen before you commit. ${SOON}</p>
+  <p class="intro">Market Simulator is designed to help you test possibilities and compare what might happen before you commit.</p>
   <h2 id="what">What it will do</h2>
   <ul><li>Compare options, such as launching in one Abuja district or two</li><li>Show the assumptions behind each scenario</li><li>Test how sensitive an outcome is to price, distribution or demand</li></ul>
   <h2 id="how">How a scenario is built</h2>
@@ -885,15 +885,15 @@ const PAGES = [
    <tr><th>SavoScouts investigations</th><td>Investigate an Intelligence Gap, or create a standalone task, and get verified Ground-Level Intelligence back.</td><td>${NOW}</td></tr>
    <tr><th>Company Knowledge Base</th><td>Upload your own records privately so answers can use them.</td><td>${NOW}</td></tr>
   </tbody></table></div>
-  <h2 id="building">In development</h2>
-  <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th><th>Status</th></tr></thead><tbody>
-   <tr><th>Verification</th><td>Systematic reliability checks across sources and contributors.</td><td>${DEV}</td></tr>
-   <tr><th>Intelligence Network</th><td>Explore how businesses, products, places and events connect.</td><td>${DEV}</td></tr>
-   <tr><th>Market Memory</th><td>See how understanding of a market changes over time.</td><td>${DEV}</td></tr>
+  <h2 id="building">Being built</h2>
+  <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th></tr></thead><tbody>
+   <tr><th>Verification</th><td>Systematic reliability checks across sources and contributors.</td></tr>
+   <tr><th>Intelligence Network</th><td>Explore how businesses, products, places and events connect.</td></tr>
+   <tr><th>Market Memory</th><td>See how understanding of a market changes over time.</td></tr>
   </tbody></table></div>
   <h2 id="planned">Planned</h2>
   <div class="tbl"><table><thead><tr><th>Feature</th><th>What it means</th><th>Status</th></tr></thead><tbody>
-   <tr><th>Market Simulator</th><td>Compare possible outcomes under stated assumptions. Shown as Simulator in the workspace.</td><td>${SOON}</td></tr>
+   <tr><th>Market Simulator</th><td>Compare possible outcomes under stated assumptions. Shown as Simulator in the workspace.</td><td>${PLAN}</td></tr>
    <tr><th>Enterprise features</th><td>Team access and permissions, custom investigation coverage, team workflows and advanced analysis.</td><td>${PLAN}</td></tr>
   </tbody></table></div>
   ${note("No dates are published. A feature moves to early access when it is reliable enough for real decisions.")}` },
@@ -1059,8 +1059,8 @@ html body .doc:not(#a#b#c#d#e#f#g) .intro { font-size: 1.15rem !important; line-
 html body .doc:not(#a#b#c#d#e#f#g) h2 { margin: 52px 0 10px !important; font: 600 1.45rem/1.25 "Red Hat Display", sans-serif !important; letter-spacing: -.015em !important; color: #1F273F !important; }
 html body .doc:not(#a#b#c#d#e#f#g) h2 a.h-anchor { color: inherit !important; text-decoration: none !important; }
 html body .doc:not(#a#b#c#d#e#f#g) h3 { margin: 32px 0 6px !important; font: 600 1.12rem/1.35 "Red Hat Text", sans-serif !important; color: #1F273F !important; }
-html body .doc:not(#a#b#c#d#e#f#g) a:not(.cardx):not(.h-anchor):not(.btn) { color: #3A5292 !important; text-decoration: underline !important; text-decoration-color: #9DB9E3 !important; text-underline-offset: 3px !important; }
-html body .doc:not(#a#b#c#d#e#f#g) a:not(.cardx):not(.h-anchor):not(.btn):hover { text-decoration-color: #3A5292 !important; }
+html body .doc:not(#a#b#c#d#e#f#g) a:not(.cardx):not(.h-anchor):not(.btn):not(.pager a) { color: #3A5292 !important; text-decoration: underline !important; text-decoration-color: #9DB9E3 !important; text-underline-offset: 3px !important; }
+html body .doc:not(#a#b#c#d#e#f#g) a:not(.cardx):not(.h-anchor):not(.btn):not(.pager a):hover { text-decoration-color: #3A5292 !important; }
 /* notes: a thin line down the left, no box */
 html body .doc:not(#a#b#c#d#e#f#g) .callout { display: block !important; background: none !important; border: 0 !important; border-left: 3px solid #9DB9E3 !important; border-radius: 0 !important; padding: 2px 0 2px 18px !important; margin: 26px 0 !important; }
 html body .doc:not(#a#b#c#d#e#f#g) .callout > svg { display: none !important; }
