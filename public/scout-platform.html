@@ -3229,4 +3229,134 @@ select.in{cursor:pointer}
   new MutationObserver(function () { if (owner && !owner.isConnected) close(false); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<script>
+/* >>> scout guided tour: a spotlight that walks a visitor through the real SavoScout WhatsApp screens. Starts with ?tour=1 on the scout side. */
+(function () {
+  if (typeof SIDE === "undefined" || SIDE !== "scout" || window.vsScoutGuide) return;
+  var want = new URLSearchParams(location.search).get("tour");
+  var $1 = function (s) { var l = document.querySelectorAll(s), i; for (i = l.length - 1; i >= 0; i--) if (l[i].getClientRects().length) return l[i]; return null; };
+  var lastAgent = function () { var r = document.querySelectorAll(".wa-body .wa-row:not(.me)"); return r.length ? r[r.length - 1] : null; };
+  var subs0 = 0, auto = null, jobId = null;
+  var AM = { name: "Amara Okafor", email: "amara.okafor@example.com", phone: "+234 803 555 0142", dob: "1998-04-12", country: "Nigeria", city: "Lagos", idType: "National ID card", idNo: "48217730615", idFile: "amara-okafor-national-id.jpg" };
+  async function signUp() {
+    if (myScout()) return;
+    jFresh(); Object.assign(J, AM); if (!COUNTRIES[AM.country]) { J.country = Object.keys(COUNTRIES)[0]; J.city = COUNTRIES[J.country][0]; }
+    var doc = { name: J.name, email: J.email, phone: J.phone, dob: J.dob, country: J.country, city: J.city, cats: J.cats || [], idType: J.idType, idLast4: J.idNo.slice(-4), idFile: J.idFile, waRef: J.ref, waLinked: true, status: "verified", joinedAt: Date.now(), lastActive: Date.now(), tour: true };
+    J = null; W = null; try { localStorage.removeItem("vs-wa-" + S.me); } catch (e) {}
+    await put("scouts", S.me, doc); go("s-chat"); render();
+  }
+  function sendJob() { if (jobId && S.surveys[jobId]) return; jobId = sampleJob(); var tries = 0; (function t() { var s = S.surveys[jobId]; if (s && W) { jobAlert(Object.assign({ id: jobId }, s)); wSave(); render(); } else if (tries++ < 30) setTimeout(t, 100); })(); }
+  function jobBtn(a) { if (!W) return null; for (var i = W.msgs.length - 1; i >= 0; i--) { var m = W.msgs[i]; if (m.from === "agent" && m.buttons) { var j = m.buttons.findIndex(function (b) { return b.a === a; }); if (j >= 0) return document.querySelector('.wa-body [data-act="wa"][data-m="' + i + '"][data-v="' + j + '"]'); } } return null; }
+  function inJob() { return !!(W && W.cs && (W.cs.mode === "job")); }
+  /* answers the open task the way a careful SavoScout would, one message at a time */
+  function autoStep() {
+    if (!W || typing) return;
+    var c = W.cs; if (c.mode !== "job") { clearInterval(auto); auto = null; return; }
+    var li = W.msgs.length - 1, m = W.msgs[li];
+    var click = function (a) { if (!m || m.from !== "agent" || !m.buttons) return false; var j = m.buttons.findIndex(function (b) { return b.a === a; }); if (j < 0) return false; var el = document.querySelector('.wa-body [data-act="wa"][data-m="' + li + '"][data-v="' + j + '"]'); if (el) { el.click(); return true; } return false; };
+    if (click("submit") || click("numok") || click("loc")) return;
+    if (m && m.multi) { if ((c.multi || []).length) { if (click("multidone")) return; } else if (click("tog")) return; }
+    var q = typeof curQ === "function" ? curQ() : null;
+    if (c.needPhoto || (q && q.type === "photo")) return waPhoto({ name: "shelf-photo.jpg", size: 245760 });
+    if (click("ans") || click("route") || click("next") || click("ok")) return;
+    if (q && (q.type === "price" || q.type === "number")) { var u = (q.unit || "") + " " + (q.text || ""); return waText(q.type === "price" ? "1050" : /day/i.test(u) ? "3" : "2"); }
+    if (q) return waText("Well stocked in both shops I visited.");
+    if (m && m.buttons && m.buttons.length) { var el = document.querySelector('.wa-body [data-act="wa"][data-m="' + li + '"]:not([disabled])'); if (el) el.click(); }
+  }
+  var pendSub = function () { return mySubs().filter(function (x) { return x.status === "pending"; })[0]; };
+  var CH = ["Join", "Do a task", "Get verified"];
+  var STEPS = [
+    { card: true, chapters: true, t: "Follow Amara through her first task", x: "Amara is a trader in Lagos and a sample SavoScout. See how SavoScouts join, take tasks on WhatsApp and earn VeriPoints. The data is sample data. The screens are the real product.", go: "Start the full tour" },
+    { ch: 0, sel: function () { return myScout() ? null : $1('[data-act="jstep"][data-v="0"]'); }, t: "She joins with WhatsApp", x: "Sign-up takes a few minutes: her name, where she lives and an ID check, so businesses can trust what she sends.", go: "Sign her up for me", act: function () { signUp(); }, until: function () { return !!myScout() && !!document.querySelector(".wa"); }, wait: "Signing Amara up" },
+    { ch: 0, sel: function () { return $1(".waw .wa"); }, t: "Everything happens on WhatsApp", x: "Once she is verified, her tasks, questions and VeriPoints all come to her in a WhatsApp chat. There is no app to install." },
+    { ch: 0, sel: function () { return $1(".waw > .stack > .card"); }, t: "Her balance at a glance", x: "Available VeriPoints, points still being checked and the tasks she has sent." },
+    { ch: 1, sel: function () { var b = jobBtn("accept"); return b ? b.closest(".wa-b") : lastAgent(); }, enter: function () { if (myScout()) sendJob(); }, t: "A task near her", x: "A business needs cooking oil prices in Lagos. The task shows the place, how long it takes and the VeriPoints she earns once it is verified. Tap Accept task.", go: "Accept it for me", act: function () { var b = jobBtn("accept"); if (b) b.click(); }, until: inJob, wait: "Accepting the task" },
+    { ch: 1, sel: function () { return lastAgent(); }, enter: function () { subs0 = mySubs().length; }, t: "She answers in the chat", x: "She shares her location, then each question arrives one at a time. She taps an answer, types a number or sends a photo. Try one yourself, or let us answer for her.", go: "Answer for me", act: function () { if (!auto) auto = setInterval(autoStep, 650); }, until: function () { return mySubs().length > subs0 && !inJob(); }, wait: "Answering the questions" },
+    { ch: 2, sel: function () { return lastAgent(); }, t: "Checked before it counts", x: "Her location, the photo and her answers are checked, including whether they agree with other SavoScouts nearby. Nothing counts until it passes." },
+    { ch: 2, sel: function () { return $1(".waw > .stack > .card"); }, t: "Pending until verified", x: "Her VeriPoints show as pending while a reviewer checks her work, usually within 24 to 48 hours.", go: "Verify it now", act: function () { var p = pendSub(); if (p) patch("submissions", p.id, { status: "approved", reviewedAt: Date.now() }).then(function () { render(); }); }, until: function () { return !pendSub() && mySubs().some(function (x) { return x.status === "approved"; }); }, wait: "Checking her response" },
+    { ch: 2, sel: function () { return lastAgent(); }, t: "Verified. VeriPoints added.", x: "She is told in the chat as soon as her work is verified, and the VeriPoints move to her available balance." },
+    { ch: 2, sel: function () { return $1("#wa-in"); }, t: "She is in control", x: "She can type TASKS for new tasks, QUICK for one-question checks or BALANCE at any time. She can decline any task, and there are no minimum hours." },
+    { card: true, t: "Amara is a SavoScout", x: "She knows her market, and businesses can trust what she sends.", list: ["Joined on WhatsApp", "Took a task near her", "Her work was checked", "VeriPoints added once verified"], go: "Join SavoScouts", end: true }
+  ];
+  var i = -1, tm = null, ring, tip, dim, found = false, since = 0, running = false, held = null, drag = null;
+  function build() {
+    if (ring) return;
+    var css = document.createElement("style");
+    css.textContent = "#vst-ring{position:fixed;z-index:2147483500;pointer-events:none;border-radius:12px;box-shadow:0 0 0 3px #3A5292,0 0 0 9999px rgba(15,20,40,.42);transition:left .25s,top .25s,width .25s,height .25s}#vst-dim{position:fixed;inset:0;z-index:2147483500;background:rgba(15,20,40,.42)}#vst-ring[hidden],#vst-dim[hidden],#vst-tip[hidden]{display:none!important}" +
+        "#vst-tip{position:fixed;z-index:2147483501;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#1F273F;border:1px solid #DFDFDF;border-radius:14px;box-shadow:0 18px 50px rgba(31,39,63,.28);padding:16px;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:left}#vst-tip.vst-card{width:min(420px,calc(100vw - 24px));padding:22px}#vst-tip .vst-n{margin:0 0 4px;font-size:12px;color:#5B6478}#vst-tip h2{margin:0 0 6px;font:600 17px/1.3 inherit;color:#1F273F}#vst-tip.vst-card h2{font-size:21px}#vst-tip p.vst-x{margin:0!important;position:static!important;width:auto!important;max-width:none!important;color:#3D4559;font-size:14px}#vst-tip p.vst-w{margin:8px 0 0;font-size:12.5px;color:#3A5292}" +
+        "#vst-tip .vst-a{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}#vst-tip .vst-a .vst-sp{flex:1}#vst-tip button{font:500 13.5px/1 inherit;font-family:inherit;border-radius:9px;padding:10px 14px;cursor:pointer;border:1px solid #DFDFDF;background:#fff;color:#1F273F}#vst-tip button.vst-p{background:#1F273F;border-color:#1F273F;color:#fff}#vst-tip button.vst-p:hover{background:#2C3656}#vst-tip button.vst-q{border:0;background:none;padding:10px 4px;color:#5B6478;text-decoration:underline;text-underline-offset:2px}#vst-tip button:focus-visible{outline:2px solid #3A5292;outline-offset:2px}" +
+        "#vst-ring{animation:vst-pulse 1.8s ease-in-out infinite}@keyframes vst-pulse{0%,100%{box-shadow:0 0 0 3px #3A5292,0 0 0 9999px rgba(15,20,40,.42)}50%{box-shadow:0 0 0 6px rgba(58,82,146,.55),0 0 0 9999px rgba(15,20,40,.42)}}#vst-tip ul.vst-l{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}#vst-tip ul.vst-l li{padding-left:22px;position:relative;font-size:14px;color:#1F273F}#vst-tip ul.vst-l li::before{content:\"\";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2px solid #3A5292;border-bottom:2px solid #3A5292;transform:rotate(-45deg)}#vst-tip .vst-c{margin:14px 0 0;display:grid;gap:6px}#vst-tip .vst-c p{margin:0;font-size:12px;color:#5B6478}#vst-tip .vst-c button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#F9FAFE}#vst-tip .vst-c button:hover{border-color:#3A5292;background:#EEF1F6}#vst-tip .vst-c button small{font-size:12px;color:#5B6478;font-weight:400}#vst-tip{cursor:grab;touch-action:none}#vst-tip.vst-drag{cursor:grabbing;box-shadow:0 26px 70px rgba(31,39,63,.4);transition:none}#vst-tip button{cursor:pointer}#vst-grip{display:block;width:36px;height:4px;border-radius:4px;background:#DFDFDF;margin:-6px auto 10px}#vst-bar{height:3px;border-radius:3px;background:#EEF1F6;margin:0 0 12px;overflow:hidden}#vst-bar i{display:block;height:100%;background:#3A5292;transition:width .25s}@media (prefers-reduced-motion:reduce){#vst-ring,#vst-bar i{transition:none}#vst-ring{animation:none}}" + "#vst-tip{font-family:inherit}";
+    document.head.appendChild(css);
+    dim = document.createElement("div"); dim.id = "vst-dim"; ring = document.createElement("div"); ring.id = "vst-ring";
+    tip = document.createElement("div"); tip.id = "vst-tip"; tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite"); tip.setAttribute("aria-label", "SavoScouts guided tour");
+    document.body.appendChild(dim); document.body.appendChild(ring); document.body.appendChild(tip);
+    tip.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+      var k = b.getAttribute("data-k"), s = STEPS[i];
+      if (k === "skip") return stop();
+      if (k === "back") return show(Math.max(0, i - 1), true);
+      if (k === "go") { if (s.end) { stop(); join(); return; } if (s.act && s.until) { var met = false; try { met = s.until(); } catch (x) {} if (met) return show(i + 1); try { s.act(); } catch (x) {} since = Date.now(); s._acted = since; paint(); return; } return show(i + 1); }
+      if (k === "done") return stop();
+      if (k === "again") return restart();
+      if (k === "ch") { var c = +b.getAttribute("data-c"), n; for (n = 0; n < STEPS.length; n++) if (STEPS[n].ch === c) { if (c > 0 && !myScout()) { signUp().then(function () { show(n); }); return; } return show(n); } }
+    });
+    tip.addEventListener("pointerdown", function (e) { if (e.button > 0 || e.target.closest("button")) return; var r = tip.getBoundingClientRect(); drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId }; try { tip.setPointerCapture(e.pointerId); } catch (x) {} tip.classList.add("vst-drag"); e.preventDefault(); });
+    tip.addEventListener("pointermove", function (e) { if (!drag || e.pointerId !== drag.id) return; var vw = window.innerWidth, vh = window.innerHeight, x = Math.max(8, Math.min(vw - tip.offsetWidth - 8, e.clientX - drag.dx)), y = Math.max(8, Math.min(vh - tip.offsetHeight - 8, e.clientY - drag.dy)); held = { x: x, y: y }; tip.style.left = x + "px"; tip.style.top = y + "px"; });
+    var drop = function () { if (!drag) return; try { tip.releasePointerCapture(drag.id); } catch (x) {} drag = null; tip.classList.remove("vst-drag"); };
+    tip.addEventListener("pointerup", drop); tip.addEventListener("pointercancel", drop);
+    document.addEventListener("keydown", function (e) {
+      if (!running) return; if (e.key === "Escape") return stop();
+      var tg = e.target; if (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return;
+      if (e.key === "ArrowRight") { var nb = tip.querySelector('button[data-k="go"]'); if (nb) { e.preventDefault(); nb.click(); } }
+      if (e.key === "ArrowLeft") { var bb = tip.querySelector('button[data-k="back"]'); if (bb) { e.preventDefault(); bb.click(); } }
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function target(s) {
+    if (s.card || !s.sel) return null;
+    var el = s.sel(); if (!el || !el.getClientRects().length) return null;
+    if (!found) { found = true; try { el.scrollIntoView({ block: "center", inline: "nearest" }); } catch (x) {} }
+    var wb = el.closest && el.closest("#wa-body"); if (wb && el !== wb) { var br = wb.getBoundingClientRect(), er = el.getBoundingClientRect(); if (er.bottom > br.bottom || er.top < br.top) wb.scrollTop += er.bottom - br.bottom + 8; }
+    return { el: el, r: el.getBoundingClientRect() };
+  }
+  function paint() {
+    var s = STEPS[i]; if (!s) return;
+    var waiting = !!(s.until && since && Date.now() - since < 60000);
+    var html = '<span id="vst-grip" aria-hidden="true" title="Drag to move"></span><div id="vst-bar"><i style="width:' + Math.round((i + 1) / STEPS.length * 100) + '%"></i></div>' + (s.card ? "" : '<p class="vst-n">' + esc(CH[s.ch] || "") + " · Step " + i + " of " + (STEPS.length - 2) + "</p>") + "<h2>" + esc(s.t) + '</h2><p class="vst-x">' + esc(s.x) + "</p>" + (s.list ? '<ul class="vst-l">' + s.list.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") + (waiting && s.wait ? '<p class="vst-w">' + esc(s.wait) + "…</p>" : "") +
+      (s.chapters ? '<div class="vst-c"><p>Or go straight to a part</p>' + CH.map(function (c, k) { var n = STEPS.filter(function (z) { return z.ch === k; }).length; return '<button type="button" data-k="ch" data-c="' + k + '"><span>' + esc(c) + "</span><small>" + n + " steps</small></button>"; }).join("") + "</div>" : "") +
+      '<div class="vst-a">' + (i > 0 && !s.end ? '<button type="button" class="vst-q" data-k="skip">End tour</button>' : "") + (s.end ? '<button type="button" data-k="done">Keep exploring</button><button type="button" data-k="again">Replay</button>' : "") + '<span class="vst-sp"></span>' + (i > 1 && !s.end ? '<button type="button" data-k="back">Back</button>' : "") + (waiting ? "" : '<button type="button" class="vst-p" data-k="go">' + esc(s.go || "Next") + "</button>") + "</div>";
+    if (tip._h !== html) { tip.innerHTML = html; tip._h = html; }
+    tip.className = s.card ? "vst-card" : ""; tip.hidden = false;
+    var t = target(s), vw = window.innerWidth, vh = window.innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (!t) { ring.hidden = true; dim.hidden = !s.card; if (held) { tip.style.left = Math.max(8, Math.min(vw - tw - 8, held.x)) + "px"; tip.style.top = Math.max(8, Math.min(vh - th - 8, held.y)) + "px"; return; } tip.style.left = Math.max(12, (vw - tw) / 2) + "px"; tip.style.top = Math.max(12, s.card ? (vh - th) / 2 : vh - th - 24) + "px"; return; }
+    dim.hidden = true;
+    var r = t.r, pad = 6, L = Math.max(4, r.left - pad), T = Math.max(4, r.top - pad), Wd = Math.min(vw - L - 4, r.width + pad * 2), H = Math.min(vh - T - 4, r.height + pad * 2);
+    ring.hidden = false; ring.style.left = L + "px"; ring.style.top = T + "px"; ring.style.width = Wd + "px"; ring.style.height = H + "px";
+    var x = Math.min(vw - tw - 12, Math.max(12, L + Wd / 2 - tw / 2)), y;
+    if (L + Wd + 16 + tw < vw && H > th) { x = L + Wd + 16; y = Math.max(12, Math.min(vh - th - 12, T + H / 2 - th / 2)); }
+    else if (T + H + 12 + th < vh) y = T + H + 12; else if (T - 12 - th > 0) y = T - 12 - th; else { y = vh - th - 16; if (L + Wd + 12 + tw < vw) { x = L + Wd + 12; y = Math.max(12, Math.min(vh - th - 12, T)); } else if (L - 12 - tw > 0) { x = L - 12 - tw; y = Math.max(12, Math.min(vh - th - 12, T)); } }
+    if (held) { x = Math.max(8, Math.min(vw - tw - 8, held.x)); y = Math.max(8, Math.min(vh - th - 8, held.y)); }
+    if (!drag) { tip.style.left = x + "px"; tip.style.top = y + "px"; }
+  }
+  function tick() {
+    var s = STEPS[i]; if (!s) return;
+    if (s.until && s._acted) { var ok = false; try { ok = s.until(); } catch (x) {} if (ok) { var n = i + 1; setTimeout(function () { if (i === n - 1) show(n); }, 900); s._acted = 0; } }
+    paint();
+  }
+  function show(n, back) {
+    if (n >= STEPS.length) return stop();
+    i = n; found = false; since = 0; tip._h = ""; STEPS[i]._acted = 0; held = null; drag = null;
+    var s = STEPS[i]; if (!back && s.enter) { try { s.enter(); } catch (x) {} }
+    paint(); var b = tip.querySelector("button.vst-p"); if (b && s.card) b.focus();
+  }
+  function stop() { running = false; clearInterval(tm); if (auto) { clearInterval(auto); auto = null; } i = -1; if (ring) { ring.hidden = true; tip.hidden = true; dim.hidden = true; } }
+  async function restart() { stop(); jobId = null; var sc = myScout(); if (sc && sc.tour) { try { localStorage.removeItem("vs-wa-" + S.me); } catch (e) {} W = null; J = null; await remove("scouts", S.me); render(); } start(); }
+  /* the last screen hands over to the site's own SavoScout sign-up */
+  function join() { if (window.parent === window) return; try { if (window.parent.vsScoutJoin) { window.parent.vsScoutJoin(); return; } } catch (e) {} try { window.parent.postMessage({ vs: "scout-join" }, "*"); } catch (e) {} }
+  function start() { build(); running = true; clearInterval(tm); tm = setInterval(tick, 250); show(0); }
+  window.vsScoutGuide = function () { var sc = myScout(); if (sc && sc.tour) { restart(); return; } start(); };
+  if (want === "1") { var tries = 0; (function w() { if ((S.loaded || tries > 40) && document.querySelector("#app > *")) window.vsScoutGuide(); else { tries++; setTimeout(w, 100); } })(); }
+})();
+/* <<< scout guided tour */
+</script>
 </body></html>
