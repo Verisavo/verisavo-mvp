@@ -271,6 +271,14 @@ html,body,#app .main,#app .content{overflow-x:clip}
   .g2>.kpi>*:not(.ico),.g4>.kpi>*:not(.ico){font-size:12.5px;min-width:0;overflow-wrap:anywhere}
   .g2>.kpi .val,.g4>.kpi .val{font-size:22px!important}
 }
+/* Investigations: a slim strip of figures instead of the Overview's boxes */
+.sstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:2px}
+.sstrip::-webkit-scrollbar{display:none}
+.sstrip button{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:9px 15px;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;min-height:40px}
+.sstrip button b{color:var(--ink);font-weight:700}
+.sstrip button:hover{border-color:#80AADC;color:var(--ink)}
+.sstrip button.on{border-color:#80AADC;box-shadow:0 0 0 1px #80AADC;color:var(--ink);font-weight:600}
+@media (max-width:640px){.sstrip{margin:0 -16px 14px;padding:2px 16px}}
 .watabs{display:flex;align-items:center;max-width:520px;gap:6px;padding:5px;margin:0 0 14px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
 .watabs button{border:0;color:var(--ink-2);font:500 14px/1.2 inherit;font-family:inherit;padding:9px 16px;border-radius:9px;cursor:pointer;min-height:40px}
 .watabs button{background:var(--card);box-shadow:0 1px 2px rgba(11,20,26,.08)}
@@ -735,7 +743,7 @@ function cSurveys(r) {
   const list = sv.filter(s => (tab === 'all' || s.status === tab) && (!q || (s.title + ' ' + s.country + ' ' + (s.regions || []).join(' ') + (s.attrs ? ' ' + [wlab(CONTRIB, s.attrs.contribution || ''), labs(SCOUTCATS, s.attrs.scoutCats), labs(WHO, s.attrs.targets), wlab(METHOD, s.attrs.method), wlab(WHERE, s.attrs.exec), REMOTE(s.attrs.exec) ? 'remote' : s.attrs.exec === 'mixed' ? 'hybrid' : 'on-site', labs(EVID, s.evidence)].join(' ') : '')).toLowerCase().includes(q)));
   const ok = all.filter(s => s.status === 'approved').length, rev = all.filter(s => s.status !== 'pending').length;
   const body = `
-  <div class="grid g4">${kpi('Live investigations', counts.active, 'clip', '', 'c-surveys~live', 'Show live')}${kpi('SavoScout responses', fmt(all.length), 'send', '', 'c-responses', 'See all responses')}${kpi('Verified responses', fmt(ok), 'checkc', '', 'c-responses-approved', 'See verified responses')}${kpi('Verification rate', (rev ? pct(ok, rev) : 0) + '%', 'shield', '', 'c-responses-rejected', 'See what was not verified')}</div>
+  <nav class="sstrip" aria-label="Investigation figures">${[['Live', counts.active, 'c-surveys~live', tab === 'active', 'Show live investigations'], ['Responses', fmt(all.length), 'c-responses', false, 'See all responses'], ['Verified', fmt(ok), 'c-responses-approved', false, 'See verified responses'], ['Verification rate', (rev ? pct(ok, rev) : 0) + '%', 'c-responses-rejected', false, 'See what was not verified']].map(x => `<button type="button" class="${x[3] ? 'on' : ''}" data-go="${x[2]}" aria-label="${x[0]}: ${x[1]}. ${x[4]}"${x[3] ? ' aria-current="true"' : ''}><span>${x[0]}</span><b class="num">${x[1]}</b></button>`).join('')}</nav>
   <div class="card"><div class="head"><h2>Market investigations</h2><button class="btn" data-go="c-builder">${ic.search}Investigate market</button></div>
     <div class="tabs" role="tablist">${['all', 'active', 'paused', 'draft', 'completed'].map(k => `<button class="${tab === k ? 'on' : ''}" data-tab="surveyTab" data-v="${k}">${{all: 'All', active: 'Live', paused: 'Paused', draft: 'Draft', completed: 'Completed'}[k]} <span class="cnt num">${counts[k]}</span></button>`).join('')}</div>
     <div class="row" style="margin:14px 0"><label class="search" style="flex:1;max-width:360px">${ic.search}<input id="surveySearch" placeholder="Search by name, place, audience or method" value="${esc(S.ui.surveySearch)}"></label></div>
