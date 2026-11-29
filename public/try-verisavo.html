@@ -81,6 +81,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   .l-evi{left:5%}.l-ver{left:10%}
   main{padding-bottom:40px}
   .grid,.grid::before,.grid::after{background-position:center}
+  main > div:first-child{display:contents}
+  main h1{order:1}main .lead{order:2}main .acts{order:4;margin-top:22px}main .fine{order:5}
+  .stack{order:3;margin-top:22px}.deck{zoom:.72}
   .tag{display:none}
 }
 @media (prefers-reduced-motion:reduce){.sig,.lay,.fade,.deck{transition:none}}
