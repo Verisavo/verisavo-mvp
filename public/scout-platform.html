@@ -144,7 +144,7 @@ textarea.in{height:auto;min-height:84px;padding:10px 14px;resize:vertical}
 .between{justify-content:space-between}
 .stack{display:grid;gap:12px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
-.kv:last-child{border-bottom:0}
+.kv:last-child{border-bottom:0}.card.sc-dcard{gap:0!important}.card.sc-dcard>.row{margin-bottom:6px}.card.sc-dcard .kv{padding:10px 0}
 .kv span:first-child{color:var(--ink-2)}
 .empty{text-align:center;padding:36px 16px;color:var(--ink-2);display:grid;gap:10px;justify-items:center}
 .empty svg{width:28px;height:28px;color:var(--ink-3)}
@@ -2366,7 +2366,7 @@ function waView(r) {
       ${c.mode === 'idle' && !typing && S.canWrite ? `<div class="wa-sugg" aria-label="Suggested messages">${['Any tasks around me?', 'What’s my balance?', 'Refer a friend', 'How does this work?'].map(x => `<button type="button" data-act="wasay" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<button type="button" class="wa-down" data-act="wadown" aria-label="Scroll to the latest message" title="Latest message" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><form class="wa-comp" id="waform"><label class="wa-cam" title="Send a photo" aria-label="Send a photo">${ic.camera}<input type="file" accept="image/*" id="wa-file"></label><button type="button" class="wa-cam wa-mic" data-act="wavoice" title="Send a voice note" aria-label="Send a voice note">${ic.mic}</button><input id="wa-in" placeholder="Message" autocomplete="off" ${S.canWrite ? '' : 'disabled'}><button class="wa-send" aria-label="Send">${ic.send}</button></form>
     </div>
     <div class="stack">
-      <div class="card stack"><div class="row" style="flex-wrap:nowrap"><div class="avatar">${initials(sc.name)}</div><div style="min-width:0"><b>${esc(sc.name)}</b><div class="faint" style="font-size:12px">${esc(sc.city)}, ${esc(sc.country)}</div></div><span class="pill ok" style="margin-left:auto">${ic.check}WhatsApp linked</span></div>
+      <div class="card stack sc-dcard"><div class="row" style="flex-wrap:nowrap"><div class="avatar">${initials(sc.name)}</div><div style="min-width:0"><b>${esc(sc.name)}</b><div class="faint" style="font-size:12px">${esc(sc.city)}, ${esc(sc.country)}</div></div><span class="pill ok" style="margin-left:auto">${ic.check}WhatsApp linked</span></div>
         <div class="kv"><span>WhatsApp number</span><b class="num">${esc(sc.phone || '—')}</b></div><div class="kv"><span>Available points</span><b class="num">${pts(w.available)}</b></div><div class="kv"><span>Pending verification</span><b class="num">${pts(w.pending)}</b></div><div class="kv"><span>Tasks submitted</span><b class="num">${mySubs().length}</b></div></div>
       <div class="note">${ic.info}<span>Scouts work only through WhatsApp in this MVP. This panel simulates the chat; in production the same messages go through the WhatsApp Business API. Try typing <b>TASKS</b>, <b>QUICK</b>, <b>PRACTICE</b>, <b>LANGUAGE</b>, <b>BALANCE</b>, <b>CONVERT</b> or <b>CANT</b>.</span></div>
       
