@@ -1,5 +1,8 @@
 <!doctype html><html><head>
-<style>html.vs-boot body{visibility:hidden}</style><script>/* show the page only once all of it has loaded and drawn, so half-styled content never flashes */(function(){var d=document.documentElement;d.classList.add("vs-boot");var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("vs-boot")})})};document.addEventListener("DOMContentLoaded",go);setTimeout(go,3000)})()</script><meta charset=utf8>
+<style>html.vs-boot body{visibility:hidden}
+/* tap areas: bigger touch targets with no visible change */
+.search input{align-self:stretch;height:100%}button.link{padding-top:5px;padding-bottom:5px;margin-top:-5px;margin-bottom:-5px}
+</style><script>/* show the page only once all of it has loaded and drawn, so half-styled content never flashes */(function(){var d=document.documentElement;d.classList.add("vs-boot");var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("vs-boot")})})};document.addEventListener("DOMContentLoaded",go);setTimeout(go,3000)})()</script><meta charset=utf8>
 <script>document.documentElement.setAttribute("data-theme","light")</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Verisavo Scout Platform</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2991,7 +2994,7 @@ window.vsTourAddResponses = async function (sid, n) {
 /* Investigations app: same quiet system as the Assistant. Tokens first, then the few shapes the tokens don't reach. */
 :root, :root[data-theme="light"] {
   --primary: #1F273F; --primary-2: #1F273F; --primary-3: #3A5292; --primary-100: #EEF1F6; --primary-200: #DDE3EE;
-  --ink: #1D1D1F; --ink-2: #6E6E73; --ink-3: #6E6E73; --ink-4: #8E8E93;
+  --ink: #1F273F; --ink-2: #6E6E73; --ink-3: #6E6E73; --ink-4: #8E8E93;
   --bg: #FFFFFF; --paper: #EEF1F6; --card: #FFFFFF; --line: #DFDFDF; --field: #EEF1F6;
   --ok: #17704A; --ok-bg: #E7F5EC; --warn: #A85A0A; --warn-bg: #FFF4E3; --err: #B9304A; --err-bg: #FCEBEE; --info: #3A5292; --info-bg: #EEF1F6;
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -16px rgba(0,0,0,.16);
@@ -3196,7 +3199,7 @@ a { text-underline-offset: 2px; }
 /* neutral theme v1: same colours, font and text size as the Assistant chat */
 :root, :root[data-theme="light"] {
   --primary: #3B5D8A; --primary-2: #3B5D8A; --primary-3: #3F74B5; --primary-100: #E6EEF7; --primary-200: #CDDDEF;
-  --ink: #3A3A3C; --ink-2: #6D6C71; --ink-3: #6D6C71; --ink-4: #A2A1A6;
+  --ink: #1F273F; --ink-2: #6D6C71; --ink-3: #6D6C71; --ink-4: #A2A1A6;
   --paper: #EEF1F6; --line: #DFDFDF; --field: #EEF1F6; --info: #3B5D8A; --info-bg: #E6EEF7;
   --f: "Red Hat Text", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
@@ -3233,7 +3236,7 @@ h1, h2, h3, h4 { font-family: "Red Hat Display", var(--f); letter-spacing: 0; }
     '.vsb button{flex:none;width:12px;height:10px;padding:0;margin:0;border:0;background:none;cursor:pointer;position:relative}' +
     '.vsb button::before{content:"";position:absolute;left:2px;top:2px;border-left:4px solid transparent;border-right:4px solid transparent}' +
     '.vsb .vsb-up::before{border-bottom:5px solid #8E8D92}.vsb .vsb-dn::before{border-top:5px solid #8E8D92}' +
-    '.vsb .vsb-up:hover::before{border-bottom-color:#3A3A3C}.vsb .vsb-dn:hover::before{border-top-color:#3A3A3C}' +
+    '.vsb .vsb-up:hover::before{border-bottom-color:#1F273F}.vsb .vsb-dn:hover::before{border-top-color:#1F273F}' +
     '.vsb-tr{position:relative;flex:1;width:10px;border-radius:5px;background:#EEF1F6;cursor:pointer}' +
     '.vsb-th{position:absolute;left:0;top:0;width:10px;border-radius:5px;background:#8E8D92;cursor:grab;transition:background .15s}' +
     '.vsb-th:hover,.vsb-th:active{background:#6D6C71}';
@@ -3255,7 +3258,7 @@ h1, h2, h3, h4 { font-family: "Red Hat Display", var(--f); letter-spacing: 0; }
     var host = el.parentNode; if (!host || host.nodeType !== 1) return;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var bar = document.createElement('div'); bar.className = 'vsb'; bar.setAttribute('aria-hidden', 'true'); bar.hidden = true;
-    bar.innerHTML = '<button type="button" class="vsb-up" tabindex="-1"></button><span class="vsb-tr"><i class="vsb-th"></i></span><button type="button" class="vsb-dn" tabindex="-1"></button>';
+    bar.innerHTML = '<button type="button" class="vsb-up" tabindex="-1" aria-label="Scroll up"></button><span class="vsb-tr"><i class="vsb-th"></i></span><button type="button" class="vsb-dn" tabindex="-1" aria-label="Scroll down"></button>';
     host.appendChild(bar); el._vsb = bar; bar._el = el; el.classList.add('vsb-on');
     var tr = bar.querySelector('.vsb-tr'), th = bar.querySelector('.vsb-th'), busy = false;
     function sync() {
