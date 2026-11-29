@@ -301,6 +301,16 @@ html,body,#app .main,#app .content{overflow-x:clip}
 html:not(.vst-run) .waw{grid-template-columns:minmax(0,520px)}
 html:not(.vst-run) .waw.tab-chat>.stack{display:none}
 html:not(.vst-run) .waw.tab-info>.wa:not(.full){display:none}
+html:not(.vst-run) .waw.tab-refs>.wa:not(.full),html:not(.vst-run) .waw.tab-refs>.stack:not(.rf){display:none}
+.watabs .ts{display:none}
+@media (max-width:520px){.watabs .tl{display:none}.watabs .ts{display:inline}}
+.rf-hero h2{margin:0 0 6px}.rf-hero p{margin:0 0 14px;line-height:1.5}
+.rf-code{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:0 0 14px}
+.rf-code>div{display:grid;gap:3px;padding:12px 14px;border:1px dashed #80AADC;border-radius:12px;background:#F9FAFE;font-size:12px}
+.rf-code b{font-size:15px;color:var(--ink)}.rf-link{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.rf-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rf-row:first-of-type{border-top:0}
+.rf-how{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
 html.vst-run .watabs{display:none}
 /* --- WhatsApp chat, polished: tails, ticks, reactions, day labels, voice notes, photos, map --- */
 .wa{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;box-shadow:0 1px 2px rgba(31,39,63,.06),0 10px 22px -8px rgba(31,39,63,.18),0 30px 60px -24px rgba(31,39,63,.32)!important;border-color:#DFDFDF}
@@ -600,13 +610,24 @@ const subsOf = (sid) => subs().filter(s => s.surveyId === sid);
 const myScout = () => S.scouts[S.me] ? {id: S.me, ...S.scouts[S.me]} : null;
 const mySubs = () => subs().filter(s => s.scoutId === S.me);
 const myTx = () => arr('transactions').filter(t => t.scoutId === S.me).sort((a, b) => b.createdAt - a.createdAt);
+/* demo accounts: every SavoScout starts with a 15 VeriPoint welcome bonus. Referrals pay 5 VeriPoints once the friend's first task is verified */
+const WELCOME_PTS = 15, REF_PTS = 5;
+function myRefs() {
+  const sc = myScout(); if (!sc) return [];
+  if (Array.isArray(sc.refs)) return sc.refs;
+  const ng = sc.country === 'Nigeria', d = 86400000, t0 = sc.createdAt || Date.now();
+  return [{name: ng ? 'Chinedu Obi' : 'Kwame Asante', status: 'joined', at: t0 + d}, {name: ng ? 'Halima Bello' : 'Efua Mensah', status: 'invited', at: t0 + 2 * d}];
+}
+const refCode = () => { const sc = myScout() || {}; return ((sc.name || 'SCOUT').split(' ')[0].toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'SCOUT') + String(sc.phone || '000').replace(/\D/g, '').slice(-3); };
+const refLink = () => 'verisavo.com/join?ref=' + refCode();
 function wallet() {
   const ms = mySubs();
+  const rf = myRefs(), refOk = rf.filter(x => x.status === 'verified').length * REF_PTS, refPend = rf.filter(x => x.status === 'joined').length * REF_PTS;
   const earned = ms.filter(s => s.status === 'approved').reduce((a, s) => a + (s.reward || 0), 0);
   const pending = ms.filter(s => s.status === 'pending').reduce((a, s) => a + (s.reward || 0), 0);
   const out = myTx().filter(t => t.kind === 'withdrawal' && t.status !== 'failed').reduce((a, t) => a + t.amountPts, 0);
   const qk = myTx().filter(t => t.kind === 'quick'), qOk = qk.filter(t => t.status === 'approved').reduce((a, t) => a + t.amountPts, 0), qPend = qk.filter(t => t.status === 'pending').reduce((a, t) => a + t.amountPts, 0);
-  return {earned: earned + qOk, pending: pending + qPend, available: Math.max(0, earned + qOk - out), withdrawn: out};
+  return {earned: earned + qOk + WELCOME_PTS + refOk, pending: pending + qPend + refPend, available: Math.max(0, earned + qOk + WELCOME_PTS + refOk - out), withdrawn: out, welcome: WELCOME_PTS, refOk, refPend};
 }
 
 /* ---------------- routing ---------------- */
@@ -1952,7 +1973,7 @@ function wSave() { try { localStorage.setItem(wKey(), JSON.stringify({msgs: W.ms
 const say = (text, buttons, extra = {}) => W.msgs.push({from: 'agent', text: L(text), buttons: buttons ? buttons.map(b => ({...b, l: L(b.l)})) : null, t: Date.now(), ...extra});
 const mine = (text, extra = {}) => W.msgs.push({from: 'me', text, t: Date.now(), ...extra});
 function reply(fn, delay = 500) { typing = true; render(); setTimeout(() => { typing = false; fn(); wSave(); render(); }, delay); }
-const MENU = () => [{l: 'Find tasks', a: 'jobs'}, ...(W && W.seen && !W.seen.practice ? [{l: 'Practice task', a: 'practice'}] : []), {l: 'Quick check', a: 'quick'}, {l: 'My balance', a: 'balance'}, {l: 'My tasks', a: 'myjobs'}, {l: 'Convert points', a: 'withdraw'}, {l: 'Help', a: 'help'}];
+const MENU = () => [{l: 'Find tasks', a: 'jobs'}, ...(W && W.seen && !W.seen.practice ? [{l: 'Practice task', a: 'practice'}] : []), {l: 'Quick check', a: 'quick'}, {l: 'My balance', a: 'balance'}, {l: 'My tasks', a: 'myjobs'}, {l: 'Convert points', a: 'withdraw'}, {l: 'Refer a friend', a: 'refer'}, {l: 'Help', a: 'help'}];
 const first = () => (myScout() || {name: 'there'}).name.split(' ')[0];
 
 function waSync() {
@@ -1962,7 +1983,7 @@ function waSync() {
   if (!W.seen) {
     W.seen = {subs: {}, surveys: {}};
     ms.forEach(s => W.seen.subs[s.id] = s.status);
-    say(`Hi ${first()} 👋 Welcome to *Verisavo SavoScouts*!\nI'm your Verisavo agent, and I'm here to help. I'll send you paid tasks near *${sc.city}*, walk you through each one, and let you know the moment your work is verified ✅\nYou can ask me things in your own words too, like "any tasks around me?"\n\nNew here? Reply *PRACTICE* to try a practice task first. It takes a minute, nothing is sent, and it shows you how every task works.\nReply *MENU* at any time.`, MENU());
+    say(`Hi ${first()} 👋 Welcome to *Verisavo SavoScouts*!\nWe've added a *${WELCOME_PTS} VeriPoint welcome bonus* to your account 🎁\nI'm your Verisavo agent, and I'm here to help. I'll send you paid tasks near *${sc.city}*, walk you through each one, and let you know the moment your work is verified ✅\nYou can ask me things in your own words too, like "any tasks around me?"\n\nNew here? Reply *PRACTICE* to try a practice task first. It takes a minute, nothing is sent, and it shows you how every task works.\nReply *MENU* at any time.`, MENU());
     const near = recSurveys().filter(s => s.country === sc.country).slice(0, 1);
     act.forEach(s => W.seen.surveys[s.id] = 1);
     near.forEach(s => jobAlert(s));
@@ -2176,7 +2197,7 @@ function waAct(a, v) {
     mine('Dispute'); patch('submissions', v, {disputed: true, disputedAt: Date.now()});
     return reply(() => say(`*Dispute sent* ✓\n${x.surveyTitle}\nA different reviewer will look at it within 3 days. I will message you here with the result.`, MENU()));
   }
-  if (a === 'balance') return reply(() => { const lv = scoutLevel(S.me); say(`Sure, here you go 👇\n*Your balance*\nAvailable: *${fmt(w.available, 2)} pts* (about ${money(w.available * PT_USD)})\nPending verification: ${fmt(w.pending, 2)} pts\nTotal earned: ${fmt(w.earned, 2)} pts\nConverted: ${fmt(w.withdrawn, 2)} pts\n\nLevel: *${lv.name}*${lv.next ? '\n' + lv.next : ''}\n_Levels come from verified responses, not from VeriPoints._`, [{l: 'Convert points', a: 'withdraw'}, {l: 'Find tasks', a: 'jobs'}]); });
+  if (a === 'balance') return reply(() => { const lv = scoutLevel(S.me); say(`Sure, here you go 👇\n*Your balance*\nAvailable: *${fmt(w.available, 2)} pts* (about ${money(w.available * PT_USD)})\nPending verification: ${fmt(w.pending, 2)} pts\nTotal earned: ${fmt(w.earned, 2)} pts\n_Includes your ${fmt(w.welcome, 0)} pt welcome bonus${w.refOk ? ' and ' + fmt(w.refOk, 0) + ' pts from referrals' : ''}._\nConverted: ${fmt(w.withdrawn, 2)} pts\n\nLevel: *${lv.name}*${lv.next ? '\n' + lv.next : ''}\n_Levels come from verified responses, not from VeriPoints._`, [{l: 'Convert points', a: 'withdraw'}, {l: 'Find tasks', a: 'jobs'}]); });
   if (a === 'myjobs') {
     const ms = mySubs().slice(0, 6), lab = {pending: 'Under review', approved: 'Verified ✓', rejected: 'Not approved'};
     return reply(() => ms.length ? say(`*Your recent tasks*\n\n${ms.map(s => `*${s.surveyTitle}*\n${lab[s.status]} · ${fmt(s.reward, 2)} pts · ${dt(s.createdAt)}`).join('\n\n')}`, [{l: 'Find tasks', a: 'jobs'}, {l: 'My balance', a: 'balance'}]) : say('You have not submitted any tasks yet.', [{l: 'Find tasks', a: 'jobs'}]));
@@ -2199,12 +2220,16 @@ function waAct(a, v) {
     put('transactions', uid('tx'), {scoutId: S.me, kind: 'withdrawal', amountPts: amt, method, status: 'pending', createdAt: Date.now(), channel: 'whatsapp'});
     return reply(() => say(`Done ✅\nI've requested *${fmt(amt, 2)} VeriPoints* as ${method}. I'll message you here as soon as it's been sent 🙏`, MENU()));
   }
+  if (a === 'refer') {
+    const rf = myRefs(), j = rf.filter(x => x.status === 'joined').length, ok = rf.filter(x => x.status === 'verified').length;
+    return reply(() => say(`Love that you want to bring friends along 🙌\nShare your link and you'll get *${REF_PTS} VeriPoints* for each friend whose first task is verified.\n\nYour code: *${refCode()}*\nYour link: ${refLink()}\n\nSo far: ${rf.length} invited · ${j + ok} joined · ${fmt(w.refOk, 2)} pts earned${w.refPend ? ' · ' + fmt(w.refPend, 2) + ' pts on the way ⏳' : ''}`, [{l: 'Find tasks', a: 'jobs'}, {l: 'My balance', a: 'balance'}]));
+  }
   if (a === 'help') return reply(() => say('Happy to explain 😊\n*How it works*\n1. I send you tasks near you.\n2. Accept a task and share your location at the market.\n3. Answer the questions and send photos.\n4. Your response is checked and I credit your VeriPoints.\n\n*Good to know*\nYou always see the time, VeriPoints and evidence needed before you accept.\nIf you cannot complete a task, reply CANT. It does not count against you.\nYou can change an answer before you submit.\n\n*Commands*\nMENU · TASKS · QUICK · PRACTICE · BALANCE · MY TASKS · CONVERT · CANT · LANGUAGE · HELP', MENU()));
 }
 function waText(txt) {
   const t = txt.trim(); if (!t) return;
   const c = W.cs, low = t.toLowerCase();
-  const cmd = {menu: 'menu', hi: 'menu', hello: 'menu', start: 'menu', jobs: 'jobs', job: 'jobs', 'find jobs': 'jobs', 'find tasks': 'jobs', tasks: 'jobs', task: 'jobs', balance: 'balance', 'my balance': 'balance', 'my jobs': 'myjobs', 'my tasks': 'myjobs', withdraw: 'withdraw', help: 'help', cancel: 'cancel', convert: 'withdraw', 'convert points': 'withdraw', quick: 'quick', 'quick check': 'quick', practice: 'practice', 'practice task': 'practice', language: 'lang', lang: 'lang', cant: 'cant', 'can’t': 'cant', "can't": 'cant', cannot: 'cant'}[low];
+  const cmd = {menu: 'menu', hi: 'menu', hello: 'menu', start: 'menu', jobs: 'jobs', job: 'jobs', 'find jobs': 'jobs', 'find tasks': 'jobs', tasks: 'jobs', task: 'jobs', balance: 'balance', 'my balance': 'balance', 'my jobs': 'myjobs', 'my tasks': 'myjobs', withdraw: 'withdraw', help: 'help', cancel: 'cancel', convert: 'withdraw', 'convert points': 'withdraw', refer: 'refer', referral: 'refer', referrals: 'refer', invite: 'refer', 'refer a friend': 'refer', quick: 'quick', 'quick check': 'quick', practice: 'practice', 'practice task': 'practice', language: 'lang', lang: 'lang', cant: 'cant', 'can’t': 'cant', "can't": 'cant', cannot: 'cant'}[low];
   if (c.mode === 'job' && c.located && !cmd) {
     const q = curQ();
     if (c.needPhoto || (q && q.type === 'photo')) { mine(t); return reply(() => say('Please send a *photo* using the camera button below.')); }
@@ -2243,6 +2268,7 @@ function waText(txt) {
   if (c.mode === 'idle') {
     /* plain questions, answered the way a helpdesk would */
     if (/\b(tasks?|jobs?|work|gigs?)\b|anything (around|near)|available/i.test(low)) return waAct('jobs');
+    if (/refer|invite|friend/i.test(low)) return waAct('refer');
     if (/balance|points|veripoints|earn/i.test(low)) return waAct('balance');
     if (/^(thanks|thank you|thank u|thx|ok|okay|great|nice|cool|alright)\b/i.test(low)) return reply(() => say(`You're welcome, ${first()} 🙏\nI'm right here whenever you need me.`));
     if (/how (does|do) (this|it|i)|what (is|can)|explain/i.test(low)) return waAct('help');
@@ -2307,20 +2333,32 @@ function waView(r) {
     const btns = m.buttons ? `<div class="wa-btns">${m.buttons.map((b, j) => { const sel = m.multi && live && (c.multi || []).includes(b.v); return `<button class="wa-btn ${sel ? 'sel' : ''}" ${live ? `data-act="wa" data-m="${i}" data-v="${j}"` : 'disabled'}>${sel ? '✓ ' : ''}${esc(b.l)}</button>`; }).join('')}</div>` : '';
     return `${chip}<div class="wa-row${tail}${fresh}"><div class="wa-b">${fmtMsg(m.text)}${m.ex ? PHOTO_EX : ''}<span class="wa-t">${hm(m.t)}</span>${btns}</div></div>`;
   }).join('');
-  WATAB = r.page === 'details' ? 'info' : 'chat';
-  const body = `<div class="watabs" role="tablist" aria-label="Chat and SavoScout details"><button type="button" role="tab" aria-selected="${WATAB === 'chat'}" data-go="s-chat">WhatsApp chat</button><button type="button" role="tab" aria-selected="${WATAB === 'info'}" data-go="s-details">SavoScout details</button><button type="button" class="watabs-x" data-act="wareset" title="Clear chat history" aria-label="Clear chat history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 2.500l-9 9"/><path d="M9.300 8.800l4.400 4.400"/><path d="M9.300 8.800L2.800 13.600l7.100 7.100 3.800-7.500"/><path d="M10.400 11.100l-4.800 5.200M12.100 12.800l-4.200 5.800"/></svg><span>Clear chat history</span></button></div><div class="waw tab-${WATAB}">
+  WATAB = r.page === 'details' ? 'info' : r.page === 'referrals' ? 'refs' : 'chat';
+  const body = `<div class="watabs" role="tablist" aria-label="Chat and SavoScout details"><button type="button" role="tab" aria-selected="${WATAB === 'chat'}" data-go="s-chat"><span class="tl">WhatsApp chat</span><span class="ts">Chat</span></button><button type="button" role="tab" aria-selected="${WATAB === 'info'}" data-go="s-details"><span class="tl">SavoScout details</span><span class="ts">Details</span></button><button type="button" role="tab" aria-selected="${WATAB === 'refs'}" data-go="s-referrals">Referrals</button><button type="button" class="watabs-x" data-act="wareset" title="Clear chat history" aria-label="Clear chat history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 2.500l-9 9"/><path d="M9.300 8.800l4.400 4.400"/><path d="M9.300 8.800L2.800 13.600l7.100 7.100 3.800-7.500"/><path d="M10.400 11.100l-4.800 5.200M12.100 12.800l-4.200 5.800"/></svg><span>Clear chat history</span></button></div><div class="waw tab-${WATAB}">
     ${WAFULL ? '<div class="wa-bd" data-act="wafull"></div>' : ''}<div class="wa ${WAFULL ? 'full' : ''}" aria-label="WhatsApp chat with the Verisavo agent"${WAFULL ? ' role="dialog" aria-modal="true"' : ''}>
       <div class="wa-head"><span class="wa-av"><img src="data:image/png;base64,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" alt="" style="height:20px;width:auto"></span><div style="min-width:0;flex:1"><div class="wa-hn"><span>Verisavo Agent</span><svg viewBox="0 0 16 16" aria-label="Verified business" role="img"><path d="M8 .8l1.9 1.300 2.300-.100.800 2.100 1.800 1.400-.600 2.200.600 2.200-1.800 1.400-.800 2.100-2.300-.100L8 15.200l-1.900-1.300-2.300.100-.800-2.100-1.800-1.400.600-2.200-.600-2.200 1.800-1.400.800-2.100 2.300.100z" fill="#80AADC"/><path d="M5.200 8.200l1.900 1.900 3.700-4" fill="none" stroke="#1F273F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wa-hs${typing ? ' on' : ''}" aria-live="polite">${typing ? 'typing…' : 'online'}</div></div><span class="wa-hic" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4.500 6a2 2 0 0 1 2-2z"/></svg></span></span><button class="wa-exp" data-act="wafull" aria-pressed="${WAFULL}" aria-label="${WAFULL ? 'Exit full screen' : 'Open chat full screen'}" title="${WAFULL ? 'Exit full screen' : 'Full screen'}">${WAFULL ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button></div>
       <div class="wa-body" id="wa-body"><div class="wa-sys">This is a simulated WhatsApp chat with the official Verisavo business account.</div>${bubbles}${typing ? '<div class="wa-row t wfresh"><div class="wa-b wa-typing" aria-label="Verisavo is typing"><i></i><i></i><i></i></div></div>' : ''}</div>
-      ${c.mode === 'idle' && !typing && S.canWrite ? `<div class="wa-sugg" aria-label="Suggested messages">${['Any tasks around me?', 'What’s my balance?', 'How does this work?'].map(x => `<button type="button" data-act="wasay" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<form class="wa-comp" id="waform"><label class="wa-cam" title="Send a photo" aria-label="Send a photo">${ic.camera}<input type="file" accept="image/*" id="wa-file"></label><button type="button" class="wa-cam wa-mic" data-act="wavoice" title="Send a voice note" aria-label="Send a voice note">${ic.mic}</button><input id="wa-in" placeholder="Message" autocomplete="off" ${S.canWrite ? '' : 'disabled'}><button class="wa-send" aria-label="Send">${ic.send}</button></form>
+      ${c.mode === 'idle' && !typing && S.canWrite ? `<div class="wa-sugg" aria-label="Suggested messages">${['Any tasks around me?', 'What’s my balance?', 'Refer a friend', 'How does this work?'].map(x => `<button type="button" data-act="wasay" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<form class="wa-comp" id="waform"><label class="wa-cam" title="Send a photo" aria-label="Send a photo">${ic.camera}<input type="file" accept="image/*" id="wa-file"></label><button type="button" class="wa-cam wa-mic" data-act="wavoice" title="Send a voice note" aria-label="Send a voice note">${ic.mic}</button><input id="wa-in" placeholder="Message" autocomplete="off" ${S.canWrite ? '' : 'disabled'}><button class="wa-send" aria-label="Send">${ic.send}</button></form>
     </div>
     <div class="stack">
       <div class="card stack"><div class="row" style="flex-wrap:nowrap"><div class="avatar">${initials(sc.name)}</div><div style="min-width:0"><b>${esc(sc.name)}</b><div class="faint" style="font-size:12px">${esc(sc.city)}, ${esc(sc.country)}</div></div><span class="pill ok" style="margin-left:auto">${ic.check}WhatsApp linked</span></div>
         <div class="kv"><span>WhatsApp number</span><b class="num">${esc(sc.phone || '—')}</b></div><div class="kv"><span>Available points</span><b class="num">${fmt(w.available, 2)}</b></div><div class="kv"><span>Pending verification</span><b class="num">${fmt(w.pending, 2)}</b></div><div class="kv"><span>Tasks submitted</span><b class="num">${mySubs().length}</b></div></div>
       <div class="note">${ic.info}<span>Scouts work only through WhatsApp in this MVP. This panel simulates the chat; in production the same messages go through the WhatsApp Business API. Try typing <b>TASKS</b>, <b>QUICK</b>, <b>PRACTICE</b>, <b>LANGUAGE</b>, <b>BALANCE</b>, <b>CONVERT</b> or <b>CANT</b>.</span></div>
       
-    </div></div>`;
-  return shell(r, WATAB === 'info' ? 'SavoScout details' : 'SavoScout on WhatsApp', body);
+    </div>${WATAB === 'refs' ? refsView(w) : ''}</div>`;
+  return shell(r, WATAB === 'info' ? 'SavoScout details' : WATAB === 'refs' ? 'Referrals' : 'SavoScout on WhatsApp', body);
+}
+
+function refsView(w) {
+  const rf = myRefs(), j = rf.filter(x => x.status !== 'invited').length, st = {invited: ['Invited', 'pri', 'Not joined yet'], joined: ['Joined', 'warn', 'First task not verified yet · ' + REF_PTS + ' pts on the way'], verified: ['Verified', 'ok', '+' + REF_PTS + ' VeriPoints earned']};
+  return `<div class="stack rf">
+    <div class="card rf-hero"><h2>Invite friends, earn VeriPoints</h2><p class="muted">Know someone who knows their local market? Share your link. When their first task is verified, you get <b>${REF_PTS} VeriPoints</b>.</p>
+      <div class="rf-code"><div><span class="faint">Your code</span><b class="num">${refCode()}</b></div><div style="min-width:0"><span class="faint">Your link</span><b class="rf-link">${refLink()}</b></div></div>
+      <div class="row" style="gap:8px"><button class="btn" data-act="refcopy">${ic.copy}Copy link</button><button class="btn ghost" data-act="refchat">Share in the chat</button></div></div>
+    <div class="grid g2 rf-k">${kpi('Friends invited', rf.length, 'people')}${kpi('Joined', j, 'checkc')}${kpi('Points earned', fmt(w.refOk, 2), 'gift')}${kpi('On the way', fmt(w.refPend, 2), 'hour')}</div>
+    <div class="card"><h2 style="margin:0 0 10px">Your referrals</h2>${rf.map(x => `<div class="rf-row"><div class="avatar">${initials(x.name)}</div><div style="min-width:0;flex:1"><b style="font-weight:500">${esc(x.name)}</b><div class="faint" style="font-size:12px">${st[x.status][2]}</div></div><span class="pill ${st[x.status][1]}">${st[x.status][0]}</span></div>`).join('')}</div>
+    <div class="card"><h2 style="margin:0 0 10px">How it works</h2><ol class="rf-how"><li>Share your link or code with a friend.</li><li>They join SavoScouts on WhatsApp and complete their first task.</li><li>Once that task is verified, ${REF_PTS} VeriPoints land in your balance.</li></ol><p class="faint" style="font-size:12px;margin:10px 0 0">Friends must be 18 or over and use their own WhatsApp number. One account per person.</p></div>
+  </div>`;
 }
 
 /* ---------------- render ---------------- */
@@ -2423,6 +2461,8 @@ document.addEventListener('click', async (e) => {
   else if (a === 'cfgrec') { const p = cfgPlan(); B.scouts = p.rec; B.perScout = [1, 2, 3, 4, 5, 6, 8, 10].find(n => n >= p.recPer) || 10; B.scoutsCustom = ![5, 10, 20, 50].includes(B.scouts); render(); }
   else if (a === 'cfgdate') { B.due = new Date(Date.now() + cfgPlan().need * DAY).toISOString().slice(0, 10); B.timeframe = 'custom'; render(); }
   else if (a === 'wavoice') waVoice();
+  else if (a === 'refcopy') { try { navigator.clipboard.writeText('https://' + refLink()); } catch (e) {} toast('Link copied'); }
+  else if (a === 'refchat') { go('s-chat'); setTimeout(() => { if (W && !typing) waAct('refer'); }, 300); }
   else if (a === 'watab') { WATAB = v === 'info' ? 'info' : 'chat'; render(); const wb = $('#wa-body'); if (wb) wb.scrollTop = wb.scrollHeight; }
   else if (a === 'wasay') { if (!typing && W && v) waText(v); }
   else if (a === 'bank') { B.bank = !B.bank; render(); }
