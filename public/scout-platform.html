@@ -3477,6 +3477,8 @@ select.in{cursor:pointer}
   async function reset() {
     if (auto) { clearInterval(auto); auto = null; }
     jobId = null; var sc = myScout();
+    /* the visitor already has their own SavoScout profile: run the tour as a separate sample scout and give theirs back when the tour ends */
+    if (sc && !sc.tour) { if (!window.__vstRealMe) window.__vstRealMe = S.me; S.me = "tour-scout"; W = null; sc = myScout(); }
     if (sc && sc.tour) { for (var k in S.submissions) if (S.submissions[k].scoutId === S.me) await remove("submissions", k); try { arr("transactions").filter(function (t) { return t.scoutId === S.me; }).forEach(function (t) { remove("transactions", t.id); }); } catch (e) {} try { localStorage.removeItem("vs-wa-" + S.me); } catch (e) {} W = null; await remove("scouts", S.me); }
     J = null; go("s-chat"); render(); await sleep(300);
   }
@@ -3663,7 +3665,7 @@ select.in{cursor:pointer}
     if (!back && s.enter) { try { s.enter(); } catch (x) {} }
     paint(); var b = tip.querySelector("button.vst-p"); if (b && s.card) b.focus();
   }
-  function stop() { document.documentElement.classList.remove("vst-run"); running = false; clearInterval(tm); if (auto) { clearInterval(auto); auto = null; } i = -1; busy = false; if (ring) { ring.hidden = true; tip.hidden = true; dim.hidden = true; } }
+  function stop() { document.documentElement.classList.remove("vst-run"); running = false; clearInterval(tm); if (auto) { clearInterval(auto); auto = null; } i = -1; busy = false; if (ring) { ring.hidden = true; tip.hidden = true; dim.hidden = true; } if (window.__vstRealMe) { S.me = window.__vstRealMe; window.__vstRealMe = null; W = null; J = null; render(); } }
   async function restart() { stop(); await reset(); start(); }
   /* the last screen hands over to the site's own SavoScout sign-up */
   function join() { if (window.parent === window) return; try { if (window.parent.vsScoutJoin) { window.parent.vsScoutJoin(); return; } } catch (e) {} try { window.parent.postMessage({ vs: "scout-join" }, "*"); } catch (e) {} }
