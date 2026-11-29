@@ -1,12 +1,6 @@
-import HomeShell from "@/components/home/HomeShell";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "Insights · Verisavo",
-  description: "Research and articles on how teams use connected evidence to understand African markets.",
-  alternates: { canonical: "/insights" },
-  openGraph: { title: "Insights · Verisavo", description: "Research and articles on how teams use connected evidence to understand African markets.", url: "/insights", images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Verisavo, the intelligence layer for African markets" }] }
-};
-
+/* this page now lives in Resources */
 export default function Page() {
-  return <HomeShell start="research" />;
+  redirect("/resources");
 }
