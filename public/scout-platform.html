@@ -258,6 +258,72 @@ textarea.in{height:auto;min-height:84px;padding:10px 14px;resize:vertical}
 .wa-cam input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .wa-send{background:var(--wa-head);color:#fff}
 .wa-cam svg,.wa-send svg{width:20px;height:20px}
+/* --- WhatsApp chat, polished: tails, ticks, reactions, day labels, voice notes, photos, map --- */
+.wa{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wa-head{padding:10px 12px}
+.wa-av{width:40px;height:40px}
+.wa-hn{display:flex;align-items:center;gap:5px;font-weight:600;font-size:15.5px;line-height:1.2}
+.wa-hn svg{width:15px;height:15px;flex:none}
+.wa-hs{font-size:12.5px;opacity:.8;line-height:1.3;min-height:16px;transition:opacity .2s}
+.wa-hs.on{opacity:1;color:#A8C6E8}
+.wa-hic{display:flex;color:#fff;opacity:.92;flex:none}
+.wa-hic span{width:34px;height:34px;display:grid;place-items:center}
+.wa-hic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:380px){.wa-hic{display:none}}
+.wa-body{padding:10px 16px 14px;gap:0;background-color:var(--wa-bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%231F273F' stroke-opacity='.055' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='34' r='11'/%3E%3Cpath d='M27 34l4 4 7-8'/%3E%3Cpath d='M96 22h34v24H110l-8 7v-7h-6z'/%3E%3Cpath d='M186 28c0-9 14-9 14 0 0 8-7 13-7 18 0-5-7-10-7-18z'/%3E%3Ccircle cx='193' cy='28' r='2.5'/%3E%3Cpath d='M228 96l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z'/%3E%3Crect x='20' y='98' width='34' height='26' rx='4'/%3E%3Ccircle cx='37' cy='111' r='6'/%3E%3Cpath d='M28 98l3-5h12l3 5'/%3E%3Cpath d='M104 102h44M104 112h30M104 122h38'/%3E%3Cpath d='M170 150h40l-4 22h-32z'/%3E%3Cpath d='M180 150c0-12 20-12 20 0'/%3E%3Cpath d='M28 176c8-10 22-10 30 0M34 184c5-6 13-6 18 0'/%3E%3Ccircle cx='43' cy='192' r='2'/%3E%3Cpath d='M100 176l10 10 18-22'/%3E%3Ccircle cx='114' cy='176' r='20'/%3E%3Cpath d='M222 204v30M207 219h30'/%3E%3Cpath d='M70 232c0-6 8-6 8 0s8 6 8 0'/%3E%3Cpath d='M150 222h26v18h-26zM150 228h26'/%3E%3Ccircle cx='76' cy='70' r='3'/%3E%3Ccircle cx='160' cy='78' r='3'/%3E%3Ccircle cx='236' cy='40' r='3'/%3E%3Ccircle cx='128' cy='236' r='3'/%3E%3C/svg%3E");background-size:260px 260px;scroll-behavior:smooth}
+.wa-row{margin-top:2px;flex:none}
+.wa-day,.wa-sys{flex:none}
+.wa-row.t{margin-top:9px}
+.wa-row.rx{margin-bottom:13px}
+.wa-row.wfresh{animation:waIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes waIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.wa-b{position:relative;max-width:82%;border-radius:9px;padding:6px 9px 7px;font-size:14.2px;line-height:1.42;box-shadow:0 1px .5px rgba(11,20,26,.13);overflow-wrap:anywhere}
+.wa-b.me{display:block;border-radius:9px;padding:6px 9px 7px;border-top:0;margin-top:0}
+.wa-row.me{padding:0;border-top:0;gap:0;align-items:stretch}
+.wa-row.me.t{margin-top:9px}
+.wa-row.me:not(.t){margin-top:2px}
+.wa-row.t>.wa-b{border-top-left-radius:0}
+.wa-row.t.me>.wa-b{border-top-left-radius:9px;border-top-right-radius:0}
+.wa-row.t>.wa-b::before{content:"";position:absolute;top:0;left:-8px;width:8px;height:12px;background:var(--wa-in);clip-path:polygon(0 0,100% 0,100% 100%)}
+.wa-row.t.me>.wa-b::before{left:auto;right:-8px;background:var(--wa-out);clip-path:polygon(0 0,100% 0,0 100%)}
+.wa-t{display:inline-flex;align-items:center;gap:3px;float:right;margin:7px 0 -2px 12px;font-size:11px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wa-tk{width:17px;height:11px;flex:none}
+.wa-tk path{fill:none;stroke:#8696A0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.wa-tk.r path{stroke:#53BDEB}
+.wa-btns{clear:both;margin:8px -9px -7px}
+.wa-btn{padding:10px;font-size:14px}
+.wa-btns .wa-btn:last-child{border-radius:0 0 9px 9px}
+.wa-re{position:absolute;bottom:-13px;left:10px;background:var(--card);border-radius:999px;padding:2px 6px;font-size:13px;line-height:1.3;box-shadow:0 1px 2px rgba(11,20,26,.22)}
+.wa-re.new{animation:waPop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes waPop{from{transform:scale(0)}to{transform:scale(1)}}
+.wa-day,.wa-sys{align-self:center;text-align:center;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-day{margin:10px 0 4px;padding:5px 12px;border-radius:8px;background:var(--card);color:var(--ink-2);font-size:12px;font-weight:500}
+.wa-sys{max-width:88%;margin:4px 0 4px;padding:6px 12px;border-radius:8px;background:#E3EBF8;color:#1F273F;font-size:12px;line-height:1.4}
+.wa-map,.wa-ph{display:block;width:236px;max-width:calc(100% + 12px);margin:-3px -6px 5px;border-radius:7px;overflow:hidden}
+.wa-map svg,.wa-ph svg,.wa-ph img{display:block;width:100%;height:auto}
+.wa-ph img{max-height:260px;object-fit:cover}
+.wa-locn{font-weight:600;font-size:13.5px;line-height:1.3}
+.wa-locs{font-size:12px;opacity:.75}
+.wa-vn{display:flex;align-items:center;gap:10px;min-width:214px;padding:3px 0 0}
+.wa-vn-p{width:30px;height:30px;flex:none;display:grid;place-items:center;color:#54656F}
+.wa-vn-p svg{width:22px;height:22px;fill:currentColor}
+.wa-vn-w{position:relative;display:flex;align-items:center;gap:2px;flex:1;height:28px}
+.wa-vn-w i{width:3px;border-radius:2px;background:#7C9A8E;flex:none}
+.wa-vn-w::before{content:"";width:11px;height:11px;border-radius:50%;background:#53BDEB;flex:none;margin-right:2px}
+.wa-vn-m{width:34px;height:34px;border-radius:50%;background:#1F273F;color:#fff;display:grid;place-items:center;flex:none}
+.wa-vn-m svg{width:16px;height:16px}
+.wa-vn-d{font-size:11px;color:var(--ink-3);margin-left:40px;font-variant-numeric:tabular-nums}
+.wa-typing{padding:12px 13px;gap:5px}
+.wa-typing i{width:7px;height:7px;animation:waDot 1.1s infinite ease-in-out}
+@keyframes waDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.wa-sugg{display:flex;gap:6px;padding:8px 10px 0;background:var(--wa-bar);overflow-x:auto;scrollbar-width:none}
+.wa-sugg::-webkit-scrollbar{display:none}
+.wa-sugg button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.wa-sugg button:hover{background:var(--primary-100)}
+.wa-comp{padding:8px 10px;gap:4px}
+.wa-comp input#wa-in{height:42px;border-radius:21px;font-size:14.5px;padding:0 16px;box-shadow:0 1px .5px rgba(11,20,26,.1)}
+.wa-send{width:42px;height:42px;margin-left:4px}
+@media (prefers-reduced-motion:reduce){.wa-row.wfresh,.wa-re.new,.wa-typing i{animation:none}.wa-body{scroll-behavior:auto}}
 /* investigations */
 .gapc{display:grid;gap:8px}
 .gap{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;display:grid;gap:2px;font-size:13px;width:100%}
@@ -1848,7 +1914,7 @@ function waSync() {
   if (!W.seen) {
     W.seen = {subs: {}, surveys: {}};
     ms.forEach(s => W.seen.subs[s.id] = s.status);
-    say(`Hi ${first()}, welcome to *Verisavo SavoScouts*.\nI'm your Verisavo agent. I'll send you paid tasks near *${sc.city}*, guide you through each one, and tell you as soon as your work is verified.\n\nNew here? Reply *PRACTICE* to try a practice task first. It takes a minute, nothing is sent, and it shows you how every task works.\nReply *MENU* at any time.`, MENU());
+    say(`Hi ${first()} 👋 Welcome to *Verisavo SavoScouts*!\nI'm your Verisavo agent, and I'm here to help. I'll send you paid tasks near *${sc.city}*, walk you through each one, and let you know the moment your work is verified ✅\nYou can ask me things in your own words too, like "any tasks around me?"\n\nNew here? Reply *PRACTICE* to try a practice task first. It takes a minute, nothing is sent, and it shows you how every task works.\nReply *MENU* at any time.`, MENU());
     const near = recSurveys().filter(s => s.country === sc.country).slice(0, 1);
     act.forEach(s => W.seen.surveys[s.id] = 1);
     near.forEach(s => jobAlert(s));
@@ -1859,7 +1925,7 @@ function waSync() {
     const prev = W.seen.subs[s.id];
     if (prev === s.status) return;
     W.seen.subs[s.id] = s.status;
-    if (prev && s.status === 'approved') { say(`*Task verified* ✓\n${s.surveyTitle}\n+${fmt(s.reward, 2)} VeriPoints added to your balance.\nAvailable now: *${fmt(wallet().available, 2)} pts*`, [{l: 'Find another task', a: 'jobs'}, {l: 'My balance', a: 'balance'}]); changed = true; }
+    if (prev && s.status === 'approved') { say(`*Task verified* ✓\nGreat work, ${first()} 🎉\n${s.surveyTitle}\n+${fmt(s.reward, 2)} VeriPoints added to your balance.\nAvailable now: *${fmt(wallet().available, 2)} pts*`, [{l: 'Find another task', a: 'jobs'}, {l: 'My balance', a: 'balance'}]); changed = true; }
     else if (prev && s.status === 'rejected') { const r = s.reason || 'Could not confirm from the evidence'; say(`*Task not verified*\n${s.surveyTitle}\nReason: ${r}. No VeriPoints were added.${rejFix(r) && !s.fixed ? '\n_You can fix this once and send it again._' : ''}\n_If you think this is wrong, you can dispute it within 7 days._`, [...(rejFix(r) && !s.fixed ? [{l: 'Fix and resend', a: 'fix', v: s.id}] : []), ...(s.disputed ? [] : [{l: 'Dispute', a: 'dispute', v: s.id}]), {l: 'Find tasks', a: 'jobs'}]); changed = true; }
   });
   ms.forEach(s => { if (s.disputeClosed && !(W.seen.disp = W.seen.disp || {})[s.id]) { W.seen.disp[s.id] = 1; say(`*Dispute result*\n${s.surveyTitle}\nA different reviewer looked at it again and it stays not verified. Reason: ${s.reason || 'could not confirm from the evidence'}.\nThis decision is final.`, [{l: 'Find tasks', a: 'jobs'}]); changed = true; } });
@@ -1903,7 +1969,7 @@ const sv = id => id === 'practice' ? PRACTICE : S.surveys[id];
 /* quick checks: one question, worth 1 VeriPoint once checked, up to three a day */
 const QCW = [{q: 'What does 1 litre of cooking oil cost near you today?', num: true}, {q: 'Is bread easy to find in shops near you this week?', o: ['Yes', 'Some shops have run out', 'Hard to find']}, {q: 'Has the price of a 50kg bag of rice changed this month?', o: ['Gone up', 'Stayed the same', 'Gone down', 'Don’t know']}];
 const quickToday = () => myTx().filter(t => t.kind === 'quick' && new Date(t.createdAt).toDateString() === new Date().toDateString()).length;
-function quickDone(val) { const c = W.cs, k = QCW[c.i]; W.cs = {mode: 'idle'}; put('transactions', uid('tx'), {scoutId: S.me, kind: 'quick', amountPts: 1, status: 'pending', question: k.q, answer: val, createdAt: Date.now(), channel: 'whatsapp'}); reply(() => say('Thanks ✓\n*1 VeriPoint* is on hold until your answer has been checked.', quickToday() < QCW.length ? [{l: 'Another quick check', a: 'quick'}, {l: 'Find tasks', a: 'jobs'}] : MENU())); }
+function quickDone(val) { const c = W.cs, k = QCW[c.i]; W.cs = {mode: 'idle'}; put('transactions', uid('tx'), {scoutId: S.me, kind: 'quick', amountPts: 1, status: 'pending', question: k.q, answer: val, createdAt: Date.now(), channel: 'whatsapp'}); reply(() => say('Thanks, got it 👍\n*1 VeriPoint* is on hold until your answer has been checked.', quickToday() < QCW.length ? [{l: 'Another quick check', a: 'quick'}, {l: 'Find tasks', a: 'jobs'}] : MENU())); }
 /* photo guidance, shown with every photo question */
 const PHOTO_TIP = 'Stand back so the whole shelf and the price labels are in the picture. Hold the phone steady and check it is sharp before you send.';
 const PHOTO_EX = '<div class="wa-ex" role="img" aria-label="Example: the whole shelf in the picture, with price labels you can read"><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="1" y="1" width="198" height="94" rx="8" fill="#F3F6FA" stroke="#C9D3E1"/><path d="M14 44h172M14 82h172" stroke="#8E9BB0" stroke-width="2"/><g fill="#B9C6D8"><rect x="22" y="16" width="18" height="28" rx="3"/><rect x="48" y="20" width="18" height="24" rx="3"/><rect x="74" y="14" width="18" height="30" rx="3"/><rect x="100" y="20" width="18" height="24" rx="3"/><rect x="126" y="16" width="18" height="28" rx="3"/><rect x="152" y="20" width="18" height="24" rx="3"/><rect x="22" y="56" width="18" height="26" rx="3"/><rect x="48" y="58" width="18" height="24" rx="3"/><rect x="74" y="54" width="18" height="28" rx="3"/><rect x="100" y="58" width="18" height="24" rx="3"/><rect x="126" y="56" width="18" height="26" rx="3"/><rect x="152" y="58" width="18" height="24" rx="3"/></g><g fill="#fff" stroke="#3A5C8C"><rect x="22" y="46" width="18" height="7" rx="2"/><rect x="74" y="46" width="18" height="7" rx="2"/><rect x="126" y="46" width="18" height="7" rx="2"/><rect x="48" y="84" width="18" height="7" rx="2"/><rect x="100" y="84" width="18" height="7" rx="2"/><rect x="152" y="84" width="18" height="7" rx="2"/></g><circle cx="182" cy="16" r="9" fill="#1E7B4C"/><path d="M177.500 16l3.200 3.200 5.800-6.400" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Example: whole shelf, labels readable</span></div>';
@@ -1952,8 +2018,12 @@ function record(val, shown, quiet) {
   const q = curQ(); if (!q) return;
   W.cs.answers[q.id] = val; if (!quiet) mine(String(shown ?? val));
   if (q.screen && val === 'No') { const sid = W.cs.sid; W.cs = {mode: 'idle'}; return reply(() => say('Thanks for checking first. This task needs a different person, so it stops here.\n_Nothing was sent, and this does not affect your record._', [{l: 'Try another person', a: 'accept', v: sid}, {l: 'Find tasks', a: 'jobs'}])); }
-  reply(askNext);
+  reply(() => { ackSay(); askNext(); });
 }
+const ACKS = ['Got it 👍', 'Thanks, noted ✍️', 'Perfect, thank you 🙏', 'Nice one 👌', 'Lovely, thanks 😊'];
+function ackSay() { if (W && W.cs && W.cs.mode === 'job') say(ACKS[(W.cs.ack = (W.cs.ack || 0) + 1) % ACKS.length]); }
+/* a helpdesk-style pause: say you are checking, keep typing, then answer */
+function holdThen(msg, fn) { reply(() => { say(msg); typing = true; setTimeout(() => { typing = false; fn(); wSave(); render(); }, 1600); }, 700); }
 function review() {
   const c = W.cs, s = sv(c.sid);
   c.stage = 'review';
@@ -1966,7 +2036,7 @@ async function waSubmit(quiet) {
   if (s.practice) { W.cs = {mode: 'idle'}; if (W.seen) W.seen.practice = 1; return reply(() => say('*Practice complete* ✓\nThat is how every task works: you see the time, VeriPoints and evidence first, answer one question at a time, check your answers, then submit.\n_Nothing was sent and no VeriPoints were added._', [{l: 'Find tasks', a: 'jobs'}, {l: 'Quick check', a: 'quick'}])); }
   typing = true; render();
   await new Promise(r => setTimeout(r, 700));
-  say('Checking your submission…\nGPS location ✓\nDuplicate check ✓\nAnswer consistency ✓');
+  say('One moment, checking your submission… 🔍\nGPS location ✓\nDuplicate check ✓\nAnswer consistency ✓');
   render(); await new Promise(r => setTimeout(r, 900));
   const id = uid('sb');
   const doc = {surveyId: c.sid, surveyTitle: s.title, scoutId: S.me, scoutName: sc.name, region: (s.regions || []).includes(sc.city) ? sc.city : (s.regions || [])[0] || sc.city, country: s.country,
@@ -1978,7 +2048,7 @@ async function waSubmit(quiet) {
   typing = false;
   if (c.route === 'reported') say(`If the person you spoke with would like to share their own view next time, they can join SavoScouts on WhatsApp: verisavo.com/join\n_Joining is their choice. It is separate from this task and does not change your reward._`);
   if (c.outcome === 'not_stocked') say('Recorded as *not stocked* ✓\nThat is a finding in its own right, so it is checked like any other response.');
-  say(`*Task submitted* ✓\nYour contribution is under review.\n*${fmt(s.rewardPts, 2)} VeriPoints* pending. I'll message you here as soon as it is verified, usually within 24 to 48 hours. If nobody has reviewed it after 7 days, it is verified automatically.`, [{l: 'Find another task', a: 'jobs'}, {l: 'My tasks', a: 'myjobs'}]);
+  say(`*Task submitted* ✓\nWell done, ${first()} 🎉\nYour contribution is under review.\n*${fmt(s.rewardPts, 2)} VeriPoints* pending. I'll message you here as soon as it is verified, usually within 24 to 48 hours. If nobody has reviewed it after 7 days, it is verified automatically.`, [{l: 'Find another task', a: 'jobs'}, {l: 'My tasks', a: 'myjobs'}]);
   wSave(); render();
   await put('submissions', id, doc);
   patch('scouts', S.me, {lastActive: Date.now()});
@@ -1986,13 +2056,13 @@ async function waSubmit(quiet) {
 
 function waAct(a, v) {
   const c = W.cs, w = wallet();
-  if (a === 'menu') return reply(() => say('What would you like to do?', MENU()));
+  if (a === 'menu') return reply(() => say(`Hey ${first()} 👋\nWhat would you like to do?`, MENU()));
   if (a === 'jobs') {
     if (c.mode === 'job') return reply(() => say(`You have a task in progress: *${sv(c.sid)?.title || ''}*. Finish or cancel it first.`, [{l: 'Continue task', a: 'resume'}, {l: 'Cancel task', a: 'cancel'}]));
     const me = myScout() || {};
     let job = recSurveys().find(s => s.country === me.country);
     if (!job) { const id = sampleJob(); job = {id, ...S.surveys[id]}; }
-    return reply(() => say(`*A task near you*\n\n${taskCard(job)}${job.sample ? '\n_Sample task for this preview._' : ''}\n\nView the details or accept it now.${(n => n ? `\n\n_${n} interview task${n === 1 ? '' : 's'} will open to you once you have ${TRUST_TEXT}. You have ${scoutTrust(S.me).ok} verified so far. VeriPoints do not count towards this._` : '')(surveys().filter(x => x.status === 'active' && routeFor(x, me) === 'locked').length)}`, [{l: 'View details', a: 'job', v: job.id}, {l: 'Accept task', a: 'accept', v: job.id}]));
+    return holdThen(`Hold on ${first()}, let me check what is open for you 👀`, () => say(`Good news, I found one for you 🎉\n*A task near you*\n\n${taskCard(job)}${job.sample ? '\n_Sample task for this preview._' : ''}\n\nView the details or accept it now.${(n => n ? `\n\n_${n} interview task${n === 1 ? '' : 's'} will open to you once you have ${TRUST_TEXT}. You have ${scoutTrust(S.me).ok} verified so far. VeriPoints do not count towards this._` : '')(surveys().filter(x => x.status === 'active' && routeFor(x, me) === 'locked').length)}`, [{l: 'View details', a: 'job', v: job.id}, {l: 'Accept task', a: 'accept', v: job.id}]));
   }
   if (a === 'job') {
     const s = S.surveys[v]; if (!s) return;
@@ -2004,12 +2074,12 @@ function waAct(a, v) {
     mine('Accept task');
     W.cs = {mode: 'job', sid: v, qi: -1, answers: {}, media: [], located: false, route: routeFor(s, myScout() || {})};
     if (s.attrs && (W.cs.route === 'first' || REMOTE(s.attrs.exec) || !(s.evidence || []).includes('location'))) { W.cs.located = true; return reply(() => { say(`*Task accepted* ✓\n${W.cs.route === 'first' ? 'You are answering about your own ' + (firstCats(s.attrs).some(x => x !== 'consumers' && x !== 'community') && s.attrs.method !== 'experience' ? 'business' : 'experience') + '.' : 'Let’s get started.'}\n_If you cannot complete the task, reply CANT at any time._`); askNext(); }); }
-    return reply(() => say(`*Task accepted* ✓\nLet's get started. Are you at *${loc(s)}*? Share your location so I can confirm you are within 100 m.\n_If you cannot complete the task, reply CANT at any time._`, [{l: 'Share location', a: 'loc'}]));
+    return reply(() => say(`*Task accepted* ✓\nNice one, ${first()} 🙌 Let's get started. Are you at *${loc(s)}*? Share your location so I can confirm you are within 100 m.\n_If you cannot complete the task, reply CANT at any time._`, [{l: 'Share location', a: 'loc'}]));
   }
   if (a === 'loc') {
     const s = sv(c.sid); if (!s) return;
     mine('Location shared', {kind: 'location', place: loc(s)}); c.located = true;
-    return reply(() => { say(`Location confirmed ✓\nYou are within 100 m of ${loc(s)}.\n_Simulated in this MVP._`); askNext(); }, 900);
+    return reply(() => { say(`Got it, thank you 👍\nLocation confirmed ✓ You are within 100 m of ${loc(s)}.\n_Simulated in this MVP._`); askNext(); }, 900);
   }
   if (a === 'resume') { const q = curQ(); return reply(() => q ? ask(q, c.qi, (sv(c.sid).questions || []).length) : c.located ? review() : say('Share your location to begin.', [{l: 'Share location', a: 'loc'}])); }
   if (a === 'attn') { if (!c.attnAsk) return; mine(String(v)); c.attn = v === 'Market'; c.attnAsk = false; return reply(askNext); }
@@ -2018,7 +2088,7 @@ function waAct(a, v) {
   if (a === 'multidone') { if (!(c.multi || []).length) return toast('Choose at least one option.'); const val = c.multi; c.multi = null; return record(val, val.join(', ')); }
   if (a === 'submit') return waSubmit();
   if (a === 'restart') { mine('Start again'); W.cs = {mode: 'job', sid: c.sid, qi: -1, answers: {}, media: [], located: true, route: c.route}; return reply(askNext); }
-  if (a === 'cancel') { mine('Cancel task'); W.cs = {mode: 'idle'}; return reply(() => say('Task cancelled. Nothing was submitted.', MENU())); }
+  if (a === 'cancel') { mine('Cancel task'); W.cs = {mode: 'idle'}; return reply(() => say('No problem, I have cancelled that task. Nothing was submitted.', MENU())); }
   if (a === 'practice') {
     if (c.mode === 'job') return reply(() => say('Finish or cancel your current task first.', [{l: 'Continue task', a: 'resume'}, {l: 'Cancel task', a: 'cancel'}]));
     W.cs = {mode: 'job', sid: 'practice', qi: -1, answers: {}, media: [], located: true, route: 'open'};
@@ -2058,7 +2128,7 @@ function waAct(a, v) {
     mine('Dispute'); patch('submissions', v, {disputed: true, disputedAt: Date.now()});
     return reply(() => say(`*Dispute sent* ✓\n${x.surveyTitle}\nA different reviewer will look at it within 3 days. I will message you here with the result.`, MENU()));
   }
-  if (a === 'balance') return reply(() => { const lv = scoutLevel(S.me); say(`*Your balance*\nAvailable: *${fmt(w.available, 2)} pts* (about ${money(w.available * PT_USD)})\nPending verification: ${fmt(w.pending, 2)} pts\nTotal earned: ${fmt(w.earned, 2)} pts\nConverted: ${fmt(w.withdrawn, 2)} pts\n\nLevel: *${lv.name}*${lv.next ? '\n' + lv.next : ''}\n_Levels come from verified responses, not from VeriPoints._`, [{l: 'Convert points', a: 'withdraw'}, {l: 'Find tasks', a: 'jobs'}]); });
+  if (a === 'balance') return reply(() => { const lv = scoutLevel(S.me); say(`Sure, here you go 👇\n*Your balance*\nAvailable: *${fmt(w.available, 2)} pts* (about ${money(w.available * PT_USD)})\nPending verification: ${fmt(w.pending, 2)} pts\nTotal earned: ${fmt(w.earned, 2)} pts\nConverted: ${fmt(w.withdrawn, 2)} pts\n\nLevel: *${lv.name}*${lv.next ? '\n' + lv.next : ''}\n_Levels come from verified responses, not from VeriPoints._`, [{l: 'Convert points', a: 'withdraw'}, {l: 'Find tasks', a: 'jobs'}]); });
   if (a === 'myjobs') {
     const ms = mySubs().slice(0, 6), lab = {pending: 'Under review', approved: 'Verified ✓', rejected: 'Not approved'};
     return reply(() => ms.length ? say(`*Your recent tasks*\n\n${ms.map(s => `*${s.surveyTitle}*\n${lab[s.status]} · ${fmt(s.reward, 2)} pts · ${dt(s.createdAt)}`).join('\n\n')}`, [{l: 'Find tasks', a: 'jobs'}, {l: 'My balance', a: 'balance'}]) : say('You have not submitted any tasks yet.', [{l: 'Find tasks', a: 'jobs'}]));
@@ -2081,7 +2151,7 @@ function waAct(a, v) {
     put('transactions', uid('tx'), {scoutId: S.me, kind: 'withdrawal', amountPts: amt, method, status: 'pending', createdAt: Date.now(), channel: 'whatsapp'});
     return reply(() => say(`*Conversion requested* ✓\n${fmt(amt, 2)} VeriPoints as ${method}.\nI will message you here when it has been sent.`, MENU()));
   }
-  if (a === 'help') return reply(() => say('*How it works*\n1. I send you tasks near you.\n2. Accept a task and share your location at the market.\n3. Answer the questions and send photos.\n4. Your response is checked and I credit your VeriPoints.\n\n*Good to know*\nYou always see the time, VeriPoints and evidence needed before you accept.\nIf you cannot complete a task, reply CANT. It does not count against you.\nYou can change an answer before you submit.\n\n*Commands*\nMENU · TASKS · QUICK · PRACTICE · BALANCE · MY TASKS · CONVERT · CANT · LANGUAGE · HELP', MENU()));
+  if (a === 'help') return reply(() => say('Happy to explain 😊\n*How it works*\n1. I send you tasks near you.\n2. Accept a task and share your location at the market.\n3. Answer the questions and send photos.\n4. Your response is checked and I credit your VeriPoints.\n\n*Good to know*\nYou always see the time, VeriPoints and evidence needed before you accept.\nIf you cannot complete a task, reply CANT. It does not count against you.\nYou can change an answer before you submit.\n\n*Commands*\nMENU · TASKS · QUICK · PRACTICE · BALANCE · MY TASKS · CONVERT · CANT · LANGUAGE · HELP', MENU()));
 }
 function waText(txt) {
   const t = txt.trim(); if (!t) return;
@@ -2122,7 +2192,14 @@ function waText(txt) {
   }
   mine(t);
   if (cmd) { if (cmd === 'cancel') { W.cs = {mode: 'idle'}; return reply(() => say('Cancelled.', MENU())); } W.msgs.pop(); mine(t); return waAct(cmd); }
-  reply(() => say("Sorry, I didn't understand that. Choose an option:", MENU()));
+  if (c.mode === 'idle') {
+    /* plain questions, answered the way a helpdesk would */
+    if (/\b(tasks?|jobs?|work|gigs?)\b|anything (around|near)|available/i.test(low)) return waAct('jobs');
+    if (/balance|points|veripoints|earn/i.test(low)) return waAct('balance');
+    if (/^(thanks|thank you|thank u|thx|ok|okay|great|nice|cool|alright)\b/i.test(low)) return reply(() => say(`You're welcome, ${first()} 🙏\nI'm right here whenever you need me.`));
+    if (/how (does|do) (this|it|i)|what (is|can)|explain/i.test(low)) return waAct('help');
+  }
+  reply(() => say("Hmm, I didn't quite catch that 🤔\nHere is what I can help with:", MENU()));
 }
 function waVoice() {
   if (typing || !W) return; const c = W.cs, q = c.mode === 'job' && c.located && !c.attnAsk && c.stage !== 'review' && c.stage !== 'pick' ? curQ() : null, secs = 6 + Math.floor(Math.random() * 14);
@@ -2138,17 +2215,19 @@ function fixSend(kind) {
   patch('submissions', id, {status: 'pending', fixed: true, fixedAt: Date.now(), fixedWith: kind, prevReason: x.reason || '', reason: ''});
   reply(() => say(`*Sent again* ✓\n${x.surveyTitle}\nIt is under review again. I will message you here with the result.`, MENU()));
 }
+const PHU = {};
+function phKey(f) { try { if (typeof Blob !== 'undefined' && f instanceof Blob && /^image\//.test(f.type || '')) { const k = 'p' + Date.now().toString(36); PHU[k] = URL.createObjectURL(f); return k; } } catch (e) {} return null; }
 function waPhoto(f) {
-  const c = W.cs;
-  if (c.mode === 'fix') { mine('', {kind: 'image', name: f.name}); return fixSend('photo'); }
-  if (c.mode !== 'job' || !c.located) { mine('Photo', {kind: 'image', name: f.name}); return reply(() => say('Thanks. Photos are only needed during a task. Accept a task first.', [{l: 'Find tasks', a: 'jobs'}])); }
+  const c = W.cs, _pk = phKey(f);
+  if (c.mode === 'fix') { mine('', {kind: 'image', name: f.name, pk: _pk}); return fixSend('photo'); }
+  if (c.mode !== 'job' || !c.located) { mine('Photo', {kind: 'image', name: f.name, pk: _pk}); return reply(() => say('Thanks. Photos are only needed during a task. Accept a task first.', [{l: 'Find tasks', a: 'jobs'}])); }
   c.media.push({name: f.name, size: f.size, kind: 'photo'});
-  mine('', {kind: 'image', name: f.name});
+  mine('', {kind: 'image', name: f.name, pk: _pk});
   const q = curQ();
-  if (q && q.type === 'photo') { c.answers[q.id] = f.name; return reply(askNext); }
+  if (q && q.type === 'photo') { c.answers[q.id] = f.name; return reply(() => { say('Great photo 📸 Nice and clear.'); askNext(); }); }
   if (c.stage === 'review') return reply(() => say('Photo added ✓', [{l: 'Submit', a: 'submit'}, {l: 'Change an answer', a: 'edit'}]));
-  if (c.needPhoto) { c.needPhoto = false; return reply(review); }
-  reply(() => say('Photo received ✓'));
+  if (c.needPhoto) { c.needPhoto = false; return reply(() => { say('Great photo 📸 That is everything I need.'); review(); }); }
+  reply(() => say('Photo received ✓ Thank you 👍'));
 }
 
 /* ---------- WhatsApp view ---------- */
@@ -2158,20 +2237,33 @@ function waView(r) {
   wLoad(); waSync();
   const sc = myScout(), w = wallet(), c = W.cs;
   const last = W.msgs.length - 1 - [...W.msgs].reverse().findIndex(m => m.from === 'agent');
+  const TK = r => `<svg class="wa-tk${r ? ' r' : ''}" viewBox="0 0 17 11" aria-hidden="true"><path d="M.8 5.9l3.1 3.3L10.2 1.6"/><path d="M6.7 8.1l1.1 1.1L14.4 1.6"/></svg>`;
+  const dayLab = t => { const d = new Date(t), n = new Date(), y = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1); return d.toDateString() === n.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}); };
+  const MAP = '<svg viewBox="0 0 236 112" aria-hidden="true"><rect width="236" height="112" fill="#E8EEF7"/><g fill="#D3DEEE"><rect x="8" y="8" width="52" height="30" rx="3"/><rect x="72" y="8" width="38" height="30" rx="3"/><rect x="150" y="8" width="78" height="22" rx="3"/><rect x="8" y="72" width="40" height="32" rx="3"/><rect x="60" y="72" width="50" height="32" rx="3"/><rect x="186" y="64" width="42" height="40" rx="3"/></g><rect x="150" y="42" width="26" height="62" rx="4" fill="#C9DCF2"/><g stroke="#fff" stroke-linecap="round"><path d="M0 55h236" stroke-width="12"/><path d="M130 0v112" stroke-width="10"/><path d="M0 22l66 33M182 55l54 40" stroke-width="5"/></g><g stroke="#C5D1E3" stroke-width="1" stroke-dasharray="5 5"><path d="M0 55h236M130 0v112"/></g><circle cx="130" cy="55" r="22" fill="#3A5292" fill-opacity=".14"/><path d="M130 22c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#1F273F"/><circle cx="130" cy="38" r="6" fill="#fff"/></svg>';
+  const SHOT = '<svg viewBox="0 0 236 150" aria-hidden="true"><defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF0F9"/><stop offset="1" stop-color="#D5E0F0"/></linearGradient></defs><rect width="236" height="150" fill="url(#wash)"/><g fill="#B9C8DD"><rect x="0" y="66" width="236" height="6"/><rect x="0" y="134" width="236" height="6"/></g><g><rect x="14" y="20" width="26" height="46" rx="4" fill="#3A5292"/><rect x="46" y="26" width="26" height="40" rx="4" fill="#80AADC"/><rect x="78" y="16" width="26" height="50" rx="4" fill="#1F273F"/><rect x="110" y="26" width="26" height="40" rx="4" fill="#80AADC"/><rect x="142" y="20" width="26" height="46" rx="4" fill="#3A5292"/><rect x="174" y="28" width="26" height="38" rx="4" fill="#A8C6E8"/><rect x="206" y="22" width="26" height="44" rx="4" fill="#1F273F"/><rect x="14" y="90" width="30" height="44" rx="4" fill="#80AADC"/><rect x="50" y="84" width="30" height="50" rx="4" fill="#1F273F"/><rect x="86" y="92" width="30" height="42" rx="4" fill="#3A5292"/><rect x="122" y="86" width="30" height="48" rx="4" fill="#A8C6E8"/><rect x="158" y="92" width="30" height="42" rx="4" fill="#3A5292"/><rect x="194" y="86" width="30" height="48" rx="4" fill="#80AADC"/></g><g fill="#fff"><rect x="17" y="34" width="20" height="12" rx="2" opacity=".9"/><rect x="81" y="32" width="20" height="12" rx="2" opacity=".9"/><rect x="145" y="34" width="20" height="12" rx="2" opacity=".9"/><rect x="209" y="36" width="20" height="12" rx="2" opacity=".9"/><rect x="54" y="100" width="22" height="13" rx="2" opacity=".9"/><rect x="90" y="106" width="22" height="13" rx="2" opacity=".9"/><rect x="162" y="106" width="22" height="13" rx="2" opacity=".9"/></g><g fill="#fff" stroke="#C5D1E3"><rect x="16" y="68" width="22" height="10" rx="2"/><rect x="80" y="68" width="22" height="10" rx="2"/><rect x="144" y="68" width="22" height="10" rx="2"/><rect x="52" y="136" width="26" height="10" rx="2"/><rect x="124" y="136" width="26" height="10" rx="2"/></g></svg>';
+  const wave = n => Array.from({length: 30}, (_, k) => `<i style="height:${5 + ((k * 7 + n * 13 + (k % 3) * 5) % 18)}px"></i>`).join('');
+  let prevDay = '', prevFrom = '';
+  const lastMe = W.msgs.map(m => m.from).lastIndexOf('me');
   const bubbles = W.msgs.map((m, i) => {
+    const day = dayLab(m.t), chip = day !== prevDay ? `<div class="wa-day">${day}</div>` : '', tail = chip || m.from !== prevFrom ? ' t' : '', fresh = i === W.msgs.length - 1 && Date.now() - m.t < 1500 ? ' wfresh' : '';
+    prevDay = day; prevFrom = m.from;
     if (m.from === 'me') {
-      const inner = m.kind === 'location' ? `<div class="wa-loc">${ic.pin}<div><b>Location shared</b><div style="font-size:12px;opacity:.8">${esc(m.place)}</div></div></div>` : m.kind === 'image' ? `<div class="wa-img">${ic.camera}<span>${esc(m.name)}</span></div>` : m.kind === 'voice' ? `<div class="wa-img wa-voice">${ic.mic}<span>Voice note · 0:${String(m.secs).padStart(2, '0')}</span></div>` : fmtMsg(m.text);
-      return `<div class="wa-row me"><div class="wa-b me">${inner}<span class="wa-t">${hm(m.t)} <span class="wa-ticks">✓✓</span></span></div></div>`;
+      const read = i < last, rx = read && (m.kind === 'location' || m.kind === 'voice' ? '👍' : m.kind === 'image' ? '👏' : '');
+      const inner = m.kind === 'location' ? `<span class="wa-map">${MAP}</span><div class="wa-locn">Location shared</div><div class="wa-locs">${esc(m.place)}</div>`
+        : m.kind === 'image' ? `<span class="wa-ph" role="img" aria-label="Photo: ${esc(m.name || 'shelf')}">${m.pk && PHU[m.pk] ? `<img src="${PHU[m.pk]}" alt="">` : SHOT}</span>${m.text && m.text !== 'Photo' ? fmtMsg(m.text) : ''}`
+        : m.kind === 'voice' ? `<div class="wa-vn" role="img" aria-label="Voice note, ${m.secs} seconds"><span class="wa-vn-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z"/></svg></span><span class="wa-vn-w">${wave(m.secs)}</span><span class="wa-vn-m">${ic.mic}</span></div><span class="wa-vn-d">0:${String(m.secs).padStart(2, '0')}</span>`
+        : fmtMsg(m.text);
+      return `${chip}<div class="wa-row me${tail}${fresh}${rx ? ' rx' : ''}"><div class="wa-b me">${inner}<span class="wa-t">${hm(m.t)}${TK(read)}</span>${rx ? `<span class="wa-re${i === lastMe ? ' new' : ''}" aria-label="Verisavo reacted ${rx}">${rx}</span>` : ''}</div></div>`;
     }
     const live = i === last && !typing;
     const btns = m.buttons ? `<div class="wa-btns">${m.buttons.map((b, j) => { const sel = m.multi && live && (c.multi || []).includes(b.v); return `<button class="wa-btn ${sel ? 'sel' : ''}" ${live ? `data-act="wa" data-m="${i}" data-v="${j}"` : 'disabled'}>${sel ? '✓ ' : ''}${esc(b.l)}</button>`; }).join('')}</div>` : '';
-    return `<div class="wa-row"><div class="wa-b">${fmtMsg(m.text)}${m.ex ? PHOTO_EX : ''}<span class="wa-t">${hm(m.t)}</span>${btns}</div></div>`;
+    return `${chip}<div class="wa-row${tail}${fresh}"><div class="wa-b">${fmtMsg(m.text)}${m.ex ? PHOTO_EX : ''}<span class="wa-t">${hm(m.t)}</span>${btns}</div></div>`;
   }).join('');
   const body = `<div class="waw">
     ${WAFULL ? '<div class="wa-bd" data-act="wafull"></div>' : ''}<div class="wa ${WAFULL ? 'full' : ''}" aria-label="WhatsApp chat with the Verisavo agent"${WAFULL ? ' role="dialog" aria-modal="true"' : ''}>
-      <div class="wa-head"><span class="wa-av"><img src="data:image/png;base64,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" alt="" style="height:20px;width:auto"></span><div style="min-width:0;flex:1"><b>Verisavo Agent</b><div style="font-size:12px;opacity:.8">SavoScout tasks · WhatsApp</div></div><button class="wa-exp" data-act="wafull" aria-pressed="${WAFULL}" aria-label="${WAFULL ? 'Exit full screen' : 'Open chat full screen'}" title="${WAFULL ? 'Exit full screen' : 'Full screen'}">${WAFULL ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button></div>
-      <div class="wa-body" id="wa-body">${bubbles}${typing ? '<div class="wa-row"><div class="wa-b wa-typing"><i></i><i></i><i></i></div></div>' : ''}</div>
-      <form class="wa-comp" id="waform"><label class="wa-cam" title="Send a photo" aria-label="Send a photo">${ic.camera}<input type="file" accept="image/*" id="wa-file"></label><button type="button" class="wa-cam wa-mic" data-act="wavoice" title="Send a voice note" aria-label="Send a voice note">${ic.mic}</button><input id="wa-in" placeholder="Message" autocomplete="off" ${S.canWrite ? '' : 'disabled'}><button class="wa-send" aria-label="Send">${ic.send}</button></form>
+      <div class="wa-head"><span class="wa-av"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAAA8CAYAAAA5S9daAAAGG0lEQVR42u2baVBTVxTHzwvZF5MYCEYEwipBxUoAqSxadQIiW6wLVuxMrVpbp7W2rpUOUyuMIFqrtdoZO21t3bAQUbDCoKjggAgV1IhbFVCUTRNIQhJKSD+0dJhReI/kJcj4zrc37//unPd7J/f8750bxGw2w+seJCCCgEBAICAQEAgIBAQCAgFhwCCjCY7kXNqt1RkEA93ncBhtYSGSQ24ujjW2SLC7x8yovK1a1K7pFg+kYVId1DKp026bQXjaqvI7piiLGkxz4OfCtQeyVs2U+IwrwRPAnce6yP359cc6u3qEg+msAYDp55CUGP45mqZLb4TUjKPnTaZeMl4AtAaTYE/ew5NoABAAsyzQxhBcRAJl+FRJE5ruYWMrnDlXvREvCKcrWrbojaZRaDqpLzd3NIfy2OYT48KEMEwvl513eRseAHpMZmrpzWfLsGijpcKddukObwaNP+zq4oiqu32vCZR3Hs22NqmKOtU7hu5eNprOS8Ss8BQxK+3WIhfLIzKw6I6fLMuyNqkzV1s3YNFZOyEOGUKcLGgbi0lD1RWV1Ex+ptK4WZrQzQaNrFll9EXT8dmUpiAfXo5dIdDpVG1CdEgBms7U2ws5p8vTLE2osKrtMyy6KKnTNwgCuGyLIUPZXmtpU3vHLkm7h6YbzWNDwdEUGtnBoftcTftqjb7HCcv4JpOZXFDZugn1g1BJ2l0rJ4yjU0lauzjG/uHsxLsfEer/uLTi1rjBdM/VWii6UPtpzKzATB6L8qT4WvvHLSqjN17tM3KS4CBeACxaOyTJ0c0TAMDhExczAACkPlxF+nt+ktVx4gXuQsY1q0sXB3NkNYSQKT7ZYlchqu7ugydw/VbDnL7EpT5cRWqyb/BauWes91hWuaUJ42GOcFlFLp4XgckUHVOUvmBkJnlwzn6R5B2xYYHXbIkbe8hrDTzMkVUTY18YDN3s6KStGl2XcVCdA4kEBUdT3AV8TuOAdru5K+hURcuXtQ8652IxR1sW+4S/EvsJdDpVK48JPYWlXWafvJw5mMZjDLNqTaJHwvZlkvHTAwQHKWTEYGtzhEslAAA8bVH5xS9Nr0PTcUcxofj3r5CB7qs7dCIel/W071pnMPHP17R/dK6mfXX/FSSfTWnKWuEvxssb4LKzJHLm354RNvEhmq6jswtOFV5NGeh+xl5Fyfz3M835RVWbTaZeMovuoIoLdU7LWuEvXiZzXe7iSFfibY5wqwQAgOrav+Sr1h/IRdOJXYVw4sf1yMvMV1xy+r2+HMYIefDuwrcy4qNDvqZRybo+nbJBM9tTxKpkUEmdtoBg1R6jdLKXAku7rH/UCn9ef5D4kqV3Zv+P0NyqhszvFBvjk9O0h7JLvtd1GfkAABPcOcW2AmA1BACA5PnTUzGtLvPKdvS/Nhr/ZuUWVMgHcpx7D575MC457fkPhwp/AxuH1RDmzArcMYrDQNWVlN30bmlT/2+dTxdVbdHqDIM+o9Hq4UZdY/QrD4FKJevlMaGoS1qz2QzZef+2S7PZjPx64sJmTDY9MXzdKw8BAGBB/LRNCIKg6nLyy+Xd3T2M8qt3ljxpfo6qFzpyISzE75cRAcHZiXd/ZsSku2g6XZcRCoqrNx1RlGIyPUvejvwWQRCbH6VB8DquU6usn7t87b58DMCgpU2NOh6NSoazx1Md2Sz6sxFRCQAAkyeIC3w9x2LZmME0Xqws+KI9AOAKAQAgaV54Cl5jLUoMWwd2ClwhRM2YsgtLu0SL4De8OzzcnKtGJAQqlayfHzvtuPVVEG63KsAdAgDAwsSwDQ4ky4cVOnIhIlTy04iGIOBzGmdFBigtnlfkEftIJJJpREP4r5zXW/IcheIA8pipqWDnsAmEAH/3Pyb6uQ3ZgMTJgi/Zqy3aHAIAwPaUpb4cNvZOMXbMaFizMjYBhiFsBsFZyLu/J315FBYQYlch7M/8wJ/JoKmHAwJi61Pure0dXlt3Zl+5Un33hXNPNBoF4mRBJZ+siE1k0KmdMEyB2Ouof6dGL7xRVx/d8KgtECEhvS4igVIa4JXLYtJUMMyBEP93IM4xEhAICAQEAgIBgYBAQCAgEBAICBjiHwRxIICq38NHAAAAAElFTkSuQmCC" alt="" style="height:20px;width:auto"></span><div style="min-width:0;flex:1"><div class="wa-hn"><span>Verisavo Agent</span><svg viewBox="0 0 16 16" aria-label="Verified business" role="img"><path d="M8 .8l1.9 1.300 2.300-.100.800 2.100 1.800 1.400-.600 2.200.600 2.200-1.800 1.400-.800 2.100-2.300-.100L8 15.200l-1.900-1.300-2.300.100-.800-2.100-1.800-1.400.600-2.200-.600-2.200 1.800-1.400.800-2.100 2.300.100z" fill="#80AADC"/><path d="M5.200 8.200l1.900 1.900 3.700-4" fill="none" stroke="#1F273F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wa-hs${typing ? ' on' : ''}" aria-live="polite">${typing ? 'typing…' : 'online'}</div></div><span class="wa-hic" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4.500 6a2 2 0 0 1 2-2z"/></svg></span></span><button class="wa-exp" data-act="wafull" aria-pressed="${WAFULL}" aria-label="${WAFULL ? 'Exit full screen' : 'Open chat full screen'}" title="${WAFULL ? 'Exit full screen' : 'Full screen'}">${WAFULL ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button></div>
+      <div class="wa-body" id="wa-body"><div class="wa-sys">This is a simulated WhatsApp chat with the official Verisavo business account.</div>${bubbles}${typing ? '<div class="wa-row t wfresh"><div class="wa-b wa-typing" aria-label="Verisavo is typing"><i></i><i></i><i></i></div></div>' : ''}</div>
+      ${c.mode === 'idle' && !typing && S.canWrite ? `<div class="wa-sugg" aria-label="Suggested messages">${['Any tasks around me?', 'What’s my balance?', 'How does this work?'].map(x => `<button type="button" data-act="wasay" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<form class="wa-comp" id="waform"><label class="wa-cam" title="Send a photo" aria-label="Send a photo">${ic.camera}<input type="file" accept="image/*" id="wa-file"></label><button type="button" class="wa-cam wa-mic" data-act="wavoice" title="Send a voice note" aria-label="Send a voice note">${ic.mic}</button><input id="wa-in" placeholder="Message" autocomplete="off" ${S.canWrite ? '' : 'disabled'}><button class="wa-send" aria-label="Send">${ic.send}</button></form>
     </div>
     <div class="stack">
       <div class="card stack"><div class="row" style="flex-wrap:nowrap"><div class="avatar">${initials(sc.name)}</div><div style="min-width:0"><b>${esc(sc.name)}</b><div class="faint" style="font-size:12px">${esc(sc.city)}, ${esc(sc.country)}</div></div><span class="pill ok" style="margin-left:auto">${ic.check}WhatsApp linked</span></div>
@@ -2281,6 +2373,7 @@ document.addEventListener('click', async (e) => {
   else if (a === 'cfgrec') { const p = cfgPlan(); B.scouts = p.rec; B.perScout = [1, 2, 3, 4, 5, 6, 8, 10].find(n => n >= p.recPer) || 10; B.scoutsCustom = ![5, 10, 20, 50].includes(B.scouts); render(); }
   else if (a === 'cfgdate') { B.due = new Date(Date.now() + cfgPlan().need * DAY).toISOString().slice(0, 10); B.timeframe = 'custom'; render(); }
   else if (a === 'wavoice') waVoice();
+  else if (a === 'wasay') { if (!typing && W && v) waText(v); }
   else if (a === 'bank') { B.bank = !B.bank; render(); }
   else if (a === 'bankadd') { const [t, k] = v.split(':'), nq = bankQ(t, Number(k)); if (nq && B.questions.length < 20) { B.questions.push(nq); render(); toast('Question added to the end of the task.'); } }
   else if (a === 'addq') { const nq = newQ(); B.questions.push(nq); B.openQ = nq.id; render(); const ins = document.querySelectorAll('[data-q$=":text"]'); ins[ins.length - 1]?.focus(); }
