@@ -2183,21 +2183,21 @@ function waAct(a, v) {
   }
   if (a === 'withdraw') {
     if (c.mode === 'job') return reply(() => say('Finish or cancel your current task first.', [{l: 'Continue task', a: 'resume'}, {l: 'Cancel task', a: 'cancel'}]));
-    if (w.available < 10) return reply(() => say(`Converting starts at *10 VeriPoints* for airtime or data. You have ${fmt(w.available, 2)} available.`, [{l: 'Find tasks', a: 'jobs'}]));
+    if (w.available < 10) return reply(() => say(`You're almost there, ${first()} 💪\nConverting starts at *10 VeriPoints*. You have ${fmt(w.available, 2)} so far, so finish a task or two and you'll be ready.`, [{l: 'Find tasks', a: 'jobs'}]));
     W.cs = {mode: 'wd', stage: 'method'};
-    return reply(() => say(`*Convert VeriPoints*\nAvailable: *${fmt(w.available, 2)} pts* (about ${money(w.available * PT_USD)})\nHow would you like to receive it?`, Object.keys(WMIN).map(m => ({l: `${m} · from ${WMIN[m]} pts`, a: 'wdm', v: m}))));
+    return reply(() => say(`Nice, you have *${fmt(w.available, 2)} VeriPoints* ready to use 🎉 (about ${money(w.available * PT_USD)})\nHow would you like to receive them?`, Object.keys(WMIN).map(m => ({l: `${m} · from ${WMIN[m]} pts`, a: 'wdm', v: m}))));
   }
   if (a === 'wdm') {
     if (c.mode !== 'wd') return; mine(v);
     if (w.available < WMIN[v]) return reply(() => say(`${v} starts at *${WMIN[v]} VeriPoints*. You have ${fmt(w.available, 2)} available.`, Object.keys(WMIN).filter(m => w.available >= WMIN[m]).map(m => ({l: `${m} · from ${WMIN[m]} pts`, a: 'wdm', v: m})).concat([{l: 'Cancel', a: 'cancel'}])));
     c.method = v; c.stage = 'amount';
-    return reply(() => say(`How many VeriPoints would you like to convert?\nBetween *${WMIN[v]}* and *${fmt(w.available, 2)}*.\n_Reply with a number._`));
+    return reply(() => say(`Great choice 👍\nHow many VeriPoints would you like to convert? Anything from *${WMIN[v]}* up to *${fmt(w.available, 2)}*.\n_Reply with a number._`));
   }
   if (a === 'wdok') {
     mine('Confirm'); const amt = c.amount, method = c.acct ? c.method + ' · ••' + String(c.acct).replace(/\D/g, '').slice(-4) : c.method;
     W.cs = {mode: 'idle'};
     put('transactions', uid('tx'), {scoutId: S.me, kind: 'withdrawal', amountPts: amt, method, status: 'pending', createdAt: Date.now(), channel: 'whatsapp'});
-    return reply(() => say(`*Conversion requested* ✓\n${fmt(amt, 2)} VeriPoints as ${method}.\nI will message you here when it has been sent.`, MENU()));
+    return reply(() => say(`Done ✅\nI've requested *${fmt(amt, 2)} VeriPoints* as ${method}. I'll message you here as soon as it's been sent 🙏`, MENU()));
   }
   if (a === 'help') return reply(() => say('Happy to explain 😊\n*How it works*\n1. I send you tasks near you.\n2. Accept a task and share your location at the market.\n3. Answer the questions and send photos.\n4. Your response is checked and I credit your VeriPoints.\n\n*Good to know*\nYou always see the time, VeriPoints and evidence needed before you accept.\nIf you cannot complete a task, reply CANT. It does not count against you.\nYou can change an answer before you submit.\n\n*Commands*\nMENU · TASKS · QUICK · PRACTICE · BALANCE · MY TASKS · CONVERT · CANT · LANGUAGE · HELP', MENU()));
 }
