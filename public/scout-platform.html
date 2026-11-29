@@ -291,7 +291,7 @@ html,body,#app .main,#app .content{overflow-x:clip}
 .me-go:hover,.me-go.on{background:var(--field)}
 .me-chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-left:auto}
 .wa{position:relative}
-.wa-down{position:absolute;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:#1F273F;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 4px rgba(11,20,26,.18),0 8px 20px -6px rgba(11,20,26,.4);opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.wa-down{position:absolute;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:#1F273F;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(11,20,26,.08),0 10px 24px -8px rgba(11,20,26,.25);opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .wa-down.on{opacity:1;transform:none;pointer-events:auto}
 .wa-down svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.wa-down{transition:none}}
