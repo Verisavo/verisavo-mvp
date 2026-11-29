@@ -2,7 +2,7 @@ import HomeShell from "@/components/home/HomeShell";
 
 export const metadata = {
   title: "Admin | Verisavo",
-  description: "Verisavo admin: the SavoScout opportunities portal and the platform simulation.",
+  description: "Verisavo admin: the SavoScout opportunities portal and the Product Tour.",
   robots: { index: false, follow: false }
 };
 
