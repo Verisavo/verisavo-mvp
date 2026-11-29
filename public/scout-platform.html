@@ -2307,6 +2307,7 @@ function waPhoto(f) {
 /* ---------- WhatsApp view ---------- */
 const fmtMsg = (t) => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/\n/g, '<br>');
 const hm = (t) => new Date(t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+const WA_ANYTIME = new Set(['menu', 'jobs', 'job', 'balance', 'myjobs', 'withdraw', 'refer', 'help', 'quick', 'practice', 'lang']);
 function waView(r) {
   wLoad(); waSync();
   const sc = myScout(), w = wallet(), c = W.cs;
@@ -2330,7 +2331,9 @@ function waView(r) {
       return `${chip}<div class="wa-row me${tail}${fresh}${rx ? ' rx' : ''}"><div class="wa-b me">${inner}<span class="wa-t">${hm(m.t)}${TK(read)}</span>${rx ? `<span class="wa-re${i === lastMe ? ' new' : ''}" aria-label="Verisavo reacted ${rx}">${rx}</span>` : ''}</div></div>`;
     }
     const live = i === last && !typing;
-    const btns = m.buttons ? `<div class="wa-btns">${m.buttons.map((b, j) => { const sel = m.multi && live && (c.multi || []).includes(b.v); return `<button class="wa-btn ${sel ? 'sel' : ''}" ${live ? `data-act="wa" data-m="${i}" data-v="${j}"` : 'disabled'}>${sel ? '✓ ' : ''}${esc(b.l)}</button>`; }).join('')}</div>` : '';
+    /* menu-style buttons stay tappable in older messages, as in WhatsApp; answers to a question only work on the latest message */
+    const ok = b => live || (!typing && WA_ANYTIME.has(b.a));
+    const btns = m.buttons ? `<div class="wa-btns">${m.buttons.map((b, j) => { const sel = m.multi && live && (c.multi || []).includes(b.v); return `<button class="wa-btn ${sel ? 'sel' : ''}" ${ok(b) ? `data-act="wa" data-m="${i}" data-v="${j}"` : 'disabled'}>${sel ? '✓ ' : ''}${esc(b.l)}</button>`; }).join('')}</div>` : '';
     return `${chip}<div class="wa-row${tail}${fresh}"><div class="wa-b">${fmtMsg(m.text)}${m.ex ? PHOTO_EX : ''}<span class="wa-t">${hm(m.t)}</span>${btns}</div></div>`;
   }).join('');
   WATAB = r.page === 'details' ? 'info' : r.page === 'referrals' ? 'refs' : 'chat';
