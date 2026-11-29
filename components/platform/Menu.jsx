@@ -7,7 +7,7 @@ export default function Menu() {
         {" "}
         <ul className="mnav-big">
           <li style={{ "--i": "0" }}><button type="button" data-mn="platform">{"Product"}</button></li>
-          <li style={{ "--i": "1" }}><a href="/use-cases">{"Use cases"}</a></li>
+          
           <li style={{ "--i": "3" }}><a href="/insights">{"Insights"}</a></li>
           <li style={{ "--i": "4" }}><a href="/community">{"Community"}</a></li>
         </ul>
