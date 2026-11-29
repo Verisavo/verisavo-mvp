@@ -6,7 +6,6 @@ import Menu from "@/components/home/Menu";
 import AboutUsPage from "@/components/home/AboutUsPage";
 import ResearchPage from "@/components/home/ResearchPage";
 import ResearchDetail from "@/components/home/ResearchDetail";
-import PricingPage from "@/components/home/PricingPage";
 import CareersPage from "@/components/home/CareersPage";
 import CommunityPage from "@/components/home/CommunityPage";
 import CommunityTasksPage from "@/components/home/CommunityTasksPage";
@@ -24,7 +23,7 @@ import AuthDialog from "@/components/home/AuthDialog";
 import HomeClient from "@/components/home/HomeClient";
 
 
-/* The homepage and its inner pages (About, Careers, Pricing, Contact, Insights) share one document; the route decides which panel opens first. */
+/* The homepage and its inner pages (About, Careers, Contact, Insights) share one document; the route decides which panel opens first. */
 export default function HomeShell({ start = "" }) {
   return (
     <>
@@ -35,7 +34,6 @@ export default function HomeShell({ start = "" }) {
       <UseCasesPage />
       <ResearchPage />
       <ResearchDetail />
-      <PricingPage />
       <CareersPage />
       <CommunityPage />
       <CommunityTasksPage />

@@ -20,7 +20,6 @@ export default function HomeClient() {
       (await import("@/lib/reportgate")).default();
       (await import("@/lib/vsbar")).default();
       (await import("@/lib/vsgate")).default();
-      (await import("@/lib/home/pricing")).default();
       (await import("@/lib/scoutplatform")).default();
       (await import("@/lib/platform/mnavbg")).default();
       (await import("@/lib/home/aboutbg")).default();

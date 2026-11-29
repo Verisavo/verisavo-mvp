@@ -1,12 +1,6 @@
-import HomeShell from "@/components/home/HomeShell";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "Pricing · Verisavo",
-  description: "Early access pricing: start free with five market questions, then $6.99 a month for ongoing access to the Verisavo Assistant.",
-  alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing · Verisavo", description: "Early access pricing: start free with five market questions, then $6.99 a month for ongoing access to the Verisavo Assistant.", url: "/pricing", images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Verisavo, the intelligence layer for African markets" }] }
-};
-
+/* the pricing page was removed */
 export default function Page() {
-  return <HomeShell start="pricing" />;
+  redirect("/");
 }
