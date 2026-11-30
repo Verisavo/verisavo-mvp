@@ -46,7 +46,10 @@ iframe{flex:1;width:100%;border:0;display:block;background:#fff}
   var U = { home: "index.html", client: "assistant.html?tour=1", scout: "index.html#scout-guide", demo: "index.html#demo", join: "index.html#scout" };
   if (next) U = { home: "/", client: "/platform?tour=1", scout: "/#scout-guide", demo: "/#demo", join: "/#scout" };
   function go(k) { var u = U[k] || U.home; if (window.vsGo) window.vsGo(u); else location.href = u; }
-  [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.setAttribute("href", U.home); a.addEventListener("click", function (e) { e.preventDefault(); go("home"); }); });
+  /* opened from Admin: Back returns to Admin's Product Tour tab, where the visitor came from */
+  var fromAdmin = /[?&]from=admin/.test(location.search) || /(^|&)from=admin/.test(window.__VS_QS || ""); U.admin = next ? "/admin" : "index.html#admin";
+  if (fromAdmin) { var bl = document.querySelector(".back span"); if (bl) bl.textContent = "Back to Admin"; try { sessionStorage.setItem("vs-adm-tab", "platform"); } catch (x) {} }
+  [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { var back = fromAdmin && a.classList.contains("back"); a.setAttribute("href", back ? U.admin : U.home); a.addEventListener("click", function (e) { e.preventDefault(); go(back ? "admin" : "home"); }); });
   function pick(k) {
     tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === k ? "true" : "false"); });
     var T = null; try { T = window.__VS_TRY || window.parent.__VS_TRY; } catch (e) {}
