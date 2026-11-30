@@ -317,7 +317,7 @@ html:not(.vst-run) .waw.tab-adm>.wa:not(.full),html:not(.vst-run) .waw.tab-adm>.
 @media (min-width:1024px){html:not(.vst-run) .waw.tab-adm{grid-template-columns:minmax(0,760px)}}
 .adm h2{margin:0;font-size:20px;font-weight:500}.adm h3{margin:0 0 6px;font-size:15px;font-weight:600}
 .adm-k{margin-top:14px;gap:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important}.adm-k>div{background:#F3F6FA;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.adm-k b{font-size:20px}.adm-k .ptu{font-weight:inherit;color:inherit}
-.adm-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.adm-row:last-child{border-bottom:0}.adm-row b{font-weight:500}
+.adm-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.nav .adm-badge{margin-left:auto}.adm-q{margin-top:6px;font-size:13px}.adm-q summary{cursor:pointer;color:#3A5292;font-size:12.5px}.adm-q ol{margin:6px 0 0;padding-left:20px;display:grid;gap:3px;color:var(--ink)}.co-notes .adm-row .pill{padding:4px;flex:none}.co-notes .adm-row:last-child{border-bottom:0}.adm-act .btn[disabled]{opacity:.45;cursor:default}.adm-row:last-child{border-bottom:0}.adm-row b{font-weight:500}
 .adm-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#3A5292;color:#fff;font-size:11px;font-weight:600;line-height:1}.adm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:st}.adm-steps li{counter-increment:st;background:#F3F6FA;border-radius:12px;padding:10px 12px;display:grid;gap:3px;font-size:12.5px;line-height:1.4}.adm-steps li b{font-weight:600;font-size:13px}.adm-steps li b::before{content:counter(st) ". ";color:#3A5292}.adm-steps li span{color:var(--ink-2)}@media (max-width:640px){.adm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}.adm-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.adm-chk{display:flex;gap:10px;align-items:flex-start;background:#F3F6FA;border-radius:12px;padding:10px 12px;font-size:13px}.adm-ci{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#E5F4E4;color:#1F7A4D;margin-top:2px}.adm-ci.w{background:#FDF1DC;color:#8A5A0B}.adm-ci.n{background:#FBEBEB;color:#A32D2D}@media (max-width:640px){.adm-checks{grid-template-columns:minmax(0,1fr)}}.adm-pts{font-weight:600;white-space:nowrap}.adm-pts .ptu{font-weight:inherit;color:inherit}.adm-st{margin-left:6px;vertical-align:1px;font-size:11.5px}.adm-act{display:flex;gap:6px;flex:none}.adm .btn.sm{min-height:34px;padding:0 12px;font-size:13px}
 .adm-empty{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
 @media (max-width:640px){.adm-row{flex-wrap:wrap}.adm-act{width:100%}.adm-act .btn{flex:1}.adm-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -553,7 +553,7 @@ const ago = (t) => { const s = (Date.now() - t) / 1000; if (s < 60) return 'just
 const left = (t) => { if (!t) return '—'; const d = (t - Date.now()) / 86400000; if (d < 0) return 'Ended'; if (d < 1) return Math.max(1, Math.round(d * 24)) + ' hours left'; if (d < 14) return Math.round(d) + ' days left'; if (d < 60) return Math.round(d / 7) + ' weeks left'; return Math.round(d / 30) + ' months left'; };
 const initials = (n) => String(n || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
 const STATUS = {
-  active: ['info', 'Active', 'clock'], draft: ['', 'Draft', 'build'], paused: ['warn', 'Paused', 'clock'], completed: ['ok', 'Completed', 'checkc'],
+  active: ['info', 'Active', 'clock'], held: ['warn', 'Waiting for Verisavo check', 'clock'], draft: ['', 'Draft', 'build'], paused: ['warn', 'Paused', 'clock'], completed: ['ok', 'Completed', 'checkc'],
   pending: ['warn', 'Awaiting review', 'clock'], approved: ['ok', 'Verified', 'checkc'], rejected: ['err', 'Not verified', 'xc'],
   deployed: ['pri', 'Deployed', 'send'], gathering: ['info', 'Live', 'clock'], review: ['warn', 'Under review', 'eye'],
   completedTx: ['ok', 'Completed', 'checkc'], failed: ['err', 'Failed', 'xc'],
@@ -701,7 +701,7 @@ function shell(r, title, body, extraTop = '') {
   const nav = client ? [
     ['CORE DASHBOARDS'], ['c-overview', 'Overview', 'grid', r.page === 'overview'],
     ['MARKET INVESTIGATIONS'], ['c-surveys', 'Investigations', 'clip', r.page === 'surveys' || r.page === 'survey' || r.page === 'responses'], ['c-builder', 'Investigate market', 'search', r.page === 'builder'], ['c-billing', 'Billing', 'card', r.page === 'billing'],
-    ...(ADMIN ? [['VERISAVO STAFF'], ['c-review', 'Review queue', 'checkc', r.page === 'review']] : []),
+    ...(ADMIN ? [['VERISAVO STAFF'], ['c-review', 'Admin approvals', 'checkc', r.page === 'review', cAdmCount()]] : []),
   ] : [
     ['SCOUT CHANNEL'], ['s-chat', 'WhatsApp chat', 'send', r.page !== 'details'],
   ];
@@ -713,7 +713,7 @@ function shell(r, title, body, extraTop = '') {
     ${SIDE ? '' : `<div class="role" role="tablist" aria-label="View as">`}${SIDE ? '' : `
       <button class="${client ? 'on' : ''}" data-go="c-overview">Client</button><button class="${!client ? 'on' : ''}" data-go="s-chat">Scout</button>
     </div>`}
-    ${nav.map(n => n.length === 1 ? (n[0] ? `<div class="navlabel">${n[0]}</div>` : '<div style="height:8px"></div>') : `<button class="nav ${n[3] ? 'on' : ''}" data-go="${n[0]}">${ic[n[2]]}${n[1]}</button>`).join('')}
+    ${nav.map(n => n.length === 1 ? (n[0] ? `<div class="navlabel">${n[0]}</div>` : '<div style="height:8px"></div>') : `<button class="nav ${n[3] ? 'on' : ''}" data-go="${n[0]}">${ic[n[2]]}${n[1]}${n[4] ? `<span class="adm-badge" aria-label="${n[4]} waiting">${n[4]}</span>` : ''}</button>`).join('')}
     <div class="grow"></div>
     ${!client && sc ? `<div class="ptsbox"><span class="muted" style="font-size:12px">Available VeriPoints</span><b style="font-size:20px" class="num">${pt(w.available)}<small class="ptu">pts</small></b><span class="faint" style="font-size:11.5px">Reply CONVERT in the chat to turn them into airtime, mobile money or a voucher</span></div>` : ''}
     ${!client && sc ? `<button type="button" class="me me-go${r.page === 'details' ? ' on' : ''}" data-go="s-details" aria-label="${esc(who.name)}: see your SavoScout details"${r.page === 'details' ? ' aria-current="page"' : ''}>` : '<div class="me">'}<div class="avatar">${initials(client ? 'Client' : who.name)}</div><div style="min-width:0;flex:1;text-align:left"><div style="font-weight:500;font-size:13px">${esc(who.name)}</div><div class="faint" style="font-size:11.5px">${esc(who.sub)}</div></div>${!client && sc ? '<svg class="me-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500L13 10l-5.500 5.500"/></svg></button>' : '</div>'}
@@ -763,7 +763,7 @@ function cOverview(r) {
   arr('scouts').forEach(s => { (countries[s.country] ||= {sc: 0, done: 0, ok: 0, rej: 0, on: 0}).sc++; if (Date.now() - (s.lastActive || 0) < 86400000) countries[s.country].on++; });
   all.forEach(s => { const c = (countries[s.country] ||= {sc: 0, done: 0, ok: 0, rej: 0, on: 0}); c.done++; if (s.status === 'approved') c.ok++; if (s.status === 'rejected') c.rej++; });
   const act = sv.filter(s => s.status === 'active');
-  const body = `
+  const body = `${coNotesCard()}
   <div class="grid g-main">
     <div class="stack">
       <div class="grid g2">
@@ -837,6 +837,66 @@ function cResponses(r) {
 }
 
 /* Staff review queue: every response waiting for a decision, disputes first, then oldest first */
+/* Client-side admin approvals (Admin only): what a Verisavo staff member signs off for a client. Only things the client has done appear here. */
+const CO_KEY = 'vs-co', CNOTE_KEY = 'vs-co-notes';
+const CQ = ['The answers do not match what we know', 'The photo does not show the product', 'Looks like a duplicate', 'Wrong place or outlet'];
+function coGet() { try { return JSON.parse(localStorage.getItem(CO_KEY) || 'null'); } catch (e) { return null; } }
+function coSet(o) { try { localStorage.setItem(CO_KEY, JSON.stringify(o)); } catch (e) {} }
+function coNotes() { try { return JSON.parse(localStorage.getItem(CNOTE_KEY) || '[]'); } catch (e) { return []; } }
+function coNote(t, k) { const l = coNotes(); l.unshift({t, k: k || 'ok', at: Date.now()}); try { localStorage.setItem(CNOTE_KEY, JSON.stringify(l.slice(0, 12))); } catch (e) {} }
+window.vsCoReset = () => { try { localStorage.removeItem(CO_KEY); localStorage.removeItem(CNOTE_KEY); } catch (e) {} };
+function coNotesCard() {
+  const l = coNotes().slice(0, 4); if (!l.length) return '';
+  const when = t => { const d = Math.round((Date.now() - t) / 60000); return d < 1 ? 'just now' : d < 60 ? d + ' min ago' : d < 1440 ? Math.round(d / 60) + ' h ago' : Math.round(d / 1440) + ' d ago'; };
+  return `<div class="card co-notes"><div class="head"><h2>Updates from Verisavo</h2></div>${l.map(n => `<div class="adm-row"><span class="pill ${n.k === 'ok' ? 'ok' : 'warn'}">${n.k === 'ok' ? ic.checkc : ic.info}</span><div style="flex:1;min-width:0">${esc(n.t)}<div class="faint" style="font-size:12px">${when(n.at)}</div></div></div>`).join('')}</div>`;
+}
+const heldOf = () => surveys().filter(s => s.status === 'held' && s.staff);
+const cQueries = () => subs().filter(x => x.query === 'pending');
+function cAdmCount() { const co = coGet(); return (co && co.status === 'review' ? 1 : 0) + heldOf().filter(s => s.staff.check === 'pending').length + heldOf().filter(s => s.staff.pay === 'pending').length + cQueries().length; }
+function heldNote(s) {
+  const co = coGet(), st = s.staff || {}, w = [];
+  if (co && co.status !== 'verified') w.push(co.status === 'declined' ? 'your company account could not be verified' : 'your company account is being checked');
+  if (st.check === 'pending') w.push('the questions and brief are being checked');
+  if (st.pay === 'pending') w.push('invoice billing is waiting for approval');
+  return `<div class="note">${ic.clock}<span><b>Waiting for a quick check by Verisavo.</b> ${w.length ? 'Right now ' + w.join(', ') + '.' : 'Almost there.'} It goes live and is sent to SavoScouts as soon as it is approved. This usually takes a few hours.</span></div>`;
+}
+function cAdmView() {
+  const co = coGet(), held = heldOf(), chk = held.filter(s => s.staff.check === 'pending'), pay = held.filter(s => s.staff.pay === 'pending'), q = cQueries();
+  const ok = (k, id, l, dis) => `<button type="button" class="btn sm" data-act="cadm" data-v="${k}" data-id="${esc(String(id))}"${dis ? ' disabled title="' + esc(dis) + '"' : ''}>${l}</button>`;
+  const no = (k, id, l) => `<button type="button" class="btn ghost sm" data-act="cadm" data-v="${k}" data-id="${esc(String(id))}">${l}</button>`;
+  const row = (title, sub, btns, extra) => `<div class="adm-row"><div style="min-width:0;flex:1"><b>${esc(title)}</b><div class="faint" style="font-size:12px">${sub}</div>${extra || ''}</div><div class="adm-act">${btns}</div></div>`;
+  const empty = t => `<div class="adm-empty"><span class="faint">${t}</span></div>`;
+  const when = t => { const d = Math.round((Date.now() - (t || Date.now())) / 60000); return d < 1 ? 'just now' : d < 60 ? d + ' min ago' : d < 1440 ? Math.round(d / 60) + ' h ago' : Math.round(d / 1440) + ' d ago'; };
+  const lastPay = surveys().filter(s => s.billing && s.billing.method && !s.sample).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+  const coSt = !co ? null : co.status === 'review' ? ['warn', 'Waiting for your check'] : co.status === 'declined' ? ['err', 'Not approved'] : ['ok', '✓ Company verified'];
+  const coCard = `<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Company account check</h3>${coSt ? `<span class="pill ${coSt[0]}">${coSt[1]}</span>` : ''}</div>${co ? `<div class="adm-checks" style="margin-top:12px">${[['Company name', esc(co.name)], ['Billing email', esc(co.email || (lastPay && lastPay.billing.email) || '—')], ['Signed up by', esc((SITEUSER && SITEUSER.name) || 'Client user')], ['Payment method', esc(payName(lastPay && lastPay.billing.method))], ['First investigation sent', when(co.at)]].map(c => `<div class="adm-chk"><span class="adm-ci y" aria-hidden="true">✓</span><div style="min-width:0;flex:1"><span class="faint" style="font-size:12px">${c[0]}</span><div>${c[1]}</div></div></div>`).join('')}</div>
+    <div class="adm-act" style="margin-top:12px;justify-content:flex-end">${co.status === 'review' ? ok('co-ok', 'co', 'Approve company') + no('co-no', 'co', 'Decline') : co.status === 'declined' ? ok('co-ok', 'co', 'Approve company') : no('co-rev', 'co', 'Put under review')}</div>` : empty('Nothing yet. A new client company appears here when it sends its first investigation.')}</div>`;
+  const coOk = co && co.status === 'verified';
+  return `<div class="stack adm">
+    <div class="card adm-hero"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h2>Admin approvals</h2><p class="muted" style="margin:4px 0 0">Demo of the staff side for clients. Approve or decline what the client has done and watch their investigations, balance and updates change.</p></div><span class="pill pri">Admin only</span></div>
+      <div class="grid g3 adm-k"><div><span class="faint">Investigations to check</span><b class="num">${chk.length}</b></div><div><span class="faint">Response queries</span><b class="num">${q.length}</b></div><div><span class="faint">Waiting for you</span><b class="num">${cAdmCount()}</b></div></div></div>
+    <div class="card adm-flow"><h3>How a client investigation goes live</h3><p class="faint" style="margin:0 0 10px;font-size:13px">Card, mobile money and balance payments go through on their own. Everything else waits for a check here.</p>
+      <ol class="adm-steps"><li><b>Send</b><span>The client launches an investigation in Investigate market.</span></li><li><b>Check</b><span>You check the company, the brief and the questions.</span></li><li><b>Payment</b><span>Bank transfer or invoice needs your approval first.</span></li><li><b>Live</b><span>Once everything is approved, it is sent to SavoScouts on WhatsApp.</span></li></ol></div>
+    ${coCard}
+    <div class="card"><h3>New investigations to check</h3>${chk.length ? chk.map(s => row(s.title, `${esc([(s.regions || []).join(', '), s.country].filter(Boolean).join(', '))} · ${fmt(s.target || 0)} responses · ${(s.questions || []).length} question${(s.questions || []).length === 1 ? '' : 's'} · up to ${money((s.billing && s.billing.authorised) || 0)} · sent ${when(s.staff.at)}`, ok('chk-ok', s.id, coOk ? 'Approve' : 'Approve', '') + no('chk-no', s.id, 'Send back'), (s.questions || []).length ? `<details class="adm-q"><summary>See the questions</summary><ol>${s.questions.map(qq => `<li>${esc(qq.text)}</li>`).join('')}</ol></details>` : '')).join('') : empty('Nothing waiting. Investigations appear here when the client launches one.')}</div>
+    <div class="card"><h3>Payments to confirm</h3>${pay.length ? pay.map(s => row(s.title, `Bank transfer or invoice · ${esc((s.billing && s.billing.company) || (co && co.name) || '')} · up to <b>${money((s.billing && s.billing.authorised) || 0)}</b>${s.billing && s.billing.po ? ' · ' + esc(s.billing.po) : ''}`, ok('pay-ok', s.id, 'Approve invoice') + no('pay-no', s.id, 'Ask for another method'))).join('') : empty('Nothing waiting. Bank transfer or invoice payments appear here. Card, mobile money and balance payments go through on their own.')}</div>
+    <div class="card"><h3>Questions on responses</h3>${q.length ? q.map(x => { const sv = S.surveys[x.surveyId] || {}, rate = (sv.billing && sv.billing.rate) || PER_RESPONSE; return row(x.surveyTitle || 'Response', `SUB-${x.id.slice(-6).toUpperCase()} · ${esc(x.scoutName || '')} · ${esc(x.queryWhy || '')} · charged ${money(rate)}`, ok('q-refund', x.id, 'Remove and refund') + no('q-keep', x.id, 'Keep it')); }).join('') : empty('Nothing waiting. A response appears here when the client questions it.')}</div>
+  </div>`;
+}
+async function cAdmDo(k, id) {
+  const now = Date.now(), co = coGet();
+  const live = async () => { for (const s of heldOf()) { const c = coGet(); if (s.staff.check === 'ok' && s.staff.pay === 'ok' && c && c.status === 'verified') { await patch('surveys', s.id, {status: 'active', publishedAt: now, deadline: now + (s.liveDays || 7) * 86400000, staff: {...s.staff, liveAt: now}}); coNote(`"${s.title}" is live. SavoScouts are getting it on WhatsApp now.`); } } };
+  if (k === 'co-ok') { coSet({...co, status: 'verified', checkedAt: now}); coNote('Your company account is verified.'); await live(); toast('Company approved'); }
+  else if (k === 'co-no') { coSet({...co, status: 'declined', checkedAt: now}); coNote('We could not verify your company account. Please contact us so we can sort it out.', 'warn'); toast('Company declined'); }
+  else if (k === 'co-rev') { coSet({...co, status: 'review'}); toast('Company put under review'); }
+  else if (k === 'chk-ok') { const s = S.surveys[id]; if (!s) return; await patch('surveys', id, {staff: {...s.staff, check: 'ok', checkedAt: now}}); if (!(coGet() || {}).status || coGet().status !== 'verified' || s.staff.pay !== 'ok') coNote(`"${s.title}" passed our check.${s.staff.pay !== 'ok' ? ' It goes live once the invoice is approved.' : (coGet() || {}).status !== 'verified' ? ' It goes live once your company account is verified.' : ''}`); await live(); toast('Investigation approved'); }
+  else if (k === 'chk-no') { const s = S.surveys[id]; if (!s) return; const why = 'Some questions need clearer wording before SavoScouts can answer them. Edit them and launch again.'; await patch('surveys', id, {status: 'draft', staffNote: why, staff: {...s.staff, check: 'returned'}}); coNote(`"${s.title}" was sent back to you. ${why}`, 'warn'); toast('Sent back to the client'); }
+  else if (k === 'pay-ok') { const s = S.surveys[id]; if (!s) return; await patch('surveys', id, {staff: {...s.staff, pay: 'ok'}}); coNote(`Invoice billing approved for "${s.title}".`); await live(); toast('Invoice approved'); }
+  else if (k === 'pay-no') { const s = S.surveys[id]; if (!s) return; const why = 'Invoice billing is not available for this investigation yet. Pay by card, mobile money or from your Verisavo balance, then launch it again.'; await patch('surveys', id, {status: 'draft', staffNote: why, billing: {...s.billing, method: ''}, staff: {...s.staff, pay: 'declined'}}); coNote(`"${s.title}": ${why}`, 'warn'); toast('Asked for another payment method'); }
+  else if (k === 'q-refund') { const x = S.submissions[id]; if (!x) return; const sv = S.surveys[x.surveyId] || {}, rate = (sv.billing && sv.billing.rate) || PER_RESPONSE; await patch('submissions', id, {status: 'rejected', reason: 'Removed after the client questioned it', query: 'refunded', ...{reviewedBy: 'admin', reviewedAt: now}}); coNote(`We agreed with your question on response SUB-${id.slice(-6).toUpperCase()}. It has been removed and ${money(rate)} refunded.`); toast('Removed and refunded'); }
+  else if (k === 'q-keep') { await patch('submissions', id, {query: 'kept'}); coNote(`We checked response SUB-${id.slice(-6).toUpperCase()} again. The evidence holds up, so it stays verified.`, 'warn'); toast('Response kept'); }
+  render();
+}
 function cReview(r) {
   const D7 = 7 * 86400000, D3 = 3 * 86400000, now = Date.now();
   const disp = subs().filter(x => x.status === 'rejected' && x.disputed && !x.disputeClosed).map(x => ({...x, kind: 'Dispute', due: (x.disputedAt || x.createdAt) + D3}));
@@ -845,14 +905,16 @@ function cReview(r) {
   const soon = q.filter(x => x.due - now < 86400000).length;
   const flags = x => [x.outcome === 'not_stocked' ? 'Not stocked' : '', (x.flags || []).filter(Boolean).length ? 'Unusual number' : '', x.checks && x.checks.attention === false ? 'Attention check failed' : '', x.checks && x.checks.gps === false ? 'Location' : '', x.checks && x.checks.duplicate === true ? 'Possible duplicate' : ''].filter(Boolean);
   const dueTxt = t => t < now ? 'Overdue' : t - now < 86400000 ? 'Today' : dt(t);
-  return shell(r, 'Review queue', `
+  return shell(r, 'Admin approvals', `
+  ${cAdmView()}
+  <h2 style="font-size:18px;margin:8px 0 0">SavoScout responses</h2>
   <div class="grid g4">
     <div class="kpi"><span class="lab">Awaiting review</span><span class="val num">${fmt(pend.length)}</span></div>
     <div class="kpi"><span class="lab">Disputes</span><span class="val num">${fmt(disp.length)}</span></div>
     <div class="kpi"><span class="lab">Due within 24 hours</span><span class="val num">${fmt(soon)}</span></div>
     <div class="kpi"><span class="lab">Sent again after a fix</span><span class="val num">${fmt(pend.filter(x => x.fixed).length)}</span></div>
   </div>
-  <div class="card"><div class="head"><h2>Responses to review</h2><span class="faint" style="font-size:12.5px">Disputes first, then oldest first</span></div>
+  <div class="card"><div class="head"><h2>Responses to check</h2><span class="faint" style="font-size:12.5px">Disputes first, then oldest first</span></div>
     ${q.length ? `<div class="tbl-wrap"><table><thead><tr><th>Response</th><th>Investigation</th><th>SavoScout</th><th>Type</th><th>Flags</th><th>Review by</th><th></th></tr></thead><tbody>
     ${q.slice(0, 80).map(x => `<tr class="click" data-act="opensub" data-id="${x.id}"><td class="num" style="font-weight:500">SUB-${x.id.slice(-6).toUpperCase()}</td><td>${esc(x.surveyTitle || '')}${SAMPLE(x)}</td><td class="muted">${esc(x.scoutName || '')}<div class="faint" style="font-size:12px">${esc(x.region || '')}</div></td><td>${x.kind === 'Dispute' ? '<span class="pill err">Dispute</span>' : x.kind === 'Sent again' ? '<span class="pill warn">Sent again</span>' : '<span class="pill pri">New</span>'}</td><td class="muted" style="font-size:12.5px">${flags(x).map(esc).join(', ') || '—'}</td><td style="white-space:nowrap${x.due - now < 86400000 ? ';font-weight:600' : ''}">${dueTxt(x.due)}</td><td><span class="pill pri">Review</span></td></tr>`).join('')}
     </tbody></table></div>` : emptyState('checkc', 'Nothing to review', 'New responses and disputes appear here as they arrive.')}
@@ -867,18 +929,19 @@ function cSurvey(r) {
   const list = subsOf(id);
   const tabs = `<div class="row" style="gap:6px;font-size:13px"><button class="link" data-go="c-surveys">${ic.back}</button><span class="muted">Investigations</span><span class="faint">/</span><b style="font-weight:500">${esc(s.title)}</b>${SAMPLE(s)}<span style="margin-left:auto">${pill(life(s))}</span></div>
   ${track(s, list)}
+  ${s.status === 'held' ? heldNote(s) : ''}${s.staffNote && s.status === 'draft' ? `<div class="note">${ic.info}<span><b>Sent back by Verisavo.</b> ${esc(s.staffNote)}</span></div>` : ''}
   ${s.pilot && !s.pilot.released && s.status !== 'draft' ? (() => { const got = list.filter(x => x.status !== 'rejected').length, n = s.pilot.n, rest = Math.max(0, (s.target || 0) - n); return `<div class="card pilot"><div><b>Test batch: ${Math.min(got, n)} of ${n} responses received</b><p class="muted" style="margin:4px 0 0">${got >= n ? 'The task is waiting for you. Read the first responses below. If the questions were understood, release the rest.' : 'The task is open for the first ' + n + ' responses only. The remaining ' + fmt(rest) + ' are held until you release them.'}</p></div><button class="btn${got >= n ? '' : ' ghost'}" data-act="pilotgo" data-id="${id}">Release the remaining ${fmt(rest)}</button></div>`; })() : ''}
   <div class="tabs"><button class="${tab === 'raw' ? 'on' : ''}" data-go="c-survey-${id}~raw">${ic.file}Responses <span class="cnt num">${list.length}</span></button><button class="${tab === 'processed' ? 'on' : ''}" data-go="c-survey-${id}~processed">${ic.chart}Evidence overview</button><button class="${tab === 'brief' ? 'on' : ''}" data-go="c-survey-${id}~brief">${ic.spark}AI briefing</button>
   <button type="button" class="soon" data-act="soon" aria-disabled="true">${ic.route}Scenario simulator<span class="sr"> (coming soon)</span></button></div>`;
-  const statusBtns = `<div class="row">${s.status === 'active' ? `<button class="btn ghost sm" data-act="setstatus" data-id="${id}" data-v="paused">Pause</button>` : ''}${s.status === 'paused' ? `<button class="btn soft sm" data-act="setstatus" data-id="${id}" data-v="active">Resume</button>` : ''}${s.status !== 'completed' ? `<button class="btn ghost sm" data-act="setstatus" data-id="${id}" data-v="completed">Mark as complete</button>` : ''}</div>`;
+  const statusBtns = `<div class="row">${s.status === 'active' ? `<button class="btn ghost sm" data-act="setstatus" data-id="${id}" data-v="paused">Pause</button>` : ''}${s.status === 'paused' ? `<button class="btn soft sm" data-act="setstatus" data-id="${id}" data-v="active">Resume</button>` : ''}${s.status !== 'completed' && s.status !== 'held' ? `<button class="btn ghost sm" data-act="setstatus" data-id="${id}" data-v="completed">Mark as complete</button>` : ''}</div>`;
   let body = tabs;
   if (tab === 'processed') body += processed(s, list); else if (tab === 'brief') body += briefView(s, list); else body += rawData(s, list, statusBtns);
   return shell(r, esc(s.title), body);
 }
 
 function track(s, list) {
-  const cur = LIFE.indexOf(life(s) === 'paused' ? 'gathering' : life(s)), names = ['Draft', 'Deployed', 'Gathering evidence', 'Under review', 'Completed'];
-  const eligible = Math.max(new Set(list.map(x => x.scoutId)).size, arr('scouts').filter(c => c.country === s.country && (!(s.regions || []).length || s.regions.includes(c.city))).length);
+  const cur = LIFE.indexOf(life(s) === 'paused' ? 'gathering' : life(s) === 'held' ? 'draft' : life(s)), names = ['Draft', 'Deployed', 'Gathering evidence', 'Under review', 'Completed'];
+  const eligible = s.status === 'held' ? 0 : Math.max(new Set(list.map(x => x.scoutId)).size, arr('scouts').filter(c => c.country === s.country && (!(s.regions || []).length || s.regions.includes(c.city))).length);
   const ok = list.filter(x => x.status === 'approved').length, pend = list.filter(x => x.status === 'pending').length;
   return `<div class="card stack">
     <div class="stepper life">${names.map((t, i) => `<div class="step ${i < cur || (cur === 4 && i === 4) ? 'done' : i === cur ? 'on' : ''}"><span class="dot">${i < cur || cur === 4 ? ic.check : i + 1}</span><span class="lab">${t}</span></div>`).join('')}</div><p class="step-now"><span>Step ${Math.min(cur, names.length - 1) + 1} of ${names.length}</span><b>${names[Math.min(cur, names.length - 1)]}</b></p>
@@ -986,6 +1049,8 @@ function openSub(id) {
     ${(x.flags || []).filter(Boolean).length ? `<div class="note">${ic.info}<span>The SavoScout was asked to confirm an unusual number and said it is right.</span></div>` : ''}
     ${x.fixed && x.status === 'pending' ? `<div class="note">${ic.info}<span><b>Sent again after a fix.</b> First marked not verified: ${esc(x.prevReason || 'no reason recorded')}. A SavoScout can fix a response once.</span></div>` : ''}
     ${x.status === 'rejected' && x.reason ? `<div class="note">${ic.info}<span>Not verified: ${esc(x.reason)}</span></div>` : ''}
+    ${x.status === 'approved' && !x.query && !x.sample ? `<div class="field"><label for="cqReason">Something wrong with this response?</label><select class="in" id="cqReason">${CQ.map(q => `<option>${q}</option>`).join('')}</select><span class="faint" style="font-size:12.5px">Verisavo looks at it again within 3 days. If we agree, the response is removed and its charge goes back to you.</span></div><div class="row"><button class="btn ghost" data-act="cquery" data-id="${x.id}">Question this response</button></div>` : ''}
+    ${x.query === 'pending' ? `<div class="note">${ic.info}<span><b>You questioned this response:</b> ${esc(x.queryWhy || '')}. Verisavo will reply within 3 days.</span></div>` : x.query === 'kept' ? `<div class="note">${ic.info}<span>You questioned this response. Verisavo checked it again and it stays verified.</span></div>` : x.query === 'refunded' ? `<div class="note">${ic.info}<span>You questioned this response. Verisavo agreed, removed it and refunded the charge.</span></div>` : ''}
     ${x.status === 'rejected' && x.disputed ? (x.disputeClosed ? `<div class="note">${ic.info}<span>The SavoScout disputed this. It was looked at again and kept as not verified.</span></div>` : `<div class="note">${ic.info}<span><b>Disputed by the SavoScout.</b> A reviewer who did not make the first decision should look at it again within 3 days.</span></div><div class="row"><button class="btn okb" data-act="review" data-id="${x.id}" data-v="approved">${ic.check}Verify and release ${pts(x.reward)}</button><button class="btn ghost" data-act="uphold" data-id="${x.id}">Keep as not verified</button></div>`) : ''}
     ${x.status === 'pending' ? `<div class="field"><label for="rejReason">Reason, if not verified</label><select class="in" id="rejReason">${REJ.map(r => `<option>${r[0]}</option>`).join('')}</select><span class="faint" style="font-size:12.5px">The SavoScout sees this reason. They can fix a photo or a missing answer once, and can dispute any decision within 7 days. If nobody reviews this response by ${dt((x.createdAt || Date.now()) + 7 * 86400000)}, it is verified automatically.</span></div>
     <div class="row"><button class="btn okb" data-act="review" data-id="${x.id}" data-v="approved">${ic.check}Verify and release ${pts(x.reward)}</button><button class="btn danger" data-act="review" data-id="${x.id}" data-v="rejected">Not verified</button></div>` : ''}
@@ -2622,6 +2687,8 @@ document.addEventListener('click', async (e) => {
   else if (a === 'wavoice') waVoice();
   else if (a === 'wadown') { const wb = $('#wa-body'); if (wb) wb.scrollTo({top: wb.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
   else if (a === 'adm') { if (ADMIN) admDo(v, id); }
+  else if (a === 'cadm') { if (ADMIN) cAdmDo(v, id); }
+  else if (a === 'cquery') { const why = ($('#cqReason') || {}).value || CQ[0]; patch('submissions', id, {query: 'pending', queryWhy: why, queryAt: Date.now()}).then(() => { closeLayer(); render(); toast('Sent to Verisavo. We will reply within 3 days.'); }); }
   else if (a === 'refcopy') { try { navigator.clipboard.writeText('https://' + refLink()); } catch (e) {} toast('Link copied'); }
   else if (a === 'refchat') { go('s-chat'); setTimeout(() => { if (W && !typing) waAct('refer'); }, 300); }
   else if (a === 'watab') { WATAB = v === 'info' ? 'info' : 'chat'; render(); const wb = $('#wa-body'); if (wb) wb.scrollTop = wb.scrollHeight; }
@@ -2774,7 +2841,9 @@ async function saveSurvey(status, silent) {
   B.id = id;
   if (silent) { doc.createdAt = prev.createdAt || Date.now(); S.surveys = {...S.surveys, [id]: doc}; if (route().id !== id) { try { history.replaceState(null, '', '#c-builder-' + id); } catch (e) {} if (route().id !== id) B.autoId = true; } tellAt(); if (DB) { try { await DB.collection('surveys').doc(id).set(doc); } catch (e) {} } else saveLocal(); return; }
   if (status === 'active' && B.pay.method === 'credits') { try { localStorage.setItem('vs-credits', String(Math.max(0, credits() - B.responses))); } catch (e) {} }
+  if (status === 'active' && ADMIN) { doc.status = 'held'; doc.liveDays = bDays(); doc.publishedAt = null; doc.deadline = null; doc.staff = {check: 'pending', pay: B.pay.method === 'invoice' ? 'pending' : 'ok', at: Date.now()}; const co = coGet(); if (!co) coSet({name: (B.pay.company || '').trim() || 'Your company', email: (B.pay.email || '').trim(), status: 'review', at: Date.now()}); }
   await put('surveys', id, doc);
+  if (doc.status === 'held') { B = null; go('c-survey-' + id); toast('Sent to Verisavo for a quick check. It goes live as soon as it is approved.'); return; }
   if (status === 'active') { if (INLINE) { try { window.parent.postMessage({ vs: 'task-deployed', id, title: doc.title, target: doc.target, gap: doc.gap || '', gaps: B.gaps || (doc.gap ? [doc.gap] : []), regions: doc.regions, country: doc.country }, '*'); } catch (e) {} } B = null; go('c-survey-' + id); toast(INLINE ? 'Investigation deployed. Results will come back into your conversation as SavoScouts respond.' : 'Investigation deployed. The Verisavo agent is sending it to SavoScouts on WhatsApp.'); }
   else { if (route().id !== id) go('c-builder-' + id); toast('Draft saved. Find it under Manage investigations → Draft, or on the Create a task page.'); }
 }
