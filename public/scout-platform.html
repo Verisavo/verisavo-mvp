@@ -317,7 +317,7 @@ html:not(.vst-run) .waw.tab-adm>.wa:not(.full),html:not(.vst-run) .waw.tab-adm>.
 @media (min-width:1024px){html:not(.vst-run) .waw.tab-adm{grid-template-columns:minmax(0,760px)}}
 .adm h2{margin:0;font-size:20px;font-weight:500}.adm h3{margin:0 0 6px;font-size:15px;font-weight:600}
 .adm-k{margin-top:14px;gap:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important}.adm-k>div{background:#F3F6FA;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.adm-k b{font-size:20px}.adm-k .ptu{font-weight:inherit;color:inherit}
-.adm-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.nav .adm-badge{margin-left:auto}.adm-q{margin-top:6px;font-size:13px}.adm-q summary{cursor:pointer;color:#3A5292;font-size:12.5px}.adm-q ol{margin:6px 0 0;padding-left:20px;display:grid;gap:3px;color:var(--ink)}.co-notes .adm-row .pill{padding:4px;flex:none}.co-notes .adm-row:last-child{border-bottom:0}.adm-act .btn[disabled]{opacity:.45;cursor:default}.adm-row:last-child{border-bottom:0}.adm-row b{font-weight:500}
+img.logo-light,img.logo-dark,.brand>img{cursor:pointer}.adm-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.nav .adm-badge{margin-left:auto}.adm-q{margin-top:6px;font-size:13px}.adm-q summary{cursor:pointer;color:#3A5292;font-size:12.5px}.adm-q ol{margin:6px 0 0;padding-left:20px;display:grid;gap:3px;color:var(--ink)}.co-notes .adm-row .pill{padding:4px;flex:none}.co-notes .adm-row:last-child{border-bottom:0}.adm-act .btn[disabled]{opacity:.45;cursor:default}.adm-row:last-child{border-bottom:0}.adm-row b{font-weight:500}
 .adm-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#3A5292;color:#fff;font-size:11px;font-weight:600;line-height:1}.adm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:st}.adm-steps li{counter-increment:st;background:#F3F6FA;border-radius:12px;padding:10px 12px;display:grid;gap:3px;font-size:12.5px;line-height:1.4}.adm-steps li b{font-weight:600;font-size:13px}.adm-steps li b::before{content:counter(st) ". ";color:#3A5292}.adm-steps li span{color:var(--ink-2)}@media (max-width:640px){.adm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}.adm-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.adm-chk{display:flex;gap:10px;align-items:flex-start;background:#F3F6FA;border-radius:12px;padding:10px 12px;font-size:13px}.adm-ci{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#E5F4E4;color:#1F7A4D;margin-top:2px}.adm-ci.w{background:#FDF1DC;color:#8A5A0B}.adm-ci.n{background:#FBEBEB;color:#A32D2D}@media (max-width:640px){.adm-checks{grid-template-columns:minmax(0,1fr)}}.adm-pts{font-weight:600;white-space:nowrap}.adm-pts .ptu{font-weight:inherit;color:inherit}.adm-st{margin-left:6px;vertical-align:1px;font-size:11.5px}.adm-act{display:flex;gap:6px;flex:none}.adm .btn.sm{min-height:34px;padding:0 12px;font-size:13px}
 .adm-empty{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
 @media (max-width:640px){.adm-row{flex-wrap:wrap}.adm-act{width:100%}.adm-act .btn{flex:1}.adm-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -3887,5 +3887,16 @@ select.in{cursor:pointer}
   if (want === "1") { var tries = 0; (function w() { if ((S.loaded || tries > 40) && document.querySelector("#app > *")) window.vsScoutGuide(); else { tries++; setTimeout(w, 100); } })(); }
 })();
 /* <<< scout guided tour */
+
+/* the Verisavo logo always goes to the home page, from every screen and inside the site's viewer */
+document.addEventListener('click', e => {
+  const l = e.target.closest && e.target.closest('img.logo-light, img.logo-dark, .brand > img, [data-home]'); if (!l) return;
+  e.preventDefault(); e.stopPropagation();
+  let w = window; try { if (window.parent !== window && window.parent.location.href) w = window.parent; } catch (x) {}
+  try { if (w !== window) window.parent.postMessage({vs: 'close-platform'}, '*'); } catch (x) {}
+  let home = '/'; try { const p = w.location.pathname; if (/\.html?$/.test(p)) home = p.replace(/[^/]*$/, 'index.html'); else if (w.__VS_QS !== undefined || /^(file|blob|about):/.test(w.location.protocol)) home = w.location.pathname + '#home'; } catch (x) {}
+  try { if (typeof w.vsGo === 'function' && /index\.html$|#home$/.test(home)) { w.vsGo('index.html#home'); return; } } catch (x) {}
+  w.location.href = home;
+}, true);
 </script>
 </body></html>
