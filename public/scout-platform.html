@@ -144,7 +144,7 @@ textarea.in{height:auto;min-height:84px;padding:10px 14px;resize:vertical}
 .between{justify-content:space-between}
 .stack{display:grid;gap:12px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
-.kv:last-child{border-bottom:0}.card.sc-dcard{gap:0!important}.card.sc-dcard>.row{margin-bottom:6px}.card.sc-dcard .kv{padding:10px 0}
+.kv:last-child{border-bottom:0}.bal-card{display:grid;gap:14px}.bal-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}.bal-top>div:first-child{display:grid;gap:2px}.bal-amt{font-size:34px;font-weight:600;letter-spacing:-.02em;color:#1F273F}.bal-k{gap:10px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}.bal-k>div{background:#F3F6FA;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.bal-k b{font-size:17px}.bal-cardchip{display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:36px;border-radius:999px;background:#E3EBF8;color:#1F273F;font-size:13px;font-weight:500}.bal-cardchip svg{width:16px;height:16px}.bal-pane{border-top:1px solid var(--line);padding-top:14px}.bal-pane h3{margin:0 0 8px;font-size:15px}.bal-amtbtn{min-width:84px;justify-content:center;font-weight:600}.bal-plus{color:#1F7A4D}@media (max-width:640px){.bal-k{grid-template-columns:minmax(0,1fr)!important}}.card.sc-dcard{gap:0!important}.card.sc-dcard>.row{margin-bottom:6px}.card.sc-dcard .kv{padding:10px 0}
 .kv span:first-child{color:var(--ink-2)}
 .empty{text-align:center;padding:36px 16px;color:var(--ink-2);display:grid;gap:10px;justify-items:center}
 .empty svg{width:28px;height:28px;color:var(--ink-3)}
@@ -1227,13 +1227,44 @@ function newBuilder(from) {
 }
 const PAYM = [['card', 'Card', 'Pay on our payment provider\'s secure page. Card details are not entered in Verisavo.'], ['momo', 'Mobile money', 'Approve the payment on your phone, for example MTN MoMo, M-Pesa or Airtel Money.'], ['invoice', 'Bank transfer or invoice', 'We invoice accepted, verified responses when the investigation closes.']];
 const credits = () => { try { return Math.max(0, +localStorage.getItem('vs-credits') || 0); } catch (e) { return 0; } };
-const payName = (m) => m === 'credits' ? 'Response credits' : (PAYM.find(p => p[0] === m) || [0, '—'])[1];
+const payName = (m) => m === 'credits' ? 'Response credits' : m === 'balance' ? 'Verisavo balance' : (PAYM.find(p => p[0] === m) || [0, '—'])[1];
+/* Verisavo balance (demo): the client account starts funded with $100. Investigations paid from the balance hold their maximum cost, are charged per verified response, and release what is unused when they close. */
+const WAL_KEY = 'vs-wallet', OPEN_FUND = 100;
+function walGet() { let o = null; try { o = JSON.parse(localStorage.getItem(WAL_KEY) || 'null'); } catch (e) {} if (!o || !Array.isArray(o.fund)) { o = {fund: [{id: 'f0', amt: OPEN_FUND, at: Date.now() - 2 * 86400000, src: 'Opening balance'}], card: null}; walSet(o); } return o; }
+function walSet(o) { try { localStorage.setItem(WAL_KEY, JSON.stringify(o)); } catch (e) {} }
+function bal() {
+  const o = walGet(), funded = o.fund.reduce((a, x) => a + x.amt, 0);
+  const paid = surveys().filter(s => s.status !== 'draft' && s.billing && s.billing.method === 'balance').map(s => ({s, c: costOf(s, subsOf(s.id))}));
+  const spent = paid.reduce((a, x) => a + x.c.charged, 0), held = paid.filter(x => x.s.status !== 'completed').reduce((a, x) => a + x.c.left, 0);
+  return {funded, spent, held, avail: Math.max(0, funded - spent - held), paid, card: o.card, fund: o.fund};
+}
+let BAL = {open: false, amt: 100, busy: false, card: false};
+/* the guided tour starts every run with $100 available and no saved card */
+window.vsWalletReset = function () { const b = bal(); walSet({fund: [{id: 'f0', amt: OPEN_FUND + b.spent + b.held, at: Date.now() - 2 * 86400000, src: 'Opening balance'}], card: null}); BAL = {open: false, amt: 100, busy: false, card: false}; };
+function balCard() {
+  const b = bal(), amts = [50, 100, 250, 500];
+  return `<div class="card bal-card"><div class="bal-top"><div><span class="faint">Verisavo balance</span><b class="num bal-amt">${money(b.avail)}</b><span class="faint" style="font-size:12px">available to spend on investigations</span></div>
+      <div class="row" style="gap:8px">${b.card ? `<span class="bal-cardchip">${ic.card}${esc(b.card.brand)} •• ${esc(b.card.last4)}</span>` : `<button class="btn ghost" data-act="balcard">${ic.card}Add a card</button>`}<button class="btn" data-act="baladd">${ic.plus || ''}Add funds</button></div></div>
+    <div class="grid g3 bal-k"><div><span class="faint">Held for live investigations</span><b class="num">${money(b.held)}</b></div><div><span class="faint">Spent on verified responses</span><b class="num">${money(b.spent)}</b></div><div><span class="faint">Added in total</span><b class="num">${money(b.funded)}</b></div></div>
+    ${BAL.card ? `<div class="bal-pane"><h3>Add a card</h3><p class="faint" style="margin:0 0 10px;font-size:13px">In the live product you are taken to our payment provider's secure page, so card details are never typed into Verisavo. This demo adds a sample card.</p><div class="row" style="gap:8px"><button class="btn" data-act="balcardok">${BAL.busy ? 'Connecting…' : 'Use the demo card (Visa •• 4242)'}</button><button class="btn ghost" data-act="balcardx">Cancel</button></div></div>` : ''}
+    ${BAL.open ? `<div class="bal-pane"><h3>Add funds</h3><div class="row" style="gap:8px;flex-wrap:wrap">${amts.map(n => `<button class="choice bal-amtbtn ${BAL.amt === n ? 'on' : ''}" data-act="balamt" data-v="${n}" aria-pressed="${BAL.amt === n}">${money(n)}</button>`).join('')}</div>
+      <p class="faint" style="font-size:13px;margin:10px 0">${b.card ? `Paid with ${esc(b.card.brand)} •• ${esc(b.card.last4)}. Funds are available straight away.` : 'Add a card first, then choose an amount.'}</p>
+      <div class="row" style="gap:8px">${b.card ? `<button class="btn" data-act="balpay" ${BAL.busy ? 'disabled' : ''}>${BAL.busy ? 'Processing…' : 'Pay ' + money(BAL.amt)}</button>` : `<button class="btn" data-act="balcard">${ic.card}Add a card</button>`}<button class="btn ghost" data-act="baladdx">Cancel</button></div>
+      <p class="faint" style="font-size:12px;margin:10px 0 0">Demo only. No real payment is taken.</p></div>` : ''}
+  </div>`;
+}
+function balLog() {
+  const b = bal(), rows = [...b.fund.map(x => ({at: x.at, l: x.src === 'Opening balance' ? 'Account funded' : 'Funds added · ' + x.src, v: '+' + money(x.amt), c: 'ok'})),
+    ...b.paid.map(x => ({at: (x.s.billing && x.s.billing.authorisedAt) || x.s.publishedAt || x.s.createdAt, l: (x.s.status === 'completed' ? 'Charged for ' : 'Held for ') + x.s.title, v: x.s.status === 'completed' ? '−' + money(x.c.charged) : '−' + money(x.c.cap), c: ''}))].sort((p, q) => q.at - p.at);
+  return `<div class="card"><div class="head"><h2>Balance activity</h2></div>${rows.map(r => `<div class="kv"><span>${esc(r.l)}<br><small class="faint">${new Date(r.at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})}</small></span><b class="num ${r.c === 'ok' ? 'bal-plus' : ''}">${r.v}</b></div>`).join('')}</div>`;
+}
+
 function costOf(s, list) { const rate = (s.billing && s.billing.rate) || PER_RESPONSE, ok = list.filter(x => x.status === 'approved').length, pend = list.filter(x => x.status === 'pending').length, cap = (s.billing && s.billing.authorised) || s.target * rate; return {rate, ok, pend, charged: ok * rate, pending: pend * rate, cap, left: Math.max(0, cap - ok * rate)}; }
 function payStep(P) {
   const p = B.pay;
   return `<div class="grid g-main"><div class="stack">
     <div><h2 style="font-size:22px">Payment</h2><p class="muted" style="margin:2px 0 0">Choose how to pay and authorise the maximum planned cost. You are charged only for accepted, verified responses. Anything unused is released when the investigation closes.</p></div>
-    <div class="field"><span class="flabel">Payment method</span><div class="paym">${(credits() ? [['credits', 'Response credits', credits() >= B.responses ? credits() + ' responses available. This investigation uses up to ' + fmt(B.responses) + '.' : 'You have ' + credits() + ' responses, not enough for ' + fmt(B.responses) + '. Lower the responses or choose another method.']] : []).concat(PAYM).map(m => `<button class="choice paym-o${m[0] === 'credits' && credits() < B.responses ? ' paym-off' : ''} ${p.method === m[0] ? 'on' : ''}" data-act="paymethod" data-v="${m[0]}" aria-pressed="${p.method === m[0]}" ${m[0] === 'credits' && credits() < B.responses ? 'disabled' : ''}><span class="paym-r" aria-hidden="true"></span><span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('')}</div></div>
+    <div class="field"><span class="flabel">Payment method</span><div class="paym">${(() => { const bb = bal(), off = bb.avail < P.total; return `<button class="choice paym-o${off ? ' paym-off' : ''} ${p.method === 'balance' ? 'on' : ''}" data-act="paymethod" data-v="balance" aria-pressed="${p.method === 'balance'}" ${off ? 'disabled' : ''}><span class="paym-r" aria-hidden="true"></span><span><b>Verisavo balance · ${money(bb.avail)} available</b><small>${off ? 'Not enough for this investigation. Add funds on the Billing page, or lower the responses.' : 'Up to ' + money(P.total) + ' is held for this investigation. You are charged only for verified responses, and the rest goes back to your balance.'}</small></span></button>`; })()}${(credits() ? [['credits', 'Response credits', credits() >= B.responses ? credits() + ' responses available. This investigation uses up to ' + fmt(B.responses) + '.' : 'You have ' + credits() + ' responses, not enough for ' + fmt(B.responses) + '. Lower the responses or choose another method.']] : []).concat(PAYM).map(m => `<button class="choice paym-o${m[0] === 'credits' && credits() < B.responses ? ' paym-off' : ''} ${p.method === m[0] ? 'on' : ''}" data-act="paymethod" data-v="${m[0]}" aria-pressed="${p.method === m[0]}" ${m[0] === 'credits' && credits() < B.responses ? 'disabled' : ''}><span class="paym-r" aria-hidden="true"></span><span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('')}</div></div>
     <div class="grid g2"><div class="field"><label for="pay-co">Company name</label><input class="in" id="pay-co" data-pay="company" autocomplete="organization" value="${esc(p.company)}" placeholder="Registered company name"></div>
     <div class="field"><label for="pay-em">Billing email</label><input class="in" id="pay-em" type="email" data-pay="email" autocomplete="email" value="${esc(p.email)}" placeholder="finance@company.com"></div></div>
     <div class="field"><label for="pay-po">Purchase order or reference <span class="faint" style="font-weight:400">(optional)</span></label><input class="in" id="pay-po" data-pay="po" value="${esc(p.po)}" placeholder="For example, PO-2026-118"></div>
@@ -1252,7 +1283,7 @@ function cBilling(r) {
   const rows = sv.map(s => ({s, c: costOf(s, subsOf(s.id))}));
   const charged = rows.reduce((a, x) => a + x.c.charged, 0), pending = rows.reduce((a, x) => a + x.c.pending, 0), open = rows.filter(x => x.s.status !== 'completed').reduce((a, x) => a + x.c.left, 0);
   const last = sv.find(s => s.billing && s.billing.method);
-  const body = `<div class="grid g3">${kpi('Charged to date', money(charged), 'card', 'Verified responses')}${kpi('Awaiting review', money(pending), 'clock', 'Charged only if verified')}${kpi('Authorised, not yet used', money(open), 'shield', 'Released when investigations close')}</div>
+  const body = `${balCard()}<div class="grid g3">${kpi('Charged to date', money(charged), 'card', 'Verified responses')}${kpi('Awaiting review', money(pending), 'clock', 'Charged only if verified')}${kpi('Authorised, not yet used', money(open), 'shield', 'Released when investigations close')}</div>
   <div class="grid g-main">
     <div class="card"><div class="head"><h2>Investigation charges</h2></div>
       ${rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>Investigation</th><th>Payment</th><th>Verified</th><th>Charged</th><th>Authorised</th></tr></thead><tbody>
@@ -1264,6 +1295,7 @@ function cBilling(r) {
         ${last ? `<div class="kv"><span>Last used</span><b>${esc(payName(last.billing.method))}</b></div><div class="kv"><span>Company</span><b>${esc(last.billing.company || '—')}</b></div><div class="kv"><span>Billing email</span><b>${esc(last.billing.email || '—')}</b></div>` : '<p class="muted" style="margin:0;font-size:13px">You choose a payment method when you deploy your first investigation.</p>'}
         <p class="faint" style="font-size:12px;margin:0">You can choose a different method for each investigation.</p></div>
       <div class="card stack"><h2 style="font-size:16px">Response credits</h2><div class="kv"><span>Available</span><b class="num">${fmt(credits())} responses</b></div><p class="faint" style="font-size:12px;margin:0">Your plan and response credits are agreed after your demo. <button class="link" data-act="contact-us" style="font:inherit;background:none;border:0;padding:0;cursor:pointer">Contact us</button> to add credits.</p></div>
+      ${balLog()}
       <div class="note">${ic.info}<span>You pay ${money(PER_RESPONSE)} for each accepted, verified response, with no set-up fee. Investigations are charged separately from your subscription.</span></div>
     </div></div>`;
   return shell(r, 'Billing', body);
@@ -1703,7 +1735,7 @@ function cBuilder(r) {
   } else if (B.step === 2) {
     inner = cfgView(P);
   } else {
-    const F = reviewFacts(), evl = {written: 'written responses', photos: 'photos', observations: 'observations', documents: 'documents', location: 'location confirmation', online: 'online sources'}, evs = bEvid().map(k => evl[k]).filter(Boolean), pl = cfgPlan(), payOk = !!(B.pay.method && B.pay.ok && /.+@.+\..+/.test(B.pay.email || ''));
+    const F = reviewFacts(), evl = {written: 'written responses', photos: 'photos', observations: 'observations', documents: 'documents', location: 'location confirmation', online: 'online sources'}, evs = bEvid().map(k => evl[k]).filter(Boolean), pl = cfgPlan(), payOk = !!(B.pay.method && B.pay.ok && /.+@.+\..+/.test(B.pay.email || '') && (B.pay.method !== 'balance' || bal().avail >= pricing(B.responses, B.timeframe).total));
     inner = `<div class="narrow" style="max-width:820px">
       <span class="faint" style="font-size:13px">Step 4 of 4 · Launch</span>
       <div><h2 style="font-size:24px">Ready to investigate.</h2><p class="muted" style="margin:4px 0 0">Check the summary, then confirm payment and launch.</p></div>
@@ -1722,7 +1754,7 @@ function cBuilder(r) {
       <p class="faint" style="font-size:12px;margin:0;text-align:center">You are charged only for accepted, verified responses. Payment is not taken in this preview.</p>
     </div>`;
   }
-  const can = [B.title.trim() && bCountries().length && (B.regions.length || bRemote()), B.questions.length && B.questions.every(q => q.text.trim()) && !atMissing().length, B.responses >= 1 && bDays() > 0 && catOk() && (B.dist !== 'custom' || B.regions.length < 2 || Object.values(cfgDist()).reduce((a, b) => a + b, 0) === B.scouts), !!(B.pay.method && B.pay.ok && /.+@.+\..+/.test(B.pay.email || '')), true][B.step];
+  const can = [B.title.trim() && bCountries().length && (B.regions.length || bRemote()), B.questions.length && B.questions.every(q => q.text.trim()) && !atMissing().length, B.responses >= 1 && bDays() > 0 && catOk() && (B.dist !== 'custom' || B.regions.length < 2 || Object.values(cfgDist()).reduce((a, b) => a + b, 0) === B.scouts), !!(B.pay.method && B.pay.ok && /.+@.+\..+/.test(B.pay.email || '') && (B.pay.method !== 'balance' || bal().avail >= pricing(B.responses, B.timeframe).total)), true][B.step];
   const foot = `<div class="row" style="justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:16px">
     ${B.step ? `<button class="btn ghost" data-act="bstep" data-v="${B.step - 1}">Back</button>` : `<button class="btn ghost" data-go="c-surveys">Cancel</button>`}
     ${B.step === 0 && !B.prepared && !B.manual && !B.title ? '' : B.step < 3 ? `<button class="btn ghost" data-act="saveDraft">Save draft</button><button class="btn" data-act="bstep" data-v="${B.step + 1}" ${can ? '' : 'disabled'}>${['Continue to review', 'Continue to configuration', 'Review investigation'][B.step]}</button>` : ''}</div>
@@ -2513,6 +2545,13 @@ document.addEventListener('click', async (e) => {
   else if (a === 'uphold') { closeLayer(); await patch('submissions', id, {disputeClosed: true, disputeResult: 'upheld', disputeClosedAt: Date.now()}); toast('Kept as not verified. The SavoScout is told on WhatsApp.'); }
   else if (a === 'setstatus') { await patch('surveys', id, {status: v}); toast('Investigation ' + (v === 'active' ? 'resumed' : v) + '.'); }
   /* builder */
+  else if (a === 'baladd') { BAL.open = true; BAL.card = false; render(); }
+  else if (a === 'baladdx') { BAL.open = false; render(); }
+  else if (a === 'balamt') { BAL.amt = Number(v) || 100; render(); }
+  else if (a === 'balcard') { BAL.card = true; render(); }
+  else if (a === 'balcardx') { BAL.card = false; render(); }
+  else if (a === 'balcardok') { if (BAL.busy) return; BAL.busy = true; render(); setTimeout(() => { const o = walGet(); o.card = {brand: 'Visa', last4: '4242', exp: '12/29'}; walSet(o); BAL.busy = false; BAL.card = false; render(); toast('Card added: Visa •• 4242'); }, 900); }
+  else if (a === 'balpay') { if (BAL.busy) return; BAL.busy = true; render(); setTimeout(() => { const o = walGet(); o.fund.push({id: uid('f'), amt: BAL.amt, at: Date.now(), src: (o.card ? o.card.brand + ' •• ' + o.card.last4 : 'Card')}); walSet(o); BAL.busy = false; BAL.open = false; render(); toast(money(BAL.amt) + ' added to your balance'); }, 1200); }
   else if (a === 'paymethod') { if (v === 'credits' && credits() < B.responses) return; B.pay.method = v; render(); }
   else if (a === 'tplsave') { if (!B.questions.length) return toast('Add at least one question first.'); const l = tpls().filter(x => x.name !== (B.title || 'Untitled task')); l.unshift({id: uid('tp'), name: B.title || 'Untitled task', savedAt: Date.now(), doc: JSON.parse(JSON.stringify({title: B.title, questions: B.questions, attrs: bAt(), evidence: bEvid(), evidenceOptional: B.evidOpt || {}, evidenceNone: !!B.evidNone, brief: B.brief, objective: B.objective != null ? B.objective : (B.gap || B.ai || ''), kinds: B.kinds || [], industry: B.industry, country: bCountries()[0] || '', countries: bCountries(), regions: B.regions, location: B.location, target: B.responses, timeframe: B.timeframe, scouts: B.scouts, perScout: B.perScout, attnSet: B.attn == null ? null : !!B.attn, pilot: !!B.pilot}))}); tplPut(l.slice(0, 20)); toast('Saved as a template. Find it under Investigate market, in Your templates.'); }
   else if (a === 'tpluse') { const t0 = tpls().find(x => x.id === v); if (!t0) return; const d0 = t0.doc; newBuilder({...d0, id: null, at: d0.attrs || null, evid: d0.evidence || null, evidOpt: d0.evidenceOptional || {}, evidNone: !!d0.evidenceNone, attn: d0.attnSet == null ? null : d0.attnSet, responses: d0.target || 50, ai: d0.objective || '', step: 1}); B.prepared = true; B.typed = true; B.tpl = t0.name; B.questions.forEach(q => q.id = uid('q')); render(); window.scrollTo(0, 0); toast('Template loaded. Change anything, then continue.'); }
