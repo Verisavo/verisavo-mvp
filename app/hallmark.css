@@ -1471,17 +1471,18 @@ html body .hdemo:hover:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p){background:#2C3656!
 
 /* Admin sidebar, Apple style on computers: a soft frosted panel, items with small coloured icon tiles, and a filled selection */
 @media (min-width: 861px) {
-  html body #pg-portal.adm-mode .adm-side:not(#a#b#c#d#e#f#g#h#i#j#k#l) { padding: 14px 10px 12px; margin-top: 28px; background: rgba(243, 246, 250, .78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid rgba(223, 223, 223, .9); border-radius: 18px; box-shadow: 0 1px 2px rgba(31, 39, 63, .04), 0 12px 32px -16px rgba(31, 39, 63, .18); top: 96px; }
-  #pg-portal .adm-title:not(#a#b#c#d#e#f#g#h#i#j#k#l) { margin: 2px 10px 10px; font: 600 .75rem/1.2 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; letter-spacing: .01em; color: #6B7385; }
+  html body #pg-portal.adm-mode .adm-side:not(#a#b#c#d#e#f#g#h#i#j#k#l) { padding: 18px 12px 16px; margin-top: 28px; background: rgba(243, 246, 250, .78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid rgba(223, 223, 223, .9); border-radius: 18px; box-shadow: 0 1px 2px rgba(31, 39, 63, .04), 0 12px 32px -16px rgba(31, 39, 63, .18); top: 96px; }
+  #pg-portal .adm-title:not(#a#b#c#d#e#f#g#h#i#j#k#l) { margin: 2px 10px 10px; font: 600 .8125rem/1.2 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; letter-spacing: .01em; color: #6B7385; }
   #pg-portal .adm-nav { gap: 2px; }
-  #pg-portal .adm-tab:not(#a#b#c#d#e#f#g#h#i#j#k#l) { height: 36px; padding: 0 8px; gap: 10px; border-radius: 9px; font: 500 .9375rem/1 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; letter-spacing: -.01em; color: #1F273F; transition: background-color .15s ease, color .15s ease; }
+  #pg-portal .adm-tab:not(#a#b#c#d#e#f#g#h#i#j#k#l) { height: 44px; padding: 0 10px; gap: 12px; border-radius: 11px; font: 500 1rem/1 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; letter-spacing: -.01em; color: #1F273F; transition: background-color .15s ease, color .15s ease; }
   #pg-portal .adm-tab:hover:not(#a#b#c#d#e#f#g#h#i#j#k#l):not(.on) { background: rgba(31, 39, 63, .06); }
   #pg-portal .adm-tab:active:not(#a#b#c#d#e#f#g#h#i#j#k#l):not(.on) { background: rgba(31, 39, 63, .1); }
-  #pg-portal .adm-tab svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { box-sizing: border-box; width: 26px; height: 26px; padding: 5px; border-radius: 7px; stroke: #fff; stroke-width: 1.8; background: linear-gradient(180deg, #4A64A6 0%, #3A5292 100%); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .25), 0 1px 1.5px rgba(31, 39, 63, .18); }
+  #pg-portal .adm-tab svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { box-sizing: border-box; width: 30px; height: 30px; padding: 6px; border-radius: 8px; stroke: #fff; stroke-width: 1.8; background: linear-gradient(180deg, #4A64A6 0%, #3A5292 100%); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .25), 0 1px 1.5px rgba(31, 39, 63, .18); }
   #pg-portal .adm-tab[data-adm="platform"] svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { background: linear-gradient(180deg, #2C3754 0%, #1F273F 100%); }
-  #pg-portal .adm-tab.on:not(#a#b#c#d#e#f#g#h#i#j#k#l) { background: #3A5292; color: #fff; box-shadow: 0 1px 2px rgba(31, 39, 63, .16); }
-  #pg-portal .adm-tab.on svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .3); }
+  #pg-portal .adm-tab.on:not(#a#b#c#d#e#f#g#h#i#j#k#l) { background: #E3EBF8; color: #1F273F; box-shadow: none; font-weight: 600; }
+  #pg-portal .adm-tab.on svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { background: linear-gradient(180deg, #4A64A6 0%, #3A5292 100%); }
   #pg-portal .adm-tab:focus-visible:not(#a#b#c#d#e#f#g#h#i#j#k#l) { outline: 3px solid rgba(128, 170, 220, .7); outline-offset: 1px; }
-  #pg-portal .adm-room:not(#a#b#c#d#e#f#g#h#i#j#k#l) { margin: 12px 10px 0; padding-top: 12px; border-top: 1px solid rgba(31, 39, 63, .08); font: 400 .75rem/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; color: #8A92A3; }
+  #pg-portal .adm-room:not(#a#b#c#d#e#f#g#h#i#j#k#l) { margin: 12px 10px 0; padding-top: 12px; border-top: 1px solid rgba(31, 39, 63, .08); font: 400 .8125rem/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Inter Fallback", "Red Hat Text", sans-serif; color: #8A92A3; }
 }
+@media (min-width: 861px) { html body #pg-portal.adm-mode .pg-in:not(#a#b#c#d#e#f#g#h#i#j#k#l#m) { grid-template-columns: 264px minmax(0, 1fr); } }
 @media (min-width: 861px) and (prefers-reduced-motion: reduce) { #pg-portal .adm-tab:not(#a#b#c#d#e#f#g#h#i#j#k#l) { transition: none; } }
