@@ -309,7 +309,8 @@ html,body,#app .main,#app .content{overflow-x:clip}
 @media (max-width:520px){.watabs button{padding:9px 11px;font-size:13.5px}.watabs-x span{display:none}}
 /* phones and tablets: one panel at a time. Wide screens: the chat with the SavoScout's details beside it */
 @media (max-width:1023px){html:not(.vst-run) .waw{grid-template-columns:minmax(0,520px)}html:not(.vst-run) .waw.tab-chat>.stack{display:none}}
-@media (min-width:1024px){html:not(.vst-run) .waw.tab-chat{grid-template-columns:minmax(0,460px) minmax(0,380px)}html:not(.vst-run) .waw.tab-info,html:not(.vst-run) .waw.tab-refs{grid-template-columns:minmax(0,760px)}html:not(.vst-run) .watabs{max-width:860px}}
+html:not(.vst-run) .waw.tab-chat>.stack{display:none}
+@media (min-width:1024px){html:not(.vst-run) .waw.tab-chat{grid-template-columns:minmax(0,460px)}html:not(.vst-run) .waw.tab-info,html:not(.vst-run) .waw.tab-refs{grid-template-columns:minmax(0,760px)}html:not(.vst-run) .watabs{max-width:860px}}
 html:not(.vst-run) .waw.tab-info>.wa:not(.full){display:none}
 html:not(.vst-run) .waw.tab-refs>.wa:not(.full),html:not(.vst-run) .waw.tab-refs>.stack:not(.rf){display:none}
 html:not(.vst-run) .waw.tab-adm>.wa:not(.full),html:not(.vst-run) .waw.tab-adm>.stack:not(.adm){display:none}
