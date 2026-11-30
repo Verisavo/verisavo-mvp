@@ -21,7 +21,7 @@ body{margin:0;color:var(--body);font:400 1.2rem/1.45 "Red Hat Text",Inter,ui-san
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,56px)}
 .logo{font:700 1.78rem/1 "Red Hat Text",Inter,sans-serif;color:var(--ink);letter-spacing:-.05em;text-decoration:none}
-.tag{font-size:14px;color:#5B6478}
+.tag{font-size:14px;color:#454E63}
 main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,64px);padding:0 clamp(20px,5vw,56px) clamp(28px,5vw,56px);max-width:1280px;width:100%;margin:0 auto}
 h1{margin:0;font:500 clamp(2.625rem,5.2vw,4.16rem)/1.04 "Red Hat Display","Red Hat Text",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}
 .lead{margin:20px 0 0;max-width:26em;font-size:1.2rem;line-height:1.45;color:var(--body)}
@@ -33,14 +33,14 @@ h1{margin:0;font:500 clamp(2.625rem,5.2vw,4.16rem)/1.04 "Red Hat Display","Red H
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .btn.line:hover{background:var(--fill)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.fine{margin-top:16px;font-size:14px;color:#5B6478}
+.fine{margin-top:16px;font-size:14px;color:#454E63}
 
 /* the answer, with its evidence and checks behind it */
 .stack{position:relative;display:grid;justify-items:center;gap:6px;min-width:0;perspective:1600px}
 .deck{position:relative;width:min(100%,560px);height:var(--dh,520px);transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(6deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .lay{position:absolute;width:76%;border-radius:18px;background:#fff;border:1px solid #D5DEEC;box-shadow:0 1px 0 #fff inset,0 28px 50px -30px rgba(31,39,63,.4),0 10px 22px -16px rgba(58,82,146,.25);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s;overflow:hidden}
 .lay h4{margin:0;padding:12px 16px 10px;font:600 13px/1.2 "Red Hat Text",sans-serif;color:var(--blue);border-bottom:1px solid #EDF1F7;display:flex;justify-content:space-between;align-items:center}
-.lay h4 small{font-weight:500;color:#5B6478;font-size:12px}
+.lay h4 small{font-weight:500;color:#454E63;font-size:12px}
 .l-ans{left:0;top:var(--ta,300px);z-index:3;border-color:#C3D1E8}
 .l-evi{left:12%;top:var(--te,130px);z-index:2;background:#FCFDFF;transform:translateY(var(--ce,170px)) translateZ(-30px) scale(.96);opacity:.6}
 .l-ver{left:24%;top:0;z-index:1;background:#F4F7FC;transform:translateY(var(--cv,300px)) translateZ(-60px) scale(.92);opacity:.4}
@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .l-ans .bd p{margin:0}
 .l-ans .num{display:flex;align-items:baseline;gap:10px;margin:12px 0 2px}
 .l-ans .num b{font:600 30px/1 "Red Hat Display",sans-serif;letter-spacing:-.01em;color:var(--ink)}
-.l-ans .num span{font-size:12.5px;color:#5B6478}
+.l-ans .num span{font-size:12.5px;color:#454E63}
 .pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 12px/1 "Red Hat Text",sans-serif}
 .pill i,.vrow i{width:15px;height:15px;border-radius:50%;background:var(--blue);position:relative;flex:none}
 .pill i::after,.vrow i::after{content:"";position:absolute;left:5px;top:3px;width:3.5px;height:6.5px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .vrow.q i{background:#fff;border:1.5px solid var(--sky)}.vrow.q i::after{display:none}
 .vrow.h i{background:var(--sky)}
 .fade{transition:opacity .35s}.swap .fade{opacity:0}
-.sig{margin:0;min-height:1.5em;font-size:14px;color:#5B6478;text-align:center;transition:opacity .4s}
+.sig{margin:0;min-height:1.5em;font-size:14px;color:#454E63;text-align:center;transition:opacity .4s}
 .sig b{color:var(--ink);font-weight:600}
 
 @media (max-width:860px){

@@ -52,7 +52,7 @@ html[data-vs-theme="dark"] .thm .thm-sun{display:block}
 /* Layout: three-column documentation shell. Sidebar of guides, a reading column near 68ch, and an on-this-page rail. */
 :root {
   --bg: #FFFFFF; --bg2: #FAFAFA; --panel: #FFFFFF; --tint: #E6EDF5;
-  --ink: #1F273F; --body: #3A4460; --sub: #6F6F71; --line: rgba(31,39,63,.1); --line2: rgba(31,39,63,.18);
+  --ink: #1F273F; --body: #3A4460; --sub: #4D4E55; --line: rgba(31,39,63,.1); --line2: rgba(31,39,63,.18);
   --accent: #3B6091; --accent-soft: #E6EDF5; --accent-ink: #3B6091; --hl: #8CA9D0;
   --code: #EEF1F6; --warn: #8A5A12; --warn-bg: #FBF3E4;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -322,10 +322,10 @@ dl.gloss dd { color: var(--body); }
 .toc a.on { color: var(--accent) !important; font-weight: 600; }
 /* docs: clean, light only */
 #theme { display: none !important; }
-.tbl thead th { font: 600 .8125rem/1.3 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: #6A6A6C !important; }
+.tbl thead th { font: 600 .8125rem/1.3 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: #4D4E55 !important; }
 .callout:not(.warn) { background: #EEF1F6 !important; border: 1px solid #EEF1F6 !important; }
 .callout:not(.warn) svg { color: #1F273F !important; }
-.gf-k { fill: #6A6A6C !important; }
+.gf-k { fill: #4D4E55 !important; }
 .side a[aria-current="page"], .side a.on, .side .on > a { color: #1F273F !important; }
 /* docs: phones and tablets */
 @media (max-width: 640px) {
@@ -352,7 +352,7 @@ dl.gloss dd { color: var(--body); }
   .tbl table.stk tr { padding: 12px 14px; border-top: 1px solid var(--line); }
   .tbl table.stk tr:first-child { border-top: 0; }
   .tbl table.stk td { border: 0 !important; padding: 3px 0 !important; }
-  .tbl table.stk td::before { content: attr(data-l); display: block; font: 600 .75rem/1.5 var(--sans); color: #6A6A6C; }
+  .tbl table.stk td::before { content: attr(data-l); display: block; font: 600 .75rem/1.5 var(--sans); color: #4D4E55; }
   .tbl table.stk td:first-child::before { display: none; }
   .tbl table.stk td:first-child { font-weight: 600; color: var(--ink); padding-bottom: 6px !important; }
 }
@@ -1082,14 +1082,14 @@ html body :is(p,span,a,li,button,input,textarea,select,small,strong,label,div,td
 <style id="docs-shot">
 html body .doc .shot:not(#a#b#c#d#e#f#g) { margin: 28px 0 !important; }
 html body .doc .shot:not(#a#b#c#d#e#f#g) img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #DFDFDF; box-shadow: 0 1px 2px rgba(31,39,63,.04), 0 18px 40px -26px rgba(58,82,146,.45); background: #fff; }
-html body .doc .shot:not(#a#b#c#d#e#f#g) figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; color: #5B6478; }
+html body .doc .shot:not(#a#b#c#d#e#f#g) figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; color: #454E63; }
 </style>
 <style id="docs-yc">
 /* >>> docs plain: text-first pages in the spirit of the Y Combinator docs. One readable column, a plain page list, thin lines instead of boxes */
 html body .doc:not(#a#b#c#d#e#f#g) { max-width: 680px !important; font-size: 17px !important; line-height: 1.7 !important; -webkit-font-smoothing: antialiased; }
 html body .doc:not(#a#b#c#d#e#f#g) :is(p, li) { color: #3D4559 !important; max-width: none !important; }
 html body .doc:not(#a#b#c#d#e#f#g) h1 { font: 600 clamp(2rem, 1.6rem + 1.2vw, 2.5rem)/1.12 "Red Hat Display", sans-serif !important; letter-spacing: -.025em !important; color: #1F273F !important; }
-html body .doc:not(#a#b#c#d#e#f#g) .intro { font-size: 1.15rem !important; line-height: 1.6 !important; color: #5B6478 !important; margin-top: 12px !important; padding-bottom: 26px; border-bottom: 1px solid #E6ECF4; }
+html body .doc:not(#a#b#c#d#e#f#g) .intro { font-size: 1.15rem !important; line-height: 1.6 !important; color: #454E63 !important; margin-top: 12px !important; padding-bottom: 26px; border-bottom: 1px solid #E6ECF4; }
 html body .doc:not(#a#b#c#d#e#f#g) h2 { margin: 52px 0 10px !important; font: 600 1.45rem/1.25 "Red Hat Display", sans-serif !important; letter-spacing: -.015em !important; color: #1F273F !important; }
 html body .doc:not(#a#b#c#d#e#f#g) h2 a.h-anchor { color: inherit !important; text-decoration: none !important; }
 html body .doc:not(#a#b#c#d#e#f#g) h3 { margin: 32px 0 6px !important; font: 600 1.12rem/1.35 "Red Hat Text", sans-serif !important; color: #1F273F !important; }
@@ -1111,10 +1111,10 @@ html body .doc:not(#a#b#c#d#e#f#g) .cardx { display: block !important; padding: 
 html body .doc:not(#a#b#c#d#e#f#g) .cardx .ic { display: none !important; }
 html body .doc:not(#a#b#c#d#e#f#g) .cardx b { display: block; color: #3A5292 !important; font-size: 1.02rem !important; font-weight: 600 !important; }
 html body .doc:not(#a#b#c#d#e#f#g) .cardx:hover b { text-decoration: underline; text-underline-offset: 3px; }
-html body .doc:not(#a#b#c#d#e#f#g) .cardx span { display: block; margin-top: 2px; color: #5B6478 !important; font-size: .95rem !important; }
+html body .doc:not(#a#b#c#d#e#f#g) .cardx span { display: block; margin-top: 2px; color: #454E63 !important; font-size: .95rem !important; }
 /* example questions: a quiet quote */
 html body .doc:not(#a#b#c#d#e#f#g) .prompt { border: 0 !important; border-left: 3px solid #3A5292 !important; border-radius: 0 !important; background: #F9FAFE !important; }
-html body .doc:not(#a#b#c#d#e#f#g) .prompt-h { background: none !important; border: 0 !important; font: 600 .8rem/1 "Red Hat Text", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #5B6478 !important; padding: 12px 16px 0 !important; }
+html body .doc:not(#a#b#c#d#e#f#g) .prompt-h { background: none !important; border: 0 !important; font: 600 .8rem/1 "Red Hat Text", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #454E63 !important; padding: 12px 16px 0 !important; }
 html body .doc:not(#a#b#c#d#e#f#g) .prompt-b { padding: 6px 16px 14px !important; font-size: 1rem !important; }
 /* numbered steps: plain numbers */
 html body .doc:not(#a#b#c#d#e#f#g) .steps > li::before { background: none !important; border: 1px solid #C9D8EE !important; color: #3A5292 !important; font: 600 .8rem/1 "Red Hat Text", sans-serif !important; }
@@ -1122,9 +1122,9 @@ html body .doc:not(#a#b#c#d#e#f#g) .steps > li::before { background: none !impor
 html body .doc:not(#a#b#c#d#e#f#g) .pager { gap: 24px !important; margin-top: 64px !important; padding-top: 22px; border-top: 1px solid #E6ECF4; }
 html body .doc:not(#a#b#c#d#e#f#g) .pager a { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: #3A5292 !important; font-weight: 600; text-decoration: none !important; }
 html body .doc:not(#a#b#c#d#e#f#g) .pager a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
-html body .doc:not(#a#b#c#d#e#f#g) .pager a small { color: #5B6478 !important; font-weight: 400 !important; }
+html body .doc:not(#a#b#c#d#e#f#g) .pager a small { color: #454E63 !important; font-weight: 400 !important; }
 /* the page list: plain text, the current page in navy bold with a thin blue mark */
-html body .side:not(#a#b#c#d#e#f#g) a { border-radius: 0 !important; background: none !important; padding: 5px 12px !important; font-size: .92rem !important; color: #5B6478 !important; box-shadow: inset 2px 0 0 transparent; }
+html body .side:not(#a#b#c#d#e#f#g) a { border-radius: 0 !important; background: none !important; padding: 5px 12px !important; font-size: .92rem !important; color: #454E63 !important; box-shadow: inset 2px 0 0 transparent; }
 html body .side:not(#a#b#c#d#e#f#g) a:hover { color: #1F273F !important; background: none !important; }
 html body .side:not(#a#b#c#d#e#f#g) a[aria-current="page"] { color: #1F273F !important; font-weight: 600 !important; box-shadow: inset 2px 0 0 #3A5292 !important; }
 html body .side:not(#a#b#c#d#e#f#g) a > svg, html body .side:not(#a#b#c#d#e#f#g) a .ic { display: none !important; }
