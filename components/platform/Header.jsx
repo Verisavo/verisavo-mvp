@@ -7,6 +7,7 @@ export default function Header() {
         {" "}
         <a className="logo" href="/" aria-label="Verisavo home"><span>{"Verisavo"}</span></a>
         {" "}
+        <style>{"html body .top .nav .links:not(#a#b#c#d#e#f#g#h){display:none!important}html body .top .nav-cta .hdemo:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t){display:none!important}"}</style>
         <ul className="links">
           {" "}
           <li><button type="button" data-href="/about">{"About us"}</button></li>

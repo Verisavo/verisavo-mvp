@@ -11,7 +11,7 @@ export default function ResearchPage() {
           {" "}
           <p className="lab">{"Resources"}</p>
           {" "}
-          <h1 id="research-h">{"See connected evidence "}<span className="acc">{"at work"}</span></h1>
+          <p className="pg-tag">{"Research"}</p><h1 id="research-h">{"See connected evidence "}<span className="acc">{"at work"}</span></h1>
           {" "}
           <p className="lead">
             {"Research, case studies and guides on how teams use connected evidence to understand African markets and decide what to do next."}
