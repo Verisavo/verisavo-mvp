@@ -2533,3 +2533,7 @@ html body #pg-community .c3-hero { background-color: #1F273F; }
 
 /* SavoScout dashboard: hold its space while the script decides what to show, so the footer does not jump */
 html body #pg-scout .sx { min-height: min(62vh, 560px); }
+
+/* report page picture: same width as the text under it, not the full page */
+html body .rs-detail .rd-art:not(#a#b#c#d#e#f) { width: 100%; max-width: 920px; height: clamp(200px, 26vw, 340px); aspect-ratio: auto; justify-self: center; display: flex; justify-content: center; background: #E6EDF5; }
+html body .rs-detail .rd-art:not(#a#b#c#d#e#f) > svg { height: 100%; width: auto; aspect-ratio: 3 / 2; flex: none; }
