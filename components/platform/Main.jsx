@@ -6,6 +6,8 @@ export default function Main() {
     <main id="main">
       {" "}
       <section className="hero" aria-labelledby="hero-title">
+        <style>{"html body .hero{position:relative}html body .hero .vs-pback-w{position:absolute;top:18px;left:0;right:0;z-index:5;pointer-events:none}html body .hero .vs-pback{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 0;font:500 15px/1.2 \"Inter\",\"Inter Fallback\",\"Red Hat Text\",Arial,sans-serif;color:#1F273F;-webkit-text-fill-color:#1F273F;text-decoration:none;background:none;border:0}html body .hero .vs-pback:hover{text-decoration:underline;text-underline-offset:4px}html body .hero .vs-pback:focus-visible{outline:2px solid #80AADC;outline-offset:4px;border-radius:6px}@media (max-width:640px){html body .hero .vs-pback-w{top:12px}html body .hero .vs-pback{width:40px;height:40px;padding:0;border-radius:50%;font-size:0;color:transparent;-webkit-text-fill-color:transparent;justify-content:center;background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F273F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 5.500L8 12l6.500 6.500'/%3E%3C/svg%3E\") center/22px no-repeat;box-shadow:0 1px 2px rgba(31,39,63,.08),0 6px 16px -6px rgba(31,39,63,.22)}html body .hero .vs-pback span{display:none}html body .hero .vs-pback:active{background-color:#EEF1F6}}"}</style>
+        <div className="wrap vs-pback-w"><a className="vs-pback" href="/" aria-label="Back" data-pback="1"><span aria-hidden="true">{"←"}</span>{" Back"}</a></div>
         {" "}
         <canvas id="net" aria-hidden="true"></canvas>
         {" "}
