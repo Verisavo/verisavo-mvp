@@ -2376,7 +2376,7 @@ function waView(r) {
     <div class="stack">
       <div class="card stack sc-dcard"><div class="row" style="flex-wrap:nowrap"><div class="avatar">${initials(sc.name)}</div><div style="min-width:0"><b>${esc(sc.name)}</b><div class="faint" style="font-size:12px">${esc(sc.city)}, ${esc(sc.country)}</div></div><span class="pill ok" style="margin-left:auto">${ic.check}WhatsApp linked</span></div>
         <div class="kv"><span>WhatsApp number</span><b class="num">${esc(sc.phone || '—')}</b></div><div class="kv"><span>Available points</span><b class="num">${pts(w.available)}</b></div><div class="kv"><span>Pending verification</span><b class="num">${pts(w.pending)}</b></div><div class="kv"><span>Tasks submitted</span><b class="num">${mySubs().length}</b></div></div>
-      <div class="note">${ic.info}<span>Scouts work only through WhatsApp in this MVP. This panel simulates the chat; in production the same messages go through the WhatsApp Business API. Try typing <b>TASKS</b>, <b>QUICK</b>, <b>PRACTICE</b>, <b>LANGUAGE</b>, <b>BALANCE</b>, <b>CONVERT</b> or <b>CANT</b>.</span></div>
+      ${ADMIN ? `<div class="note">${ic.info}<span>Scouts work only through WhatsApp in this MVP. This panel simulates the chat; in production the same messages go through the WhatsApp Business API. Try typing <b>TASKS</b>, <b>QUICK</b>, <b>PRACTICE</b>, <b>LANGUAGE</b>, <b>BALANCE</b>, <b>CONVERT</b> or <b>CANT</b>.</span></div>` : ''}
       
     </div>${WATAB === 'refs' ? refsView(w) : ''}${WATAB === 'adm' ? admView(w) : ''}</div>`;
   return shell(r, WATAB === 'info' ? 'SavoScout details' : WATAB === 'refs' ? 'Referrals' : WATAB === 'adm' ? 'Admin approvals' : 'SavoScout on WhatsApp', body);
