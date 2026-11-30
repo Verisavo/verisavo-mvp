@@ -1485,3 +1485,9 @@ html body .hdemo:hover:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p){background:#2C3656!
 }
 @media (min-width: 861px) { html body #pg-portal.adm-mode .pg-in:not(#a#b#c#d#e#f#g#h#i#j#k#l#m) { grid-template-columns: 264px minmax(0, 1fr); } }
 @media (min-width: 861px) and (prefers-reduced-motion: reduce) { #pg-portal .adm-tab:not(#a#b#c#d#e#f#g#h#i#j#k#l) { transition: none; } }
+
+/* Admin sidebar icons: plain until the item is hovered or selected, then the blue tile */
+@media (min-width: 861px) {
+  #pg-portal .adm-tab:not(.on):not(:hover) svg:not(#a#b#c#d#e#f#g#h#i#j#k#l#m) { background: transparent; box-shadow: none; stroke: #5B6478; }
+  #pg-portal .adm-tab svg:not(#a#b#c#d#e#f#g#h#i#j#k#l) { transition: background-color .15s ease, stroke .15s ease, box-shadow .15s ease; }
+}
